@@ -1,0 +1,63 @@
+{
+  "slug": "canakkale-2500",
+  "seed": 172500,
+  "cityName": { "tr": "ÇANAKKALE", "en": "DARDANELLES" },
+  "spanLabel": { "tr": "2.500 YIL", "en": "2,500 YEARS" },
+  "title": { "tr": "1915'te 18 Gemiyi Durduran Boğazın 2.500 Yıllık Sırrı", "en": "The 2,500-Year Secret of the Strait That Stopped 18 Warships" },
+  "openingHook": {
+    "tr": "18 dev savaş gemisi bu dar boğazda nasıl durduruldu?",
+    "en": "How did this narrow strait stop 18 giant warships?"
+  },
+  "outroHeadline": { "tr": "Çanakkale ruhunu paylaş", "en": "Share the story of Çanakkale" },
+  "commentPoll": {
+    "tr": "Çanakkale denince aklına gelen ilk kelime ne? Yorumda yaz 👇",
+    "en": "What is the first word that comes to mind for Çanakkale? Comment below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Büyük Piramitler →", "en": "Next: Great Pyramids →" },
+  "rewindHookSec": 2.2,
+  "finaleNarration": {
+    "tr": "Ve işte iki kıtayı birleştiren köprünün altında hâlâ tek bir soru yankılanıyor...",
+    "en": "And beneath the bridge uniting two continents, one question still echoes..."
+  },
+  "splitWipeDurationSec": 3.5,
+  "outroDurationSec": 3.4,
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 22,
+    "riverFrequency": 0.014,
+    "riverWidth": 28,
+    "citadelHill": { "x": -56, "z": -14 }
+  },
+  "structures": [
+    { "id": "abydos-citadel", "type": "ancient-citadel", "x": 58, "z": -18, "bornAtNode": 0 },
+    { "id": "sestos-quarter", "type": "sandstone-cluster", "x": -64, "z": 24, "count": 28, "radius": 22, "bornAtNode": 0 },
+    { "id": "persian-bridge", "type": "stone-bridge", "x": 0, "z": -10, "length": 34, "rotationY": 0.06, "bornAtNode": 1, "destroyedAtNode": 2, "destructionType": "dust" },
+    { "id": "kilitbahir-fort", "type": "ancient-citadel", "x": -56, "z": -14, "bornAtNode": 2 },
+    { "id": "cimenlik-walls", "type": "city-walls", "x": 58, "z": -18, "radius": 44, "segments": 20, "bornAtNode": 2 },
+    { "id": "bozca-lighthouse", "type": "lighthouse", "x": -34, "z": 48, "bornAtNode": 3 },
+    { "id": "ottoman-mosque", "type": "dome-monument", "x": 54, "z": 28, "minarets": 1, "color": "#EAE1D0", "domeColor": "#4B606E", "bornAtNode": 3 },
+    { "id": "gallipoli-grid", "type": "grid-quarter", "x": 86, "z": 62, "rows": 4, "cols": 5, "spacing": 7.6, "bornAtNode": 5 },
+    { "id": "modern-canakkale", "type": "modern-district", "x": 96, "z": -68, "count": 24, "radius": 30, "bornAtNode": 6 },
+    { "id": "bridge-1915", "type": "modern-bridge", "x": 2, "z": 18, "length": 54, "rotationY": 0.04, "bornAtNode": 7 },
+    { "id": "europe-modern", "type": "modern-district", "x": -94, "z": -66, "count": 20, "radius": 28, "bornAtNode": 7 }
+  ],
+  "labels": [
+    { "name": { "tr": "Kilitbahir Kalesi", "en": "Kilitbahir Fortress" }, "x": -56, "z": -14, "yOffset": 15, "bornAtNode": 2 },
+    { "name": { "tr": "Çimenlik Kalesi", "en": "Çimenlik Fortress" }, "x": 58, "z": -18, "yOffset": 15, "bornAtNode": 2 },
+    { "name": { "tr": "1915 Çanakkale Köprüsü", "en": "1915 Çanakkale Bridge" }, "x": 2, "z": 18, "yOffset": 16, "bornAtNode": 7 }
+  ],
+  "nodes": [
+    { "durationSec": 4.2, "era": { "tr": "Antik Hellespont", "en": "Ancient Hellespont" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 480", "en": "480 BCE" }, "title": { "tr": "PERS KRALININ GEMİ KÖPRÜSÜ", "en": "XERXES' BRIDGE OF SHIPS" }, "subtitle": { "tr": "Üç yüz gemi yan yana bağlanıp boğazı aşıyor", "en": "Three hundred ships lashed across the strait" }, "narration": { "tr": "Pers Kralı Serhas yüz binlerce askeri üç yüz gemilik köprüyle buradan geçirir.", "en": "King Xerxes marches his army across three hundred lashed ships." }, "population": 12000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 32, "pitchDeg": 36, "lookAt": [12, 6, -12] } },
+    { "durationSec": 4.2, "era": { "tr": "Büyük İskender", "en": "Alexander the Great" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 334", "en": "334 BCE" }, "title": { "tr": "ASYA'YA İLK ADIM", "en": "CROSSING INTO ASIA" }, "subtitle": { "tr": "İskender mızrağını Anadolu toprağına fırlatıyor", "en": "Alexander casts his spear onto Anatolian soil" }, "narration": { "tr": "Büyük İskender gemiden mızrağını fırlatarak Asya seferini bu kıyıda başlatır.", "en": "Alexander hurls his spear ashore to launch his Asian campaign." }, "population": 22000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 76, "pitchDeg": 35, "lookAt": [-18, 6, 8] } },
+    { "durationSec": 4.2, "era": { "tr": "Fatih'in Kilidi", "en": "Lock of the Sea" }, "flagColor": "#1F5E4B", "year": { "tr": "1462", "en": "1462" }, "title": { "tr": "KİLİTBAHİR VE ÇİMENLİK", "en": "TWIN FORTRESSES" }, "subtitle": { "tr": "Denizin kilidi · karşılıklı iki dev Osmanlı kalesi", "en": "Twin Ottoman fortresses locking the narrowest point" }, "narration": { "tr": "Fatih Sultan Mehmet en dar noktaya karşılıklı iki kale kurup boğazı kilitler.", "en": "Sultan Mehmed locks the strait's narrowest point with twin fortresses." }, "population": 36000, "scaleMeters": 100, "secretFact": { "tr": "Kilitbahir Kalesi yukarıdan bakıldığında üç yapraklı yonca şeklinde tasarlanmıştır.", "en": "From above, Kilitbahir Fortress is shaped like a three-leaf clover." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 124, "pitchDeg": 34, "lookAt": [-52, 7, -12] } },
+    { "durationSec": 4.2, "era": { "tr": "Osmanlı Donanması", "en": "Ottoman Navy" }, "flagColor": "#B84A39", "year": { "tr": "1807", "en": "1807" }, "title": { "tr": "DEV ŞAHİ TOPLARI", "en": "GREAT BRONZE CANNONS" }, "subtitle": { "tr": "Üç yüz elli kiloluk taş güllelerle boğaz savunması", "en": "Massive bronze cannons guarding the narrows" }, "narration": { "tr": "Yüzyıllarca dev şahi topları ve fenerler boğazın her metrekaresini korur.", "en": "For centuries, bronze cannons and lighthouses guard every meter." }, "population": 48000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 172, "pitchDeg": 36, "lookAt": [20, 6, 22] } },
+    { "durationSec": 4.5, "era": { "tr": "18 Mart 1915", "en": "March 18, 1915" }, "flagColor": "#C83737", "year": { "tr": "1915", "en": "1915" }, "title": { "tr": "ÇANAKKALE GEÇİLMEZ", "en": "THE UNBREAKABLE STRAIT" }, "subtitle": { "tr": "Nusret Mayın Gemisi · 26 mayın ve Seyit Onbaşı", "en": "26 mines from Nusret halt the world's largest armada" }, "narration": { "tr": "1915'te Nusret'in döşediği yirmi altı mayın ve tabyalar dev donanmayı durdurur.", "en": "In 1915, twenty-six mines and coastal batteries halt the greatest armada." }, "population": 34000, "scaleMeters": 100, "secretFact": { "tr": "Nusret'in kıyıya paralel döşediği sadece 26 mayın bir günde 3 dev zırhlıyı batırdı.", "en": "Just 26 mines laid parallel to shore sank three battleships in one day." }, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 220, "pitchDeg": 34, "lookAt": [-8, 7, -4] } },
+    { "durationSec": 4.2, "era": { "tr": "Cumhuriyet & Barış", "en": "Republic & Peace" }, "flagColor": "#C83737", "year": { "tr": "1960", "en": "1960" }, "title": { "tr": "ŞEHİTLER ABİDESİ", "en": "MARTYRS' MEMORIAL" }, "subtitle": { "tr": "Dört dev sütun · sonsuz saygı ve barış anıtı", "en": "Four towering columns honoring eternal peace" }, "narration": { "tr": "Savaşın yaraları sarılırken Şehitler Abidesi boğazın siluetine kazınır.", "en": "As peace returns, the Martyrs' Memorial rises over the horizon." }, "population": 140000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "industrial", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 268, "pitchDeg": 36, "lookAt": [58, 6, 42] } },
+    { "durationSec": 4.2, "era": { "tr": "Modern Boğaz", "en": "Modern Strait" }, "flagColor": "#C83737", "year": { "tr": "2010", "en": "2010" }, "title": { "tr": "DÜNYA TİCARET GEÇİDİ", "en": "GLOBAL MARITIME GATEWAY" }, "subtitle": { "tr": "Her yıl kırk bin dev geminin geçtiği kritik su yolu", "en": "Forty thousand ships crossing every year" }, "narration": { "tr": "Modern çağda her yıl kırk bini aşkın dev gemi bu dar geçitten akar.", "en": "Over forty thousand ships navigate this narrow channel each year." }, "population": 490000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 314, "pitchDeg": 38, "lookAt": [36, 7, -28] } },
+    { "durationSec": 4.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "1915 ÇANAKKALE KÖPRÜSÜ", "en": "WORLD'S LONGEST SPAN" }, "subtitle": { "tr": "2.023 metre orta açıklık · Asya ve Avrupa birleşti", "en": "2,023m main span uniting Asia and Europe" }, "narration": { "tr": "Bugün dünyanın en uzun asma köprüsü iki kıtayı altı dakikada birleştiriyor.", "en": "Today the world's longest suspension bridge links two continents in six minutes." }, "population": 570000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 360, "pitchDeg": 39, "lookAt": [0, 8, 12] } }
+  ]
+}

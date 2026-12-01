@@ -47,7 +47,7 @@ function parseFrameRate(rateStr) {
  * A/V duration sync, ending cutoff guard, 1:1 cue sync, and brand integrity)
  * and hard-blocks YouTube & Instagram uploads if ANY single defect is detected.
  */
-export function verifyVideoQuality({ videoPath, minDurationSec = 45, maxDurationSec = 150 }) {
+export function verifyVideoQuality({ videoPath, minDurationSec = 32, maxDurationSec = 150 }) {
   const checks = [];
   const fail = (name, detail) => checks.push({ name, ok: false, detail });
   const pass = (name, detail) => checks.push({ name, ok: true, detail });

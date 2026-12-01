@@ -767,6 +767,47 @@ html, body {
   min-width: 96px;
 }
 
+/* Giant Golden Year-Rewind Countdown (0-2.2s Scroll-Stopper) */
+#rewind-year-counter {
+  position: absolute;
+  top: 248px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+  z-index: 13;
+}
+
+.rewind-pill {
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(14, 17, 22, 0.78);
+  border: 1px solid rgba(212, 168, 67, 0.65);
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #F4CE6A;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+#rewind-year-value {
+  font-family: var(--serif);
+  font-size: 108px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: #F6D87B;
+  text-shadow: 0 0 36px rgba(212, 168, 67, 0.65), 0 8px 26px rgba(0, 0, 0, 0.92);
+}
+
 /* Opening Viral Hook Banner */
 #opening-hook-banner {
   position: absolute;

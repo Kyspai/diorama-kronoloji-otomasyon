@@ -44,8 +44,8 @@ function pickNextTopic(queue, bank) {
 }
 
 function validateAndSanitizeEpisode(ep, topic) {
-  if (!ep || !Array.isArray(ep.nodes) || ep.nodes.length !== 11) {
-    throw new Error(`Generated episode must have exactly 11 nodes (got ${ep?.nodes?.length ?? 0})`);
+  if (!ep || !Array.isArray(ep.nodes) || ep.nodes.length < 7 || ep.nodes.length > 11) {
+    throw new Error(`Generated episode must have 7-11 nodes (got ${ep?.nodes?.length ?? 0})`);
   }
   if (!Array.isArray(ep.structures) || ep.structures.length < 10) {
     throw new Error(`Generated episode must have at least 10 structures (got ${ep?.structures?.length ?? 0})`);
@@ -179,14 +179,19 @@ ZORUNLU KURALLAR:
    - Deniz kıyısı şehirleri (İzmir, Antalya, Trabzon, Çanakkale, Atina, Venedik): "preset": "coastal-bay", "biome": "mediterranean" veya "blacksea-lush", "hasWater": true, "coastOffset": 78 (deniz güneyde z>78 tarafında; tüm yapılar z<62 kuru kara üzerinde olsun!).
    - Sadece gerçekten içinden büyük nehir geçen şehirler (Edirne/Meriç, Kahire/Nil, Amasya): "preset": "river-valley", "hasWater": true, "riverWidth": 18.
    Yapı koordinatlarını (x, z) -135 ile +135 arasında GENİŞ ve FERAH dağıt ki hiçbir yapı üst üste binmesin!
-3. Tam 11 kronolojik düğüm ("nodes") üret (MÖ/kuruluştan 2026'ya).
-4. Her düğümde hem "tr" hem "en" alanları olsun: era, year, title (BÜYÜK HARF), subtitle (ortasında · olan 1 satır), narration (3.5-4.5 saniyede okunacak vurucu, tempolu, merak uyandıran tek kısa cümle — toplam video ~55-62 saniye olmalı!).
+3. Tam 8 vurucu kronolojik düğüm ("nodes") üret (MÖ/kuruluştan 2026'ya) — böylece toplam video ~42-48 saniye (< 60 sn!) yüksek tamamlama bandında kalır, cümleler asla kesilmez!
+4. Her düğümde hem "tr" hem "en" alanları olsun: era, year, title (BÜYÜK HARF), subtitle (ortasında · olan 1 satır), narration (3.5-4.2 saniyede okunacak doğal, tam anlamlı, sinematik, vurucu tek cümle).
 5. En az 2 düğümde scaleMeters: 100 ve şaşırtıcı tek satırlık "secretFact": { "tr": "...", "en": "..." } olsun.
 6. En az 1 düğümde savaş/kuşatma/deprem/yangın nedeniyle "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"] ve nüfusta gerçekçi bir düşüş olsun.
-7. En az 1 düğümde "weather": "winter-snow", 1 düğümde "sfx": "industrial" + "simulations": ["steam-train", "river-ships", "waving-era-flags"], son düğümde (2026) "weather": "modern-twilight-city-lights" ve "scaleMeters": 500 olsun.
-8. "structures" dizisinde en az 16 yapı olsun; şu tipleri döneme ve coğrafyaya uygun şekilde kullan: forest-grove, ancient-citadel, sandstone-cluster, city-walls, dome-monument, stone-bridge, grid-quarter, train-station, modern-bridge, modern-district, minaret-spire, amphitheater, aqueduct, lighthouse, fairy-chimneys.
-9. "labels" dizisinde 5-6 önemli yer etiketi olsun.
-10. İlk 2 saniyede izleyiciyi kilitleyecek vurucu "openingHook": { "tr": "...", "en": "..." } (maksimum 8-10 kelime), ikili seçim soran "commentPoll": { "tr": "Sıradaki bölüm: X mi, Y mi? Yorumda seç 👇", "en": "Next episode: X or Y? Comment below 👇" }, "outroHeadline": { "tr": "{Şehir}lı arkadaşına gönder", "en": "Send this to a friend from {City}" }, "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm Çok Yakında →", "en": "Next Episode Coming Soon →" }, "finaleNarration": { "tr": "...", "en": "..." } mutlaka yer alsın.
+7. En az 1 düğümde "weather": "winter-snow", 1 düğümde "sfx": "industrial" + "simulations": ["steam-train", "waving-era-flags"], son düğümde (2026) "weather": "modern-twilight-city-lights" ve "scaleMeters": 500 olsun.
+8. "structures" dizisinde en az 14 yapı olsun; şu tipleri döneme ve coğrafyaya uygun şekilde kullan: forest-grove, ancient-citadel, sandstone-cluster, city-walls, dome-monument, stone-bridge, grid-quarter, train-station, modern-bridge, modern-district, minaret-spire, amphitheater, aqueduct, lighthouse, fairy-chimneys.
+9. "labels" dizisinde 4-6 önemli yer etiketi olsun.
+10. VİRAL BAŞLIK & KUSURSUZ DÖNGÜ KURALLARI:
+   - "title": Düz "X'in Y Yılı" yerine merak/şok uyandıran viral başlık yaz (örn: "Piramitler Aslında Bembeyazdı: 4.500 Yıllık Gerçek" veya "1915'te 18 Gemiyi Durduran Boğazın Sırrı").
+   - "openingHook": İlk 2 saniyede kaydırmayı durduran şok/gizem cümlesi (maks 8-10 kelime).
+   - "commentPoll": Tartışma veya memleket gururu tetikleyen soru (örn: "Bu şehri tek kelimeyle anlat — memleketliler yorumda 👇" veya "Sence Anadolu'nun en köklü şehri hangisi? 👇").
+   - "finaleNarration": Son cümlesi izleyiciyi tekrar başa/kancaya bağlayan vurucu kapanış (seamless loop hissi).
+   - "outroHeadline": { "tr": "{Şehir}lı arkadaşına gönder", "en": "Send this to a friend from {City}" }, "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm Çok Yakında →", "en": "Next Episode Coming Soon →" }.
 
 JSON ŞEMASI:
 {

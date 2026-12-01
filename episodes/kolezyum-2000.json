@@ -1,0 +1,61 @@
+{
+  "slug": "kolezyum-2000",
+  "seed": 200080,
+  "cityName": { "tr": "ROMA KOLEZYUMU", "en": "THE COLOSSEUM" },
+  "spanLabel": { "tr": "2.000 YIL", "en": "2,000 YEARS" },
+  "title": { "tr": "50.000 Kişilik Roma Kolezyumu Neden Yarım Yıkıldı?", "en": "Why Half of the 50,000-Seat Roman Colosseum Collapsed" },
+  "openingHook": {
+    "tr": "Elli bin kişilik dev Kolezyum neden yarım kaldı?",
+    "en": "Why is half of the 50,000-seat Roman Colosseum missing?"
+  },
+  "outroHeadline": { "tr": "Tarih tutkunu arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Antik Roma'da bir gün geçirebilsen Kolezyum'a gider miydin? Evet / Hayır 👇",
+    "en": "Would you visit the Colosseum in Ancient Rome? Yes or No 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Edirne'nin 2.000 Yılı →", "en": "Next: 2,000 Years of Edirne →" },
+  "rewindHookSec": 2.2,
+  "finaleNarration": {
+    "tr": "Ve bugün gece ışıklarında parlayan bu yarım halka hâlâ aynı soruyu sorduruyor...",
+    "en": "And today this glowing half-ring still leaves millions asking one question..."
+  },
+  "splitWipeDurationSec": 3.5,
+  "outroDurationSec": 3.4,
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "mediterranean",
+    "hasWater": false,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": { "x": -12, "z": -8 }
+  },
+  "structures": [
+    { "id": "colosseum-arena", "type": "amphitheater", "x": -12, "z": -8, "scale": 1.35, "color": "#E6D8BE", "bornAtNode": 0 },
+    { "id": "palatine-palace", "type": "ancient-citadel", "x": -66, "z": 24, "bornAtNode": 0 },
+    { "id": "aqua-claudia", "type": "aqueduct", "x": 64, "z": -30, "length": 50, "rotationY": -0.22, "bornAtNode": 1 },
+    { "id": "roman-forum", "type": "sandstone-cluster", "x": -58, "z": -42, "count": 34, "radius": 24, "bornAtNode": 1 },
+    { "id": "aurelian-walls", "type": "city-walls", "x": -12, "z": -8, "radius": 52, "segments": 24, "bornAtNode": 2 },
+    { "id": "medieval-quarter", "type": "sandstone-cluster", "x": 54, "z": 34, "count": 38, "radius": 25, "bornAtNode": 3 },
+    { "id": "renaissance-dome", "type": "dome-monument", "x": -78, "z": -66, "minarets": 0, "color": "#ECE3D3", "domeColor": "#5F727D", "bornAtNode": 5 },
+    { "id": "roma-grid", "type": "grid-quarter", "x": 82, "z": 66, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 6 },
+    { "id": "roma-modern", "type": "modern-district", "x": 96, "z": -74, "count": 26, "radius": 32, "bornAtNode": 7 }
+  ],
+  "labels": [
+    { "name": { "tr": "Kolezyum", "en": "The Colosseum" }, "x": -12, "z": -8, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Palatino Sarayı", "en": "Palatine Hill" }, "x": -66, "z": 24, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Claudius Su Kemeri", "en": "Aqua Claudia" }, "x": 64, "z": -30, "yOffset": 14, "bornAtNode": 1 }
+  ],
+  "nodes": [
+    { "durationSec": 4.2, "era": { "tr": "Roma İmparatorluğu", "en": "Roman Empire" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 80", "en": "80 CE" }, "title": { "tr": "YÜZ GÜNLÜK AÇILIŞ", "en": "100 DAYS OF GAMES" }, "subtitle": { "tr": "Seksen giriş kapısı · sekiz dakikada dolan dev arena", "en": "Eighty gates filling 50,000 seats in minutes" }, "narration": { "tr": "Milattan sonra seksende Kolezyum yüz gün süren dev gladyatör oyunlarıyla açılır.", "en": "In eighty CE, the Colosseum opens with a hundred days of games." }, "population": 1000000, "scaleMeters": 100, "secretFact": { "tr": "Kolezyum'un arenası istenildiğinde suyla doldurulup gerçek gemi savaşları yapılıyordu.", "en": "Romans could flood the arena floor to stage mock naval battles." }, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 32, "pitchDeg": 34, "lookAt": [-12, 7, -8] } },
+    { "durationSec": 4.2, "era": { "tr": "Altın Çağ", "en": "Imperial Peak" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 180", "en": "180 CE" }, "title": { "tr": "SU KEMERLERİ VE FORUM", "en": "AQUEDUCTS & FORUM" }, "subtitle": { "tr": "Bir milyonluk başkent · mermer tapınaklar ve yollar", "en": "A million-strong capital of marble and stone" }, "narration": { "tr": "Su kemerleri ve mermer forumlar Roma'yı antik dünyanın en kalabalık şehri yapar.", "en": "Aqueducts and marble forums turn Rome into the ancient megacity." }, "population": 1100000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 80, "pitchDeg": 36, "lookAt": [18, 6, -18] } },
+    { "durationSec": 4.2, "era": { "tr": "Roma'nın Çöküşü", "en": "Fall of Rome" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 476", "en": "476 CE" }, "title": { "tr": "ARENA SESSİZLİĞE GÖMÜLÜYOR", "en": "THE ARENA FALLS SILENT" }, "subtitle": { "tr": "Gladyatör oyunları bitiyor · nüfus hızla eriyor", "en": "Games end as the empire collapses" }, "narration": { "tr": "Batı Roma çökerken gladyatör oyunları biter ve dev arena sessizliğe bürünür.", "en": "As Rome falls, the games end and the giant arena falls silent." }, "population": 120000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 128, "pitchDeg": 36, "lookAt": [-12, 7, -8] } },
+    { "durationSec": 4.2, "era": { "tr": "Orta Çağ Kalesi", "en": "Medieval Fortress" }, "flagColor": "#8E6B4B", "year": { "tr": "1150", "en": "1150" }, "title": { "tr": "İÇİNE KURULAN KÖY VE KALE", "en": "A FORTRESS INSIDE" }, "subtitle": { "tr": "Arenanın kemerleri evlere ve atölyelere dönüşüyor", "en": "Arches converted into homes and workshops" }, "narration": { "tr": "Orta Çağ'da soylu aileler Kolezyum'u surlu bir kaleye ve yerleşime çevirir.", "en": "In medieval times, noble families turn the Colosseum into a fortress." }, "population": 45000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 176, "pitchDeg": 35, "lookAt": [12, 6, 12] } },
+    { "durationSec": 4.5, "era": { "tr": "Büyük Deprem", "en": "The Great Quake" }, "flagColor": "#B84A39", "year": { "tr": "1349", "en": "1349" }, "title": { "tr": "GÜNEY DUVARININ ÇÖKÜŞÜ", "en": "SOUTHERN WALL COLLAPSES" }, "subtitle": { "tr": "Büyük deprem dış duvarın yarısını yerle bir ediyor", "en": "A massive quake brings down the outer ring" }, "narration": { "tr": "1349'daki büyük deprem dış duvarın güney yarısını çökertip bugünkü silueti oluşturur.", "en": "The 1349 earthquake collapses the southern outer wall forever." }, "population": 30000, "scaleMeters": 100, "secretFact": { "tr": "Depremde yıkılan mermerler daha sonra Vatikan'daki Aziz Petrus Bazilikası'nda kullanıldı.", "en": "Fallen marble from the quake was reused to build St. Peter's Basilica." }, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 224, "pitchDeg": 34, "lookAt": [-12, 7, -8] } },
+    { "durationSec": 4.2, "era": { "tr": "Rönesans & Koruma", "en": "Renaissance Revival" }, "flagColor": "#2D7A6E", "year": { "tr": "1749", "en": "1749" }, "title": { "tr": "TAŞ SÖKÜMÜ YASAKLANIYOR", "en": "PROTECTED AT LAST" }, "subtitle": { "tr": "Yüzyıllar sonra Kolezyum koruma altına alınıyor", "en": "Plundering finally halted after centuries" }, "narration": { "tr": "On sekizinci yüzyılda taş sökümü yasaklanır ve dev anıt ilk kez korunmaya başlanır.", "en": "In the 1700s, quarrying is banned and preservation begins." }, "population": 160000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 272, "pitchDeg": 36, "lookAt": [-46, 7, -36] } },
+    { "durationSec": 4.2, "era": { "tr": "Modern Roma", "en": "Modern Rome" }, "flagColor": "#C83737", "year": { "tr": "1980", "en": "1980" }, "title": { "tr": "UNESCO DÜNYA MİRASI", "en": "UNESCO WORLD HERITAGE" }, "subtitle": { "tr": "Her yıl yedi milyon ziyaretçiyi ağırlayan efsane", "en": "Seven million visitors walking ancient stone" }, "narration": { "tr": "UNESCO Dünya Mirası seçilen Kolezyum her yıl milyonlarca gezgini ağırlamaya başlar.", "en": "Named a UNESCO site, millions flock to its arches each year." }, "population": 2800000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 318, "pitchDeg": 38, "lookAt": [36, 7, 26] } },
+    { "durationSec": 4.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "DÜNYANIN YENİ YEDİ HARİKASI", "en": "ETERNAL ICON OF ROME" }, "subtitle": { "tr": "İki bin yıl sonra hâlâ Roma'nın kalbinde", "en": "Two millennia later, still the heart of Rome" }, "narration": { "tr": "İki bin yıl sonra depremlere rağmen ayakta kalan Kolezyum Roma'nın kalbinde parlıyor.", "en": "Two millennia on, the Colosseum still shines at the heart of Rome." }, "population": 4300000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 360, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

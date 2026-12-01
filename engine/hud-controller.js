@@ -60,6 +60,9 @@ export class HudController {
 
     // Cache DOM elements
     this.elHud = document.getElementById('hud');
+    this.elRewindBox = document.getElementById('rewind-year-counter');
+    this.elRewindPill = document.getElementById('rewind-pill-label');
+    this.elRewindYear = document.getElementById('rewind-year-value');
     this.elHookBanner = document.getElementById('opening-hook-banner');
     this.elHookText = document.getElementById('opening-hook-text');
     this.elCaptionBar = document.getElementById('live-caption-bar');
@@ -167,6 +170,9 @@ export class HudController {
     if (this.elHookText) {
       this.elHookText.textContent = tVal(this.episode.openingHook, this.lang);
     }
+    if (this.elRewindPill) {
+      this.elRewindPill.textContent = this.lang === 'en' ? '⏪ REWINDING TIME' : '⏪ GERİ SARILIYOR';
+    }
     const nextTeaser = tVal(this.episode.nextEpisodeTeaser, this.lang);
     if (nextTeaser) {
       this.elOutroNext.textContent = nextTeaser;
@@ -186,6 +192,8 @@ export class HudController {
     nodeIndex,
     nodeLocalT,
     nodeProgress,
+    inRewind = false,
+    rewindT = 0,
     camera,
     cameraYawRad,
     scaleMeters,
@@ -304,6 +312,19 @@ export class HudController {
 
     // Dual-Hook Viral Outro Card (v2 #9)
     this.elOutroOverlay.style.opacity = Math.max(0, Math.min(1, outroProgress)).toFixed(3);
+
+    // Giant Golden Year-Rewind Countdown (0-2.2s scroll-stopper)
+    if (this.elRewindBox && this.elRewindYear) {
+      if (inRewind) {
+        const rwOp = rewindT < 0.12 ? rewindT / 0.12 : rewindT > 0.84 ? Math.max(0, (1 - rewindT) / 0.16) : 1;
+        const rwScale = 0.94 + rwOp * 0.06;
+        this.elRewindYear.textContent = tVal(node.year, this.lang);
+        this.elRewindBox.style.opacity = rwOp.toFixed(3);
+        this.elRewindBox.style.transform = `scale(${rwScale.toFixed(3)})`;
+      } else {
+        this.elRewindBox.style.opacity = '0';
+      }
+    }
 
     // Opening Viral Hook Banner (during rewindHookSec)
     if (this.elHookBanner && this.elHookText) {

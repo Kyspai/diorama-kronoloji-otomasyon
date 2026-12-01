@@ -1,0 +1,62 @@
+{
+  "slug": "piramitler-4500",
+  "seed": 450001,
+  "cityName": { "tr": "GİZA PİRAMİTLERİ", "en": "GIZA PYRAMIDS" },
+  "spanLabel": { "tr": "4.500 YIL", "en": "4,500 YEARS" },
+  "title": { "tr": "Piramitler Aslında Altın ve Bembeyazdı: 4.500 Yıllık Gerçek", "en": "The Pyramids Were Once Pure White & Gold: 4,500 Years in 3D" },
+  "openingHook": {
+    "tr": "Piramitler ilk yapıldığında çöl rengi değil bembeyazdı!",
+    "en": "The Great Pyramids weren't brown — they were blinding white!"
+  },
+  "outroHeadline": { "tr": "Tarih meraklısı arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Sence piramitler insan gücüyle mi yapıldı, yoksa unutulan bir teknolojiyle mi? 👇",
+    "en": "How do you think the pyramids were built? Comment below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Roma Kolezyumu →", "en": "Next: The Roman Colosseum →" },
+  "rewindHookSec": 2.2,
+  "finaleNarration": {
+    "tr": "Ve bugün Kahire'nin ışıklarına bakan bu dev taşlar bize tek bir gerçeği hatırlatıyor...",
+    "en": "And today, glowing beside modern Cairo, these stones remind us of one truth..."
+  },
+  "splitWipeDurationSec": 3.5,
+  "outroDurationSec": 3.4,
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 18,
+    "riverFrequency": 0.012,
+    "riverWidth": 22,
+    "citadelHill": { "x": -62, "z": -16 }
+  },
+  "structures": [
+    { "id": "khufu-pyramid", "type": "ancient-citadel", "x": -62, "z": -16, "color": "#EFE8D8", "bornAtNode": 0 },
+    { "id": "khafre-complex", "type": "dome-monument", "x": -88, "z": 26, "minarets": 0, "color": "#E6DBC4", "domeColor": "#D4A843", "bornAtNode": 1 },
+    { "id": "workers-village", "type": "sandstone-cluster", "x": -46, "z": 42, "count": 36, "radius": 24, "bornAtNode": 0 },
+    { "id": "nile-harbor", "type": "sandstone-cluster", "x": 44, "z": -18, "count": 30, "radius": 22, "bornAtNode": 1 },
+    { "id": "stone-bridge-nile", "type": "stone-bridge", "x": 0, "z": 8, "length": 30, "rotationY": 0.05, "bornAtNode": 3 },
+    { "id": "cairo-citadel", "type": "city-walls", "x": 64, "z": 24, "radius": 42, "segments": 20, "bornAtNode": 4 },
+    { "id": "sultan-mosque", "type": "dome-monument", "x": 64, "z": 24, "minarets": 2, "color": "#E6D4B2", "domeColor": "#7B6B56", "bornAtNode": 4 },
+    { "id": "giza-grid", "type": "grid-quarter", "x": 86, "z": -64, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 6 },
+    { "id": "cairo-skyline", "type": "modern-district", "x": 98, "z": 74, "count": 28, "radius": 34, "bornAtNode": 7 },
+    { "id": "nile-modern-bridge", "type": "modern-bridge", "x": 2, "z": -52, "length": 44, "rotationY": 0.04, "bornAtNode": 7 }
+  ],
+  "labels": [
+    { "name": { "tr": "Keops Piramidi", "en": "Great Pyramid" }, "x": -62, "z": -16, "yOffset": 16, "bornAtNode": 0 },
+    { "name": { "tr": "Nil Nehri", "en": "Nile River" }, "x": 2, "z": 8, "yOffset": 10, "bornAtNode": 0 },
+    { "name": { "tr": "Modern Kahire", "en": "Modern Cairo" }, "x": 98, "z": 74, "yOffset": 18, "bornAtNode": 7 }
+  ],
+  "nodes": [
+    { "durationSec": 4.2, "era": { "tr": "Eski Krallık", "en": "Old Kingdom" }, "flagColor": "#D4A843", "year": { "tr": "MÖ 2560", "en": "2560 BCE" }, "title": { "tr": "İKİ MİLYON DEV BLOK", "en": "2.3 MILLION BLOCKS" }, "subtitle": { "tr": "Nil'in taşkın sularıyla taşınan kireçtaşı kayalar", "en": "Limestone blocks floated along Nile canals" }, "narration": { "tr": "Dört bin beş yüz yıl önce iki milyondan fazla dev blok yirmi yılda üst üste dizilir.", "en": "Over two million massive blocks are stacked in just twenty years." }, "population": 25000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 32, "pitchDeg": 36, "lookAt": [-56, 7, -12] } },
+    { "durationSec": 4.2, "era": { "tr": "Parlayan Zirve", "en": "Shining Summit" }, "flagColor": "#D4A843", "year": { "tr": "MÖ 2500", "en": "2500 BCE" }, "title": { "tr": "ALTIN ZİRVE VE BEYAZ KALKER", "en": "WHITE LIMESTONE & GOLD" }, "subtitle": { "tr": "Güneşi ayna gibi yansıtan cilalı Tura taşı", "en": "Polished white casing gleaming under the desert sun" }, "narration": { "tr": "Cilalı beyaz kireçtaşı ve altın kaplama zirve kilometrelerce öteden ayna gibi parlar.", "en": "Polished white limestone and a golden cap gleam for miles." }, "population": 40000, "scaleMeters": 100, "secretFact": { "tr": "Keops Piramidi 3.800 yıl boyunca dünyanın en yüksek insan yapımı yapısı unvanını korudu.", "en": "The Great Pyramid held the world height record for 3,800 years." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 80, "pitchDeg": 34, "lookAt": [-64, 7, 2] } },
+    { "durationSec": 4.2, "era": { "tr": "Roma & Kleopatra", "en": "Rome & Cleopatra" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 30", "en": "30 BCE" }, "title": { "tr": "ANTİK DÜNYANIN TEK MUCİZESİ", "en": "LAST ANCIENT WONDER" }, "subtitle": { "tr": "Kleopatra zamanında bile iki bin beş yüz yıllıktı", "en": "Already 2,500 years old in Cleopatra's time" }, "narration": { "tr": "Kleopatra doğduğunda piramitler çoktan iki bin beş yüz yıllık antik devlerdi.", "en": "By Cleopatra's birth, the pyramids were already 2,500 years old." }, "population": 120000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 130, "pitchDeg": 36, "lookAt": [-12, 6, -10] } },
+    { "durationSec": 4.2, "era": { "tr": "Büyük Deprem", "en": "The Great Quake" }, "flagColor": "#B84A39", "year": { "tr": "1303", "en": "1303" }, "title": { "tr": "BEYAZ KAPLAMANIN SÖKÜLÜŞÜ", "en": "STRIPPED OF WHITE STONE" }, "subtitle": { "tr": "Depremde gevşeyen beyaz taşlar Kahire'ye taşınıyor", "en": "Loosened white casing stones rebuild Cairo" }, "narration": { "tr": "1303 depremiyle gevşeyen beyaz kaplama taşları Kahire'deki cami ve kalelerde kullanılır.", "en": "After the 1303 quake, the white casing stones are hauled to build Cairo." }, "population": 220000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 178, "pitchDeg": 36, "lookAt": [28, 7, 14] } },
+    { "durationSec": 4.2, "era": { "tr": "Memlük & Osmanlı", "en": "Mamluk & Ottoman" }, "flagColor": "#1F5E4B", "year": { "tr": "1517", "en": "1517" }, "title": { "tr": "KAHİRE'NİN YÜKSELİŞİ", "en": "RISE OF CAIRO" }, "subtitle": { "tr": "Nil'in doğusunda kubbeler, batısında çöl devleri", "en": "Domes to the east, ancient giants to the west" }, "narration": { "tr": "Nil'in doğusunda görkemli Kahire yükselirken piramitler basamaklı taş halini alır.", "en": "Grand domes rise across Cairo while the pyramids stand bare." }, "population": 350000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 224, "pitchDeg": 36, "lookAt": [60, 7, 22] } },
+    { "durationSec": 4.2, "era": { "tr": "Keşif Çağı", "en": "Age of Discovery" }, "flagColor": "#4A667A", "year": { "tr": "1880", "en": "1880" }, "title": { "tr": "ARKEOLOGLAR VE GİZLİ ODALAR", "en": "HIDDEN CHAMBERS" }, "subtitle": { "tr": "Dört bin yıllık mühürlü tüneller ilk kez ölçülüyor", "en": "Sealed ancient corridors mapped for the first time" }, "narration": { "tr": "Arkeologlar dev taşların içindeki gizli geçitleri ve kral odasını dünyaya tanıtır.", "en": "Archaeologists map hidden chambers deep inside the stone." }, "population": 650000, "scaleMeters": 100, "secretFact": { "tr": "Piramitlerin iç sıcaklığı dışarıda çöl kavrulurken bile yıl boyu sabit 20 derecedir.", "en": "Inside the Great Pyramid, the temperature stays a constant 20°C year-round." }, "weather": "golden-dawn", "sfx": "industrial", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 272, "pitchDeg": 34, "lookAt": [-58, 7, -14] } },
+    { "durationSec": 4.2, "era": { "tr": "Büyüyen Metropol", "en": "Expanding Metropolis" }, "flagColor": "#C83737", "year": { "tr": "1990", "en": "1990" }, "title": { "tr": "ÇÖLÜN SINIRINDAKİ DEV ŞEHİR", "en": "CITY MEETS THE DESERT" }, "subtitle": { "tr": "Kahire'nin mahalleleri piramitlerin eteğine dayanıyor", "en": "Cairo's avenues reach the foot of the plateau" }, "narration": { "tr": "Yirminci yüzyılda büyüyen Kahire neredeyse piramitlerin gölgesine kadar ulaşır.", "en": "Modern Cairo expands right up to the edge of the ancient plateau." }, "population": 9800000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 318, "pitchDeg": 38, "lookAt": [44, 7, -26] } },
+    { "durationSec": 4.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "AYAKTA KALAN SON MUCİZE", "en": "STILL STANDING" }, "subtitle": { "tr": "Yirmi milyonluk metropol · dört bin beş yüz yıllık sır", "en": "Twenty million strong beside a 4,500-year wonder" }, "narration": { "tr": "Bugün Antik Dünya'nın yedi harikasından ayakta kalan tek eser hâlâ burada parlıyor.", "en": "Today the sole surviving Ancient Wonder still towers over Cairo." }, "population": 22000000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 360, "pitchDeg": 39, "lookAt": [0, 8, 10] } }
+  ]
+}

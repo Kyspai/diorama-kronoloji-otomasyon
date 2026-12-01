@@ -234,6 +234,48 @@
         "shorts",
         "reels"
       ]
+    },
+    {
+      "slug": "canakkale-2500",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "canakkale",
+        "1915",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "piramitler-4500",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "piramitler",
+        "misir",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "kolezyum-2000",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "kolezyum",
+        "roma",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
     }
   ]
 }

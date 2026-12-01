@@ -337,6 +337,8 @@ async function init() {
         nodeIndex: revIndex,
         nodeLocalT: 0.5,
         nodeProgress: revProgress,
+        inRewind: true,
+        rewindT: rT,
         camera,
         cameraYawRad: yaw,
         scaleMeters: lerp(lastNode.scaleMeters ?? 500, firstNode.scaleMeters ?? 200, smoothstep(rT)),
