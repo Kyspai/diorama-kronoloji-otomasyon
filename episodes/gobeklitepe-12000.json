@@ -1,0 +1,65 @@
+{
+  "slug": "gobeklitepe-12000",
+  "seed": 631200,
+  "cityName": { "tr": "GÖBEKLİTEPE", "en": "GÖBEKLİTEPE" },
+  "spanLabel": { "tr": "12.000 YIL", "en": "12,000 YEARS" },
+  "title": { "tr": "Göbeklitepe'nin 12.000 Yılı", "en": "12,000 Years of Göbeklitepe" },
+  "openingHook": {
+    "tr": "Piramitlerden 7.000 yıl önce bu dev tapınağı kim yaptı?",
+    "en": "Who built this giant temple 7,000 years before the pyramids?"
+  },
+  "outroHeadline": { "tr": "Tarih meraklısı arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Mardin mi, İstanbul mu? Yorumda seç 👇",
+    "en": "Next episode: Mardin or Istanbul? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Mardin'in 3.000 Yılı →", "en": "Next: 3,000 Years of Mardin →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "On iki bin yıl sonra tarihin sıfır noktası hâlâ insanlığı şaşırtıyor. Sıradaki bölüm Mardin mi, İstanbul mu? Yorumda seç.",
+    "en": "Twelve thousand years later, history's zero point still amazes humanity. Mardin or Istanbul next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": { "x": -48, "z": -14 }
+  },
+  "structures": [
+    { "id": "sanctuary-d", "type": "amphitheater", "x": -48, "z": -14, "color": "#DFD3BE", "bornAtNode": 0 },
+    { "id": "sanctuary-c", "type": "amphitheater", "x": -18, "z": 22, "rotationY": 1.6, "color": "#D4C6AF", "bornAtNode": 1 },
+    { "id": "stone-ring", "type": "city-walls", "x": -48, "z": -14, "radius": 42, "segments": 18, "bornAtNode": 2, "destroyedAtNode": 4, "destructionType": "dust" },
+    { "id": "karahan-cluster", "type": "fairy-chimneys", "x": 58, "z": -28, "count": 14, "radius": 26, "bornAtNode": 0 },
+    { "id": "neolithic-camp", "type": "sandstone-cluster", "x": -78, "z": 36, "count": 26, "radius": 22, "bornAtNode": 3, "destroyedAtNode": 5, "destructionType": "dust" },
+    { "id": "harran-settlement", "type": "sandstone-cluster", "x": 62, "z": 38, "count": 32, "radius": 24, "bornAtNode": 6 },
+    { "id": "urfa-citadel", "type": "ancient-citadel", "x": 68, "z": -62, "bornAtNode": 7 },
+    { "id": "visitor-grid", "type": "grid-quarter", "x": -84, "z": -74, "rows": 4, "cols": 4, "spacing": 7.8, "bornAtNode": 9 },
+    { "id": "sanliurfa-modern", "type": "modern-district", "x": 102, "z": 78, "count": 22, "radius": 30, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "D Tapınağı", "en": "Enclosure D" }, "x": -48, "z": -14, "yOffset": 12, "bornAtNode": 0 },
+    { "name": { "tr": "C Tapınağı", "en": "Enclosure C" }, "x": -18, "z": 22, "yOffset": 12, "bornAtNode": 1 },
+    { "name": { "tr": "Taş Tepeler", "en": "Taş Tepeler" }, "x": 58, "z": -28, "yOffset": 14, "bornAtNode": 2 },
+    { "name": { "tr": "Urfa Kalesi", "en": "Urfa Citadel" }, "x": 68, "z": -62, "yOffset": 15, "bornAtNode": 7 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Buzul Çağı Sonu", "en": "End of Ice Age" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 9600", "en": "9600 BCE" }, "title": { "tr": "TARİHİN SIFIR NOKTASI", "en": "ZERO POINT OF HISTORY" }, "subtitle": { "tr": "Altı metrelik T biçimli dikilitaşlar yükseliyor", "en": "Six-meter T-shaped monoliths rise on the hill" }, "narration": { "tr": "On iki bin yıl önce avcı-toplayıcılar altı metrelik T biçimli taşları diker.", "en": "Twelve thousand years ago, hunter-gatherers raise six-meter stone pillars." }, "population": 500, "scaleMeters": 100, "secretFact": { "tr": "Göbeklitepe, Mısır Piramitleri'nden yedi bin yıl, Stonehenge'den altı bin yıl daha eskidir.", "en": "Göbeklitepe predates Egypt's Pyramids by 7,000 years and Stonehenge by 6,000." }, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 35, "lookAt": [-46, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Taş Tepeler", "en": "Stone Hills" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 9200", "en": "9200 BCE" }, "title": { "tr": "HAYVAN KABARTMALI TAPINAKLAR", "en": "CARVED SANCTUARIES" }, "subtitle": { "tr": "Tilki, turna ve yaban domuzu oymalı dev sütunlar", "en": "Pillars carved with foxes, cranes, and boars" }, "narration": { "tr": "On altı tonluk taşlara tilki, aslan ve turna kabartmaları özenle oyulur.", "en": "Foxes, lions, and cranes are carved into sixteen-ton limestone pillars." }, "population": 1200, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 35, "lookAt": [-24, 6, 14] } },
+    { "durationSec": 5.2, "era": { "tr": "Tören Merkezi", "en": "Ceremonial Hub" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 8800", "en": "8800 BCE" }, "title": { "tr": "İLK BÜYÜK BULUŞMA", "en": "FIRST GREAT GATHERING" }, "subtitle": { "tr": "Yüzlerce insanın şölen ve ritüel merkezi", "en": "Hundreds gathering for ancient feasts and rites" }, "narration": { "tr": "Çevredeki kabileler bu kutsal tepede ilk büyük toplu törenlerde buluşur.", "en": "Tribes across the plains gather on this sacred hill for great rituals." }, "population": 2000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 36, "lookAt": [-42, 6, -8] } },
+    { "durationSec": 5.2, "era": { "tr": "Tarımın Doğuşu", "en": "Birth of Farming" }, "flagColor": "#6F8A7A", "year": { "tr": "MÖ 8500", "en": "8500 BCE" }, "title": { "tr": "İLK BUĞDAY EVCİLLEŞİYOR", "en": "FIRST WHEAT HARVESTED" }, "subtitle": { "tr": "Önce tapınak kuruldu, sonra yerleşik tarım geldi", "en": "First came the temple, then came farming" }, "narration": { "tr": "Tapınağı beslemek için yakındaki Karacadağ'da ilk buğday tarımı başlar.", "en": "To feed the builders, humanity domesticates the first wheat nearby." }, "population": 2500, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 36, "lookAt": [-66, 6, 26] } },
+    { "durationSec": 5.2, "era": { "tr": "Büyük Gömülme", "en": "The Great Burial" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 8000", "en": "8000 BCE" }, "title": { "tr": "BİLİNÇLİ OLARAK GÖMÜLEN SIR", "en": "DELIBERATELY BURIED" }, "subtitle": { "tr": "Tapınaklar tonlarca toprakla örtülüp saklanıyor", "en": "Temples carefully covered under tons of earth" }, "narration": { "tr": "Sekiz bin yıl önce tapınaklar bilinmeyen bir nedenle tonlarca toprakla örtülür.", "en": "Eight millennia ago, the temples are deliberately buried beneath earth." }, "population": 800, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [-44, 6, -8] } },
+    { "durationSec": 5.2, "era": { "tr": "Sessiz Tepeler", "en": "Silent Mounds" }, "flagColor": "#4A667A", "year": { "tr": "MÖ 3000", "en": "3000 BCE" }, "title": { "tr": "ON BİN YILLIK UYKU", "en": "TEN-THOUSAND-YEAR SLEEP" }, "subtitle": { "tr": "İmparatorluklar geçerken toprağın altında kalan sır", "en": "Empires rise and fall while the secret sleeps" }, "narration": { "tr": "Sümerler, Mısırlılar ve Romalılar geçerken Göbeklitepe toprağın altında uyur.", "en": "While Sumer, Egypt, and Rome rise and fall, Göbeklitepe sleeps unseen." }, "population": 300, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 37, "lookAt": [-36, 6, 8] } },
+    { "durationSec": 5.2, "era": { "tr": "Harran & Edessa", "en": "Harran & Edessa" }, "flagColor": "#B58D3D", "year": { "tr": "MS 200", "en": "200 CE" }, "title": { "tr": "OVADA YENİ MEDENİYETLER", "en": "EMPIRES ON THE PLAIN" }, "subtitle": { "tr": "Harran ovasında büyüyen ticaret ve bilim", "en": "Trade and learning flourishing on the plain" }, "narration": { "tr": "Harran ovasında yeni şehirler kurulur ama tepedeki sır hâlâ keşfedilmemiştir.", "en": "New cities bloom on the plain while the hilltop secret stays hidden." }, "population": 18000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 36, "lookAt": [54, 6, 32] } },
+    { "durationSec": 5.2, "era": { "tr": "Urfa & Orta Çağ", "en": "Medieval Urfa" }, "flagColor": "#2D7A6E", "year": { "tr": "1144", "en": "1144" }, "title": { "tr": "PEYGAMBERLER ŞEHRİ", "en": "CITY OF PROPHETS" }, "subtitle": { "tr": "Urfa kalesi yükselirken tepede yalnız bir dut ağacı", "en": "Urfa Castle rises beside the lone mulberry hill" }, "narration": { "tr": "Urfa kalesi yükselirken Göbeklitepe'nin üstünde sadece yalnız bir dut ağacı vardır.", "en": "As Urfa Castle rises, only a lone mulberry tree marks Göbeklitepe." }, "population": 35000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [62, 7, -54] } },
+    { "durationSec": 5.2, "era": { "tr": "Büyük Keşif", "en": "The Discovery" }, "flagColor": "#C83737", "year": { "tr": "1994", "en": "1994" }, "title": { "tr": "TARİHİ YENİDEN YAZAN KAZI", "en": "HISTORY REWRITTEN" }, "subtitle": { "tr": "Klaus Schmidt ve Şanlıurfa'nın dünya keşfi", "en": "Excavations shatter old timelines of civilization" }, "narration": { "tr": "Bin dokuz yüz doksan dörtte başlayan kazılar tüm insanlık tarihini baştan yazar.", "en": "Excavations in nineteen ninety-four rewrite the story of human civilization." }, "population": 250000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 35, "lookAt": [-46, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "UNESCO Mirası", "en": "UNESCO World Heritage" }, "flagColor": "#C83737", "year": { "tr": "2018", "en": "2018" }, "title": { "tr": "DÜNYA MİRASI GÖBEKLİTEPE", "en": "UNESCO WORLD HERITAGE" }, "subtitle": { "tr": "Koruma çatısı ve milyonlarca meraklı ziyaretçi", "en": "Protective canopy and global awe" }, "narration": { "tr": "İki bin on sekizde UNESCO Dünya Mirası olan tepe tüm dünyanın odağına yerleşir.", "en": "Named a UNESCO World Heritage site in twenty eighteen, the world takes notice." }, "population": 600000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [-46, 6, -34] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "HALA KAZILAN %90'LIK SIR", "en": "90% STILL UNEXCAVATED" }, "subtitle": { "tr": "Taş Tepeler'de her yıl yeni bir gizem açılıyor", "en": "Most of the sanctuary still lies beneath the earth" }, "narration": { "tr": "Ve bugün Göbeklitepe'nin yüzde doksanı hâlâ toprağın altında keşfedilmeyi bekliyor.", "en": "And today ninety percent of Göbeklitepe still awaits discovery beneath the soil." }, "population": 850000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

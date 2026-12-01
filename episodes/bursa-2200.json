@@ -1,0 +1,274 @@
+{
+  "slug": "bursa-2200",
+  "seed": 132601,
+  "cityName": {
+    "tr": "BURSA",
+    "en": "BURSA"
+  },
+  "spanLabel": {
+    "tr": "2.200 YIL",
+    "en": "2,200 YEARS"
+  },
+  "title": {
+    "tr": "Bursa'nın 2.200 Yılı",
+    "en": "2,200 Years of Bursa in 90 Seconds"
+  },
+  "outroHeadline": {
+    "tr": "Bursalı arkadaşına gönder",
+    "en": "Send this to a friend from Bursa"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm: Ayasofya'nın 1.500 Yılı →",
+    "en": "Next Episode: 1,500 Years of Hagia Sophia →"
+  },
+  "rewindHookSec": 1.8,
+  "finaleNarration": {
+    "tr": "İki bin iki yüz yıl sonra, Uludağ eteklerindeki Bitinya kalesinden bugünün dev sanayi ve tarih kentine. Sıradaki şehir hangisi olsun, yorumlara yaz.",
+    "en": "Two thousand two hundred years later, from a hilltop fortress beneath Mount Uludağ to a glowing modern metropolis. Which city next? Comment below."
+  },
+  "splitWipeDurationSec": 4.5,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 24,
+    "riverFrequency": 0.015,
+    "riverWidth": 22,
+    "citadelHill": { "x": -56, "z": -16 }
+  },
+  "structures": [
+    { "id": "uludag-forest-west", "type": "forest-grove", "x": -118, "z": -78, "count": 44, "radius": 46, "bornAtNode": 0 },
+    { "id": "uludag-forest-south", "type": "forest-grove", "x": -96, "z": 78, "count": 38, "radius": 42, "bornAtNode": 0 },
+    { "id": "ova-forest-east", "type": "forest-grove", "x": 106, "z": -72, "count": 36, "radius": 44, "bornAtNode": 0, "destroyedAtNode": 8, "destructionType": "dust" },
+    { "id": "hisar-citadel", "type": "ancient-citadel", "x": -56, "z": -16, "bornAtNode": 0 },
+    { "id": "prusa-town", "type": "sandstone-cluster", "x": -72, "z": 26, "count": 42, "radius": 26, "bornAtNode": 1, "destroyedAtNode": 4, "destructionType": "fire" },
+    { "id": "bithynia-walls", "type": "city-walls", "x": -64, "z": 4, "radius": 52, "segments": 24, "bornAtNode": 2 },
+    { "id": "irgandi-bridge", "type": "stone-bridge", "x": -4, "z": 12, "length": 30, "rotationY": 0.08, "bornAtNode": 3 },
+    { "id": "ulu-cami", "type": "dome-monument", "x": -36, "z": 28, "minarets": 2, "color": "#E4D7C3", "domeColor": "#52555A", "bornAtNode": 5 },
+    { "id": "hanlar-quarter", "type": "sandstone-cluster", "x": -46, "z": 62, "count": 48, "radius": 26, "bornAtNode": 5 },
+    { "id": "yesil-kulliye", "type": "dome-monument", "x": 58, "z": 22, "minarets": 2, "color": "#E6DEC8", "domeColor": "#3C7A72", "bornAtNode": 6 },
+    { "id": "setbasi-quarter", "type": "sandstone-cluster", "x": 68, "z": -24, "count": 46, "radius": 28, "bornAtNode": 6 },
+    { "id": "mudanya-station", "type": "train-station", "x": 42, "z": 66, "rotationY": -1.57, "bornAtNode": 7 },
+    { "id": "altiparmak-grid", "type": "grid-quarter", "x": -88, "z": -52, "rows": 5, "cols": 5, "spacing": 7.4, "bornAtNode": 7 },
+    { "id": "cumhuriyet-grid", "type": "grid-quarter", "x": 86, "z": 64, "rows": 5, "cols": 6, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "nilufer-bridge", "type": "modern-bridge", "x": 6, "z": -48, "length": 54, "rotationY": -0.05, "bornAtNode": 9 },
+    { "id": "nilufer-skyline", "type": "modern-district", "x": -96, "z": -118, "count": 28, "radius": 34, "bornAtNode": 9 },
+    { "id": "osmangazi-modern", "type": "modern-district", "x": 112, "z": -18, "count": 26, "radius": 32, "bornAtNode": 10 },
+    { "id": "yildirim-grid", "type": "grid-quarter", "x": 118, "z": 58, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Bursa Hisarı", "en": "Bursa Citadel" }, "x": -56, "z": -16, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Irgandı Köprüsü", "en": "Irgandı Bridge" }, "x": -4, "z": 12, "yOffset": 10, "bornAtNode": 3 },
+    { "name": { "tr": "Ulu Cami", "en": "Grand Mosque" }, "x": -36, "z": 28, "yOffset": 18, "bornAtNode": 5 },
+    { "name": { "tr": "Yeşil Külliye", "en": "Green Mosque" }, "x": 58, "z": 22, "yOffset": 18, "bornAtNode": 6 },
+    { "name": { "tr": "Mudanya Hattı", "en": "Mudanya Railway" }, "x": 42, "z": 66, "yOffset": 13, "bornAtNode": 7 }
+  ],
+  "nodes": [
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Bitinya Krallığı", "en": "Kingdom of Bithynia" },
+      "flagColor": "#8E6B4B",
+      "year": { "tr": "MÖ 185", "en": "185 BCE" },
+      "title": { "tr": "PRUSA KALESİ KURULUYOR", "en": "PRUSA CITADEL FOUNDED" },
+      "subtitle": { "tr": "Kral I. Prusias ve Hannibal'ın planı · Uludağ yamacında ilk sur", "en": "Planned by King Prusias I & Hannibal · fortress on Uludağ slopes" },
+      "narration": {
+        "tr": "Milattan önce yüz seksen beşte, Kral Prusias Uludağ eteklerindeki sarp terasta Prusa kalesini kuruyor.",
+        "en": "In one eighty-five BCE, King Prusias founds the hilltop citadel of Prusa beneath Mount Uludağ."
+      },
+      "population": 3500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 32, "pitchDeg": 37, "lookAt": [-46, 6, -12] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Roma Dönemi", "en": "Roman Era" },
+      "flagColor": "#9C2F2F",
+      "year": { "tr": "MS 110", "en": "110 CE" },
+      "title": { "tr": "KAPLICALAR VE ROMA ŞEHRİ", "en": "THERMAL BATHS & ROMAN TOWN" },
+      "subtitle": { "tr": "Şifalı sıcak sular · taş hamamlar ve büyüyen yamaç mahalleleri", "en": "Healing thermal springs · Roman baths and terraced quarters" },
+      "narration": {
+        "tr": "Roma döneminde şifalı kaplıcalar şehri üne kavuşturur; kale eteklerinde taş mahalleler hızla yayılır.",
+        "en": "Under Roman rule, healing thermal baths bring fame as stone quarters spread below the fortress."
+      },
+      "population": 18000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 58, "pitchDeg": 35, "lookAt": [-56, 6, 12] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Bizans Çağı", "en": "Byzantine Era" },
+      "flagColor": "#B58D3D",
+      "year": { "tr": "MS 550", "en": "550 CE" },
+      "title": { "tr": "GÜÇLENEN HİSAR SURLARI", "en": "FORTIFIED HISAR WALLS" },
+      "subtitle": { "tr": "İpek dokumacılığının doğuşu · Anadolu'nun korunaklı kalesi", "en": "Birth of silk weaving · fortified stronghold of Anatolia" },
+      "narration": {
+        "tr": "Altıncı yüzyılda güçlü hisar surları kenti kuşatır; Bursa Anadolu'nun ilk ipek merkezlerinden birine dönüşür.",
+        "en": "In the sixth century, thick walls enclose the city as Bursa becomes an early center of silk."
+      },
+      "population": 32000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 86, "pitchDeg": 38, "lookAt": [-56, 6, 4] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Kervan & Köprü Çağı", "en": "Caravan & Bridge Era" },
+      "flagColor": "#4A667A",
+      "year": { "tr": "1240", "en": "1240" },
+      "title": { "tr": "ÇARŞILI TAŞ KÖPRÜ", "en": "THE ARTISAN STONE BRIDGE" },
+      "subtitle": { "tr": "Gökdere'yi aşan kemerli geçit · iki yakayı bağlayan ticaret", "en": "Arched stone crossing · uniting eastern and western trade" },
+      "narration": {
+        "tr": "On üçüncü yüzyılda dereyi aşan taş köprü iki yakayı birleştirir; kervanlar şehrin kapısına dayanır.",
+        "en": "In the thirteenth century, a stone bridge spans the stream, drawing caravans to the city gates."
+      },
+      "population": 38000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Üzerinde zanaatkâr dükkânları bulunan Irgandı, dünyanın en eski çarşılı köprülerindendir.",
+        "en": "Lined with artisan workshops, Irgandı is one of the world's oldest inhabited bazaar bridges."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 116, "pitchDeg": 32, "lookAt": [-4, 6, 12] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Osmanlı Kuşatması", "en": "Ottoman Siege" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1326", "en": "1326" },
+      "title": { "tr": "İLK OSMANLI BAŞKENTİ", "en": "FIRST OTTOMAN CAPITAL" },
+      "subtitle": { "tr": "On yıllık abluka sona eriyor · Orhan Gazi surları açıyor", "en": "Ten-year blockade ends · Orhan Gazi claims the new capital" },
+      "narration": {
+        "tr": "Bin üç yüz yirmi altıda uzun kuşatma sona erer; Bursa, Osmanlı Devleti'nin ilk başkenti ilan edilir.",
+        "en": "In thirteen twenty-six, the long siege ends and Bursa becomes the very first Ottoman capital."
+      },
+      "population": 26000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": ["siege-cannon-sparks", "waving-era-flags"],
+      "camera": { "yawDeg": 150, "pitchDeg": 36, "lookAt": [-52, 6, 12] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "İpek Başkenti", "en": "Capital of Silk" },
+      "flagColor": "#1F5E4B",
+      "year": { "tr": "1399", "en": "1399" },
+      "title": { "tr": "ULU CAMİ VE HANLAR BÖLGESİ", "en": "GRAND MOSQUE & SILK BAZAARS" },
+      "subtitle": { "tr": "Yirmi kubbeli başyapıt · Koza Han ve dünyanın ipek pazarı", "en": "Twenty-domed masterpiece · Koza Han and the global silk market" },
+      "narration": {
+        "tr": "Bin üç yüz doksan dokuzda Ulu Cami yükselir; hanlar ve kapalı çarşılar Bursa'yı İpek Yolu'nun kalbi yapar.",
+        "en": "In thirteen ninety-nine, the Grand Mosque rises alongside silk inns that anchor the Silk Road."
+      },
+      "population": 68000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Yıldırım Bayezid yirmi cami yerine yirmi kubbeli tek bir Ulu Cami yaptırmaya karar verdi.",
+        "en": "Sultan Bayezid I fulfilled a vow for twenty mosques by building one Grand Mosque with twenty domes."
+      },
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": ["trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 186, "pitchDeg": 33, "lookAt": [-36, 8, 28] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Kış & Yeşil Külliye", "en": "Winter & Green Complex" },
+      "flagColor": "#1F5E4B",
+      "year": { "tr": "1424", "en": "1424" },
+      "title": { "tr": "ULUDAĞ'DA KAR VE YEŞİL TÜRBE", "en": "SNOW & THE GREEN TOMB" },
+      "subtitle": { "tr": "Turkuaz çinili şaheser · doğu yakasında yükselen yeni mahalleler", "en": "Turquoise-tiled landmark · snow falling over eastern hills" },
+      "narration": {
+        "tr": "Uludağ'dan inen karlar altında doğu yakasında Yeşil Külliye yükselir; şehir iki yakada büyür.",
+        "en": "Beneath winter snow from Mount Uludağ, the turquoise Green Complex crowns the eastern ridge."
+      },
+      "population": 95000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": ["trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 222, "pitchDeg": 35, "lookAt": [52, 7, 14] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Demiryolu & İpek Fabrikaları", "en": "Railway & Silk Mills" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1892", "en": "1892" },
+      "title": { "tr": "MUDANYA BUHARLI TRENİ", "en": "THE MUDANYA STEAM TRAIN" },
+      "subtitle": { "tr": "Marmara'ya uzanan demiryolu · modern ızgara caddeler", "en": "Iron rails reaching the Marmara · modern grid avenues" },
+      "narration": {
+        "tr": "Bin sekiz yüz doksan ikide Mudanya demiryolu açılır; buharlı trenler Bursa ipeğini dünyaya taşır.",
+        "en": "In eighteen ninety-two, the Mudanya railway opens, carrying Bursa's silk by steam to the sea."
+      },
+      "population": 135000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": ["steam-train", "river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 258, "pitchDeg": 35, "lookAt": [36, 6, 56] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Cumhuriyet & Sanayi", "en": "Republic & Industry" },
+      "flagColor": "#C83737",
+      "year": { "tr": "1950", "en": "1950" },
+      "title": { "tr": "OVAYA TAŞAN MODERN ŞEHİR", "en": "EXPANSION INTO THE PLAIN" },
+      "subtitle": { "tr": "Tekstil ve dokuma fabrikaları · genişleyen bulvarlar", "en": "Textile mills and new avenues · the city spills into the valley" },
+      "narration": {
+        "tr": "Cumhuriyetle birlikte tekstil ve sanayi atılımı başlar; şehir yamaçlardan geniş Bursa ovasına taşar.",
+        "en": "In the republic era, textile industry booms and modern boulevards expand across the fertile plain."
+      },
+      "population": 265000,
+      "scaleMeters": 500,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": ["steam-train", "waving-era-flags"],
+      "camera": { "yawDeg": 294, "pitchDeg": 40, "lookAt": [26, 6, 20] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Otomotiv & Metropol", "en": "Automotive Metropolis" },
+      "flagColor": "#C83737",
+      "year": { "tr": "1990", "en": "1990" },
+      "title": { "tr": "SANAYİ DEVİ VE NİLÜFER", "en": "INDUSTRIAL GIANT & NİLÜFER" },
+      "subtitle": { "tr": "Yeni köprüler ve batı koridoru · bir milyonu aşan nüfus", "en": "New bridges and western corridor · surpassing one million" },
+      "narration": {
+        "tr": "Doksanlarda otomotiv ve sanayiyle nüfus bir milyonu aşar; batıda modern Nilüfer ilçesi yükselir.",
+        "en": "By the nineteen nineties, automotive industry pushes the city past one million into modern Nilüfer."
+      },
+      "population": 1250000,
+      "scaleMeters": 500,
+      "weather": "golden-dawn",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 328, "pitchDeg": 40, "lookAt": [-20, 7, -44] }
+    },
+    {
+      "durationSec": 8.2,
+      "era": { "tr": "Bugün", "en": "Present Day" },
+      "flagColor": "#C83737",
+      "year": { "tr": "2026", "en": "2026" },
+      "title": { "tr": "YEŞİL BURSA'NIN IŞIKLARI", "en": "LIGHTS OF GREEN BURSA" },
+      "subtitle": { "tr": "3,2 milyonluk metropol · altı yüz yıllık kubbelerle modern kuleler", "en": "3.2-million metropolis · centuries-old domes beside glowing towers" },
+      "narration": {
+        "tr": "Ve bugün, üç milyonu aşan nüfusuyla Bursa; Osmanlı kubbeleri ve parlayan kuleleriyle Uludağ'ın eteklerinde yaşıyor.",
+        "en": "And today, over three million strong, Bursa glows beneath Uludağ where Ottoman domes meet modern towers."
+      },
+      "population": 3240000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 364, "pitchDeg": 39, "lookAt": [0, 8, 4] }
+    }
+  ]
+}

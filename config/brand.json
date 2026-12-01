@@ -1,0 +1,12 @@
+{
+  "channelName": {
+    "tr": "Katman Tarih",
+    "en": "Layers of Time"
+  },
+  "handle": {
+    "tr": "katmantarih3d",
+    "en": "layersoftime3d"
+  },
+  "emblemText": "KT",
+  "accentGold": "#D4A843"
+}

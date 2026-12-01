@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D İzometrik Tarihsel Diorama Engine v2</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23D4A843'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <!-- 3D WebGL Canvas -->
+    <canvas id="diorama-canvas"></canvas>
+
+    <!-- Tilt-Shift Blur & Smoky Vignette -->
+    <div class="tilt-shift-top"></div>
+    <div class="tilt-shift-bottom"></div>
+    <div class="vignette-overlay"></div>
+
+    <!-- 3D Projected Floating Place Labels -->
+    <div id="floating-labels"></div>
+
+    <!-- Before / After Golden Split-Wipe Divider (v2 #4) -->
+    <div id="split-wipe-overlay" class="hidden">
+      <div id="split-wipe-line">
+        <div class="split-wipe-handle"></div>
+      </div>
+      <div id="split-label-before" class="split-badge"></div>
+      <div id="split-label-after" class="split-badge"></div>
+    </div>
+
+    <!-- HUD Layer -->
+    <div id="hud">
+      <!-- Top-Left: City Identity Pill + Era + Flag + Disclaimer -->
+      <header id="hud-top-left">
+        <div id="city-identity-pill">
+          <span class="city-pin-dot"></span>
+          <span id="city-identity-name"></span>
+          <span class="city-pill-sep">·</span>
+          <span id="city-identity-span"></span>
+        </div>
+        <div id="era-micro-label">DÖNEM</div>
+        <div class="era-title-row">
+          <div id="era-flag-wrap" aria-hidden="true"></div>
+          <h2 id="era-title"></h2>
+        </div>
+        <div class="era-gold-line"></div>
+        <p id="opening-disclaimer"></p>
+      </header>
+
+      <!-- Top-Right: Live Rotating Compass Rose -->
+      <div id="hud-top-right">
+        <div id="compass-ring">
+          <svg id="compass-rose" viewBox="0 0 80 80" width="76" height="76">
+            <circle cx="40" cy="40" r="35" fill="rgba(16, 18, 22, 0.36)" stroke="rgba(242, 239, 233, 0.35)" stroke-width="1.2" />
+            <circle cx="40" cy="40" r="29" fill="none" stroke="rgba(212, 168, 67, 0.35)" stroke-width="0.8" stroke-dasharray="2 3" />
+            <polygon points="40,10 44.5,40 40,35 35.5,40" fill="#D4A843" />
+            <polygon points="40,70 44.5,40 40,45 35.5,40" fill="rgba(242, 239, 233, 0.7)" />
+            <polygon points="10,40 40,36 35,40 40,44" fill="rgba(242, 239, 233, 0.45)" />
+            <polygon points="70,40 40,36 45,40 40,44" fill="rgba(242, 239, 233, 0.45)" />
+            <circle cx="40" cy="40" r="2.8" fill="#F2EFE9" />
+            <text x="40" y="21" text-anchor="middle" fill="#D4A843" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1">N</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Opening Viral Hook Banner (visible during rewind hook) -->
+      <div id="opening-hook-banner" class="frosted-card">
+        <span class="hook-badge-dot"></span>
+        <span id="opening-hook-text"></span>
+      </div>
+
+      <!-- Zoom-In 100m Secret Detail Micro Card (v2 #6) -->
+      <aside id="secret-fact-card" class="frosted-card">
+        <div class="secret-fact-badge">
+          <span class="secret-dot"></span>
+          <span id="secret-fact-label">GİZLİ DETAY · 100 m</span>
+        </div>
+        <p id="secret-fact-text"></p>
+      </aside>
+
+      <!-- Lower-Left: Scale Bar + Live Population + Museum Plaque -->
+      <section id="hud-lower-left">
+        <div class="telemetry-row">
+          <div id="scale-bar-wrap">
+            <div id="scale-bar-line"></div>
+            <span id="scale-bar-text">200 m</span>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div id="population-wrap">
+            <span id="population-label">NÜFUS</span>
+            <span id="population-value">0</span>
+            <span id="population-trend"></span>
+          </div>
+        </div>
+
+        <div id="plaque-content">
+          <div id="plaque-year"></div>
+          <h1 id="plaque-title"></h1>
+          <p id="plaque-subtitle"></p>
+        </div>
+      </section>
+
+      <!-- Synchronized Karaoke Narration Captions -->
+      <div id="live-caption-bar" aria-live="off">
+        <div id="live-caption-text"></div>
+      </div>
+
+      <!-- Bottom: 11-Node Horizontal Gold Timeline + Brand Badge -->
+      <footer id="hud-bottom">
+        <div id="timeline-bar">
+          <div class="timeline-track">
+            <div id="timeline-fill"></div>
+          </div>
+          <div id="timeline-nodes"></div>
+        </div>
+
+        <div id="brand-badge">
+          <div class="brand-emblem" id="brand-emblem">KT</div>
+          <span id="brand-handle">@katmantarih3d</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Dual-Hook Viral Outro CTA Card (v2 #9) -->
+    <div id="outro-overlay">
+      <div class="outro-card frosted-card">
+        <div class="outro-emblem-ring">
+          <span id="outro-emblem">KT</span>
+        </div>
+        <h2 id="outro-headline"></h2>
+        <div class="outro-cta-button" id="outro-button">➤ GÖNDER</div>
+        <div class="outro-divider"></div>
+        <p id="outro-secondary-prompt"></p>
+        <div id="outro-next-episode" class="outro-next-pill hidden"></div>
+        <div class="outro-footer" id="outro-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Live Preview Controls (hidden during Puppeteer headless render) -->
+  <div id="preview-controls" class="hidden">
+    <button id="btn-play-pause">⏸</button>
+    <input id="scrubber" type="range" min="0" max="90" step="0.033" value="0" />
+    <span id="time-readout">00.0s / 90.0s</span>
+    <button id="btn-lang">TR / EN</button>
+  </div>
+
+  <script type="module" src="./diorama-engine.js"></script>
+</body>
+</html>

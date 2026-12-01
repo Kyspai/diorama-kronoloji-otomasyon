@@ -1,0 +1,102 @@
+name: Katman Tarih — Instant Partial Upload Recovery (30m Watchdog)
+
+on:
+  schedule:
+    # Günde sadece 2 kez (yayın saatlerinden ~1.5 saat sonra: 10:45 ve 21:45 TR).
+    # (GitHub her 9 sn'lik işi 1 tam dakika saydığı için 30 dk cron yerine günde 2 kez -> ayda 1.380 dk tasarruf!)
+    - cron: '45 7,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: katman-tarih-publish
+  cancel-in-progress: false
+
+jobs:
+  recover-missing-platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if any episode is stuck in 'partial' state
+        id: check
+        run: |
+          node -e "
+            const fs = require('fs');
+            const q = JSON.parse(fs.readFileSync('episodes/queue.json', 'utf8'));
+            const p = q.episodes.find((e) => e.status === 'partial');
+            const out = process.env.GITHUB_OUTPUT;
+            if (p) {
+              console.log('Partial episode detected -> immediate recovery:', p.slug);
+              fs.appendFileSync(out, 'has_partial=true\nslug=' + p.slug + '\nlang=' + (p.lang || 'tr') + '\n');
+            } else {
+              console.log('No partial episode pending. Exiting cleanly.');
+              fs.appendFileSync(out, 'has_partial=false\n');
+            }
+          "
+
+      - name: Setup Node.js 22
+        if: steps.check.outputs.has_partial == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download already-rendered MP4 artifact from latest pipeline run (skip 50-min re-render)
+        if: steps.check.outputs.has_partial == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID=$(gh run list --workflow=daily-diorama.yml --limit 5 --json databaseId --jq '.[0].databaseId' || true)
+          if [ -n "$RUN_ID" ]; then
+            echo "Downloading katman-tarih-video artifact from run $RUN_ID..."
+            mkdir -p "output/${{ steps.check.outputs.slug }}"
+            gh run download "$RUN_ID" -n katman-tarih-video -D output || true
+            # upload-artifact@v4 strips subdirectory prefix when only 1 file matches; normalize path!
+            if [ -f "output/${{ steps.check.outputs.slug }}-${{ steps.check.outputs.lang }}.mp4" ]; then
+              mv "output/${{ steps.check.outputs.slug }}-${{ steps.check.outputs.lang }}.mp4" "output/${{ steps.check.outputs.slug }}/${{ steps.check.outputs.slug }}-${{ steps.check.outputs.lang }}.mp4"
+            fi
+            ls -lhR output || true
+          fi
+
+      - name: Install FFmpeg (and Chromium only if MP4 artifact was unavailable)
+        if: steps.check.outputs.has_partial == 'true'
+        run: |
+          sudo apt-get update
+          if [ -f "output/${{ steps.check.outputs.slug }}/${{ steps.check.outputs.slug }}-${{ steps.check.outputs.lang }}.mp4" ]; then
+            echo "Rendered MP4 restored from artifact -> skipping Chromium install!"
+            sudo apt-get install -y ffmpeg
+          else
+            echo "Artifact MP4 not found -> installing FFmpeg + Chromium for fallback render..."
+            sudo apt-get install -y ffmpeg chromium-browser || sudo apt-get install -y ffmpeg chromium
+          fi
+
+      - name: Install npm dependencies
+        if: steps.check.outputs.has_partial == 'true'
+        run: npm install --ignore-scripts
+
+      - name: Immediately Complete Missing Platform Upload
+        if: steps.check.outputs.has_partial == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node publish/auto-publish.mjs
+
+      - name: Commit recovered queue.json
+        if: steps.check.outputs.has_partial == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet episodes/; then
+            git add episodes/
+            git commit -m "chore(episodes): immediate partial platform recovery [skip ci]"
+            git push
+          fi

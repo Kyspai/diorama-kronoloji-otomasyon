@@ -1,0 +1,8 @@
+node_modules/
+output/
+.env
+render/.env
+publish/youtube-client-secret.json
+publish/youtube-token.json
+*.log
+.DS_Store

@@ -1,0 +1,65 @@
+{
+  "slug": "trabzon-4000",
+  "seed": 614001,
+  "cityName": { "tr": "TRABZON", "en": "TRABZON" },
+  "spanLabel": { "tr": "4.000 YIL", "en": "4,000 YEARS" },
+  "title": { "tr": "Trabzon'un 4.000 Yılı", "en": "4,000 Years of Trabzon" },
+  "openingHook": {
+    "tr": "Karadeniz'in sarp kayalıklarında bir imparatorluk nasıl kuruldu?",
+    "en": "How did an empire rise on the steep Black Sea cliffs?"
+  },
+  "outroHeadline": { "tr": "Trabzonlu arkadaşına gönder", "en": "Send to a friend from Trabzon" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Antalya mı, Gaziantep mi? Yorumda seç 👇",
+    "en": "Next episode: Antalya or Gaziantep? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Antalya'nın 2.200 Yılı →", "en": "Next: 2,200 Years of Antalya →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Dört bin yıl sonra antik Trapezus'tan Karadeniz'in incisi Trabzon'a. Sıradaki bölüm Antalya mı, Gaziantep mi? Yorumda seç.",
+    "en": "Four thousand years later, from ancient Trapezus to the pearl of the Black Sea. Antalya or Gaziantep next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 24,
+    "riverFrequency": 0.015,
+    "riverWidth": 32,
+    "citadelHill": { "x": -58, "z": -16 }
+  },
+  "structures": [
+    { "id": "trabzon-citadel", "type": "ancient-citadel", "x": -58, "z": -16, "bornAtNode": 0 },
+    { "id": "trapezus-harbor-light", "type": "lighthouse", "x": 28, "z": 12, "bornAtNode": 1 },
+    { "id": "roman-aqueduct", "type": "aqueduct", "x": -90, "z": 52, "length": 44, "rotationY": 0.3, "bornAtNode": 2 },
+    { "id": "ortahisar-walls", "type": "city-walls", "x": -58, "z": -16, "radius": 48, "segments": 22, "bornAtNode": 2 },
+    { "id": "ortahisar-quarter", "type": "sandstone-cluster", "x": -44, "z": 40, "count": 38, "radius": 24, "bornAtNode": 3 },
+    { "id": "ayasofya-trabzon", "type": "dome-monument", "x": 58, "z": -28, "minarets": 0, "color": "#E6DEC8", "domeColor": "#635A4E", "bornAtNode": 4 },
+    { "id": "gulbahar-minaret", "type": "minaret-spire", "x": 66, "z": -34, "bornAtNode": 6 },
+    { "id": "kemeralti-bazaar", "type": "sandstone-cluster", "x": 56, "z": 38, "count": 40, "radius": 25, "bornAtNode": 6 },
+    { "id": "uzunsokak-grid", "type": "grid-quarter", "x": -84, "z": -74, "rows": 4, "cols": 5, "spacing": 7.6, "bornAtNode": 7 },
+    { "id": "boztepe-grid", "type": "grid-quarter", "x": 86, "z": 66, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "coastal-viaduct", "type": "modern-bridge", "x": 4, "z": -56, "length": 56, "rotationY": 0.05, "bornAtNode": 9 },
+    { "id": "yomra-skyline", "type": "modern-district", "x": 102, "z": -72, "count": 26, "radius": 32, "bornAtNode": 9 },
+    { "id": "meydan-modern", "type": "modern-district", "x": -96, "z": 78, "count": 24, "radius": 30, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Ortahisar Kalesi", "en": "Ortahisar Castle" }, "x": -58, "z": -16, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Liman Feneri", "en": "Harbor Beacon" }, "x": 28, "z": 12, "yOffset": 18, "bornAtNode": 1 },
+    { "name": { "tr": "Trabzon Ayasofya", "en": "Hagia Sophia" }, "x": 58, "z": -28, "yOffset": 16, "bornAtNode": 4 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Antik Trapezus", "en": "Ancient Trapezus" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 756", "en": "756 BCE" }, "title": { "tr": "KARADENİZ'İN MASA ŞEHRİ", "en": "TABLE-SHAPED CITADEL" }, "subtitle": { "tr": "Miletoslu denizcilerin kurduğu liman kalesi", "en": "Harbor fortress founded by Milesian sailors" }, "narration": { "tr": "Miletoslu denizciler Karadeniz'in sarp yamacında Trapezus kalesini kurar.", "en": "Milesian sailors found the cliffside fortress of Trapezus." }, "population": 3500, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Ksenofon & Onbinler", "en": "Xenophon's March" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 400", "en": "400 BCE" }, "title": { "tr": "THALATTA · DENİZ GÖRÜNDÜ", "en": "THALATTA · THE SEA" }, "subtitle": { "tr": "Anadolu'yu aşan orduların ulaştığı liman", "en": "Historic harbor welcoming the Ten Thousand" }, "narration": { "tr": "Onbinler ordusu dağları aşıp ilk kez Trabzon kıyısında denize ulaşır.", "en": "Crossing the mountains, the Ten Thousand finally reach the sea here." }, "population": 12000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [12, 6, 8] } },
+    { "durationSec": 5.2, "era": { "tr": "Roma Limanı", "en": "Roman Harbor" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 129", "en": "129 CE" }, "title": { "tr": "HADRİANUS LİMANI VE SURLAR", "en": "HADRIAN'S HARBOR & WALLS" }, "subtitle": { "tr": "Doğu Karadeniz'in baş ticaret üssü", "en": "Rome's chief Black Sea naval base" }, "narration": { "tr": "İmparator Hadrianus dev liman, su kemerleri ve yüksek surlar inşa ettirir.", "en": "Emperor Hadrian builds a grand harbor, aqueducts, and walls." }, "population": 32000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 36, "lookAt": [-56, 6, 18] } },
+    { "durationSec": 5.2, "era": { "tr": "Sümela & Bizans", "en": "Sumela & Byzantium" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 530", "en": "530 CE" }, "title": { "tr": "İPEK YOLUNUN KUZEY KAPISI", "en": "NORTHERN SILK ROAD GATE" }, "subtitle": { "tr": "Tebriz'den Karadeniz'e uzanan kervan yolu", "en": "Caravan route linking Persia to the Black Sea" }, "narration": { "tr": "Tebriz'den gelen kervanlar Trabzon'u İpek Yolu'nun kuzey kapısı yapar.", "en": "Caravans from Persia make Trabzon the Silk Road's northern port." }, "population": 45000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 35, "lookAt": [-42, 6, 36] } },
+    { "durationSec": 5.2, "era": { "tr": "Trabzon İmparatorluğu", "en": "Empire of Trebizond" }, "flagColor": "#8C2F39", "year": { "tr": "1204", "en": "1204" }, "title": { "tr": "KOMNENOS BAŞKENTİ", "en": "KOMNENOS CAPITAL" }, "subtitle": { "tr": "Trabzon Ayasofya'sı ve altın çağ", "en": "Hagia Sophia of Trabzon and golden age" }, "narration": { "tr": "İki yüz elli yıl sürecek Trabzon İmparatorluğu kurulur; Ayasofya yükselir.", "en": "The Empire of Trebizond rises, crowning the coast with Hagia Sophia." }, "population": 62000, "scaleMeters": 100, "secretFact": { "tr": "Trabzon, Konstantinopolis'ten sonra ayakta kalan son Bizans devleti oldu.", "en": "Trebizond outlived Constantinople as the last Byzantine successor state." }, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 34, "lookAt": [56, 7, -24] } },
+    { "durationSec": 5.2, "era": { "tr": "1461 Fethi", "en": "Conquest of 1461" }, "flagColor": "#B84A39", "year": { "tr": "1461", "en": "1461" }, "title": { "tr": "FATİH'İN KARADENİZ FETHİ", "en": "OTTOMAN CONQUEST" }, "subtitle": { "tr": "Fatih Sultan Mehmed sarp dağları aşıyor", "en": "Mehmed II crosses the Pontic mountains" }, "narration": { "tr": "Bin dört yüz altmış birde Fatih Sultan Mehmed Trabzon'u Osmanlı'ya katar.", "en": "In fourteen sixty-one, Sultan Mehmed the Conqueror claims Trabzon." }, "population": 48000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 36, "lookAt": [-48, 6, -8] } },
+    { "durationSec": 5.2, "era": { "tr": "Şehzadeler Şehri", "en": "City of Princes" }, "flagColor": "#1F5E4B", "year": { "tr": "1494", "en": "1494" }, "title": { "tr": "KANUNİ'NİN DOĞDUĞU ŞEHİR", "en": "BIRTHPLACE OF SULEIMAN" }, "subtitle": { "tr": "Yavuz Sultan Selim valiliği · hanlar ve külliyeler", "en": "Governorship of Selim I and birth of Suleiman" }, "narration": { "tr": "Yavuz'un yönettiği bu şehirde Kanuni Sultan Süleyman dünyaya gelir.", "en": "Under Selim's rule, Suleiman the Magnificent is born in Trabzon." }, "population": 72000, "scaleMeters": 100, "secretFact": { "tr": "Kanuni Sultan Süleyman çocukluğunu Trabzon'un Ortahisar sokaklarında geçirdi.", "en": "Suleiman the Magnificent spent his childhood in Ortahisar's stone streets." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 34, "lookAt": [54, 7, 26] } },
+    { "durationSec": 5.2, "era": { "tr": "Kış & Ticaret", "en": "Winter & Trade" }, "flagColor": "#B84A39", "year": { "tr": "1880", "en": "1880" }, "title": { "tr": "KONSOLOSLUKLAR VE LİMAN", "en": "CONSULATES & STEAMSHIPS" }, "subtitle": { "tr": "Buharlı gemilerle Avrupa'ya açılan ticaret", "en": "Steamships linking Trabzon to Europe" }, "narration": { "tr": "Buharlı gemilerle Trabzon yeniden Karadeniz'in en işlek limanına dönüşür.", "en": "Steamships turn Trabzon once more into the Black Sea's busiest port." }, "population": 95000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "industrial", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [-62, 6, -48] } },
+    { "durationSec": 5.2, "era": { "tr": "Cumhuriyet İmarı", "en": "Republic Growth" }, "flagColor": "#C83737", "year": { "tr": "1955", "en": "1955" }, "title": { "tr": "YENİ LİMAN VE ÜNİVERSİTE", "en": "MODERN PORT & CAMPUS" }, "subtitle": { "tr": "Karadeniz Teknik Üniversitesi ve genişleyen yamaçlar", "en": "New harbor and hillside expansion" }, "narration": { "tr": "Cumhuriyetle birlikte modern liman ve Karadeniz'in ilk üniversitesi açılır.", "en": "Under the Republic, a modern port and the region's first university open." }, "population": 145000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [44, 6, 42] } },
+    { "durationSec": 5.2, "era": { "tr": "Sahil Kenti", "en": "Coastal Metropolis" }, "flagColor": "#C83737", "year": { "tr": "2000", "en": "2000" }, "title": { "tr": "SAHİL BULVARI VE YAYLALAR", "en": "COASTAL HIGHWAY & HILLS" }, "subtitle": { "tr": "Boztepe'den denize uzanan modern mahalleler", "en": "Modern districts cascading from Boztepe" }, "narration": { "tr": "İki binlerde sahil yolu ve yeni bulvarlarla şehir doğuya doğru büyür.", "en": "In the two-thousands, coastal avenues expand the city eastward." }, "population": 680000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [46, 7, -44] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "KARADENİZ'İN IŞILTILI KALESİ", "en": "GLOWING BLACK SEA CITY" }, "subtitle": { "tr": "825 bin nüfus · yeşil yamaçlarda dört bin yıllık tarih", "en": "825,000 strong · four millennia on emerald hills" }, "narration": { "tr": "Ve bugün Trabzon, yeşil yamaçları ve ışıldayan kıyısıyla dört bin yıllık mirasını taşıyor.", "en": "And today Trabzon glows along emerald cliffs, four millennia strong." }, "population": 825000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

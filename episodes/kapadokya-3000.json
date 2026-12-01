@@ -1,0 +1,66 @@
+{
+  "slug": "kapadokya-3000",
+  "seed": 503001,
+  "cityName": { "tr": "KAPADOKYA", "en": "CAPPADOCIA" },
+  "spanLabel": { "tr": "3.000 YIL", "en": "3,000 YEARS" },
+  "title": { "tr": "Kapadokya'nın 3.000 Yılı", "en": "3,000 Years of Cappadocia" },
+  "openingHook": {
+    "tr": "İnsanlar kayaların içine koskoca şehirleri nasıl oydu?",
+    "en": "How did humans carve entire cities inside solid rock?"
+  },
+  "outroHeadline": { "tr": "Birlikte gitmek istediğin arkadaşına gönder", "en": "Send to someone you'd visit this with" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Efes mi, Ankara mı? Yorumda seç 👇",
+    "en": "Next episode: Ephesus or Ankara? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Efes'in 2.500 Yılı →", "en": "Next: 2,500 Years of Ephesus →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Volkanik küllerden binlerce yıllık taş masalına. Sıradaki bölüm Efes mi, Ankara mı? Yorumda seç.",
+    "en": "From volcanic ash to a three-thousand-year fairytale in stone. Ephesus or Ankara next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 18,
+    "riverFrequency": 0.014,
+    "riverWidth": 18,
+    "citadelHill": { "x": -54, "z": -16 }
+  },
+  "structures": [
+    { "id": "goreme-chimneys-west", "type": "fairy-chimneys", "x": -78, "z": 36, "count": 20, "radius": 32, "bornAtNode": 0 },
+    { "id": "pasabag-chimneys-east", "type": "fairy-chimneys", "x": 62, "z": -24, "count": 18, "radius": 30, "bornAtNode": 0 },
+    { "id": "valley-chimneys-south", "type": "fairy-chimneys", "x": 54, "z": 58, "count": 16, "radius": 28, "bornAtNode": 0 },
+    { "id": "uchisar-citadel", "type": "ancient-citadel", "x": -54, "z": -16, "bornAtNode": 1 },
+    { "id": "hitit-quarter", "type": "sandstone-cluster", "x": -34, "z": 48, "count": 32, "radius": 24, "bornAtNode": 2 },
+    { "id": "avanos-bridge", "type": "stone-bridge", "x": -2, "z": 10, "length": 28, "rotationY": 0.08, "bornAtNode": 3 },
+    { "id": "monastery-walls", "type": "city-walls", "x": -54, "z": -16, "radius": 44, "segments": 20, "bornAtNode": 4 },
+    { "id": "seljuk-han", "type": "sandstone-cluster", "x": 68, "z": 20, "count": 36, "radius": 24, "bornAtNode": 6 },
+    { "id": "seljuk-mosque", "type": "dome-monument", "x": 38, "z": 18, "minarets": 0, "color": "#E2D5BE", "domeColor": "#5E564C", "bornAtNode": 6 },
+    { "id": "ottoman-minaret", "type": "minaret-spire", "x": 46, "z": 12, "bornAtNode": 7 },
+    { "id": "urgup-grid", "type": "grid-quarter", "x": -92, "z": -66, "rows": 4, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "nevsehir-modern", "type": "modern-district", "x": 102, "z": -74, "count": 22, "radius": 30, "bornAtNode": 9 },
+    { "id": "valley-highway-bridge", "type": "modern-bridge", "x": 6, "z": -54, "length": 48, "rotationY": -0.05, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Peri Bacaları", "en": "Fairy Chimneys" }, "x": -78, "z": 36, "yOffset": 14, "bornAtNode": 0 },
+    { "name": { "tr": "Uçhisar Kalesi", "en": "Uçhisar Castle" }, "x": -54, "z": -16, "yOffset": 16, "bornAtNode": 1 },
+    { "name": { "tr": "Kızılırmak Köprüsü", "en": "Kızılırmak Bridge" }, "x": -2, "z": 10, "yOffset": 10, "bornAtNode": 3 },
+    { "name": { "tr": "Kervansaray", "en": "Seljuk Caravanserai" }, "x": 38, "z": 18, "yOffset": 15, "bornAtNode": 6 }
+  ],
+  "nodes": [
+    { "durationSec": 5.5, "era": { "tr": "Volkanik Doğuş", "en": "Volcanic Birth" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1200", "en": "1200 BCE" }, "title": { "tr": "PERİ BACALARI VADİSİ", "en": "VALLEY OF FAIRY CHIMNEYS" }, "subtitle": { "tr": "Rüzgâr ve yağmurun yonttuğu tüf kayalar", "en": "Volcanic tuff sculpted by wind and rain" }, "narration": { "tr": "Erciyes'in külleri rüzgârla yontulur; eşsiz peri bacaları vadisi ortaya çıkar.", "en": "Volcanic ash erodes into surreal spires of fairy chimneys." }, "population": 2500, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 32, "pitchDeg": 36, "lookAt": [-64, 6, 26] } },
+    { "durationSec": 5.5, "era": { "tr": "Hitit & Frigya", "en": "Hittite & Phrygian" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 800", "en": "800 BCE" }, "title": { "tr": "UÇHİSAR KAYA KALESİ", "en": "UCHISAR ROCK CITADEL" }, "subtitle": { "tr": "Vadiye hakim ilk oyma gözetleme kalesi", "en": "First carved fortress watching the valley" }, "narration": { "tr": "Hititler ve Frigler dev kayaları oyarak Uçhisar gözetleme kalesini kurar.", "en": "Hittites and Phrygians carve Uçhisar fortress into towering rock." }, "population": 8000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-54, 7, -14] } },
+    { "durationSec": 5.5, "era": { "tr": "Pers & Güzel Atlar", "en": "Land of Fine Horses" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 500", "en": "500 BCE" }, "title": { "tr": "KATPATUKA · GÜZEL ATLAR", "en": "LAND OF BEAUTIFUL HORSES" }, "subtitle": { "tr": "Kral Yolu üzerinde yükselen taş yerleşimler", "en": "Stone settlements along the Royal Road" }, "narration": { "tr": "Persler buraya Güzel Atlar Ülkesi anlamına gelen Katpatuka adını verir.", "en": "Persians name this valley Katpatuka, Land of Beautiful Horses." }, "population": 18000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 35, "lookAt": [-32, 6, 36] } },
+    { "durationSec": 5.5, "era": { "tr": "Roma & Yeraltı", "en": "Roman Underground" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 150", "en": "150 CE" }, "title": { "tr": "GİZLİ YERALTI ŞEHİRLERİ", "en": "SECRET UNDERGROUND CITIES" }, "subtitle": { "tr": "Derinkuyu · sekiz kat derine inen tüneller", "en": "Derinkuyu tunnels plunging eight levels deep" }, "narration": { "tr": "Saldırılardan korunmak için toprağın sekiz kat altına gizli şehirler oyulur.", "en": "To survive raids, hidden cities are carved eight levels underground." }, "population": 35000, "scaleMeters": 100, "secretFact": { "tr": "Derinkuyu yeraltı şehri yirmi bin insanı havalandırma bacalarıyla aylarca barındırabiliyordu.", "en": "Derinkuyu could shelter twenty thousand people underground with air shafts." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 34, "lookAt": [-6, 6, 10] } },
+    { "durationSec": 5.5, "era": { "tr": "Bizans Manastırları", "en": "Byzantine Monasteries" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 650", "en": "650 CE" }, "title": { "tr": "KAYA KİLİSELERİ ÇAĞI", "en": "ROCK-CUT CHURCHES" }, "subtitle": { "tr": "Göreme'de fresklerle süslü yüzlerce manastır", "en": "Hundreds of frescoed rock churches in Göreme" }, "narration": { "tr": "Bizans çağında Göreme vadisi freskli kaya kiliseleriyle manevi merkeze dönüşür.", "en": "In Byzantine times, Göreme becomes a center of frescoed rock churches." }, "population": 42000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [-56, 7, 14] } },
+    { "durationSec": 5.5, "era": { "tr": "Kış & Savunma", "en": "Winter Stronghold" }, "flagColor": "#4A667A", "year": { "tr": "950", "en": "950" }, "title": { "tr": "KAR ALTINDA KAYA SIĞINAKLARI", "en": "SNOW-COVERED ROCK SHELTERS" }, "subtitle": { "tr": "Sert Anadolu kışlarında sıcak tüf evler", "en": "Warm volcanic tuff homes in harsh winters" }, "narration": { "tr": "Kışın karla kaplanan vadide tüf kayalar doğal birer ısı kalkanı olur.", "en": "In snowy Anatolian winters, carved tuff rooms hold natural warmth." }, "population": 38000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 36, "lookAt": [46, 6, -12] } },
+    { "durationSec": 5.5, "era": { "tr": "Anadolu Selçuklu", "en": "Anatolian Seljuks" }, "flagColor": "#2D7A6E", "year": { "tr": "1249", "en": "1249" }, "title": { "tr": "İPEK YOLU KERVANSARAYI", "en": "SILK ROAD CARAVANSERAI" }, "subtitle": { "tr": "Sarıhan · kervanları ağırlayan taş kale", "en": "Sarıhan hosting Silk Road caravans" }, "narration": { "tr": "Selçuklular İpek Yolu kervanları için görkemli taş kervansaraylar inşa eder.", "en": "Seljuks build grand stone caravanserais along the Silk Road." }, "population": 52000, "scaleMeters": 100, "secretFact": { "tr": "Selçuklu kervansaraylarında yolculara üç gün ücretsiz yemek ve konaklama sağlanırdı.", "en": "Seljuk caravanserais offered travelers three days of free food and shelter." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 34, "lookAt": [44, 7, 18] } },
+    { "durationSec": 5.5, "era": { "tr": "Osmanlı Dönemi", "en": "Ottoman Era" }, "flagColor": "#B84A39", "year": { "tr": "1726", "en": "1726" }, "title": { "tr": "NEVŞEHİR KÜLLİYESİ", "en": "NEVŞEHİR COMPLEX" }, "subtitle": { "tr": "Damat İbrahim Paşa'nın yeni şehri", "en": "New town founded by Damat İbrahim Pasha" }, "narration": { "tr": "Osmanlı sadrazamı Nevşehir'i yeniden kurar; taş konaklar ve minareler yükselir.", "en": "The Ottoman vizier rebuilds Nevşehir with stone mansions and minarets." }, "population": 68000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [42, 7, 14] } },
+    { "durationSec": 5.5, "era": { "tr": "Cumhuriyet & Koruma", "en": "Republic Heritage" }, "flagColor": "#C83737", "year": { "tr": "1955", "en": "1955" }, "title": { "tr": "MİLLİ PARK VE TAŞ KASABALAR", "en": "NATIONAL PARK & TOWNS" }, "subtitle": { "tr": "Ürgüp ve Göreme'nin dünyaya açılışı", "en": "Ürgüp and Göreme open to the world" }, "narration": { "tr": "Cumhuriyetle birlikte vadi koruma altına alınır; Ürgüp ve Göreme dünyaya açılır.", "en": "Under the republic, the valley is protected and opened to travelers." }, "population": 115000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [-44, 6, -34] } },
+    { "durationSec": 5.5, "era": { "tr": "UNESCO & Balonlar", "en": "UNESCO & Balloons" }, "flagColor": "#C83737", "year": { "tr": "1985", "en": "1985" }, "title": { "tr": "DÜNYA MİRASI GÖKYÜZÜ", "en": "WORLD HERITAGE SKIES" }, "subtitle": { "tr": "UNESCO koruması ve küresel turizm", "en": "UNESCO listing and global wonder" }, "narration": { "tr": "Bin dokuz yüz seksen beşte UNESCO listesine giren Kapadokya dünyayı büyüler.", "en": "Listed by UNESCO in nineteen eighty-five, Cappadocia captivates the world." }, "population": 240000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [28, 7, -36] } },
+    { "durationSec": 6.0, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "IŞILDAK PERİ BACALARI", "en": "GLOWING FAIRY CHIMNEYS" }, "subtitle": { "tr": "Milyonlarca ziyaretçi · üç bin yıllık masal", "en": "Millions of visitors · three-thousand-year wonder" }, "narration": { "tr": "Ve bugün Kapadokya, ışıldayan kaya odalarıyla milyonlarca gezgini ağırlıyor.", "en": "And today Cappadocia welcomes millions amid glowing carved spires." }, "population": 315000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

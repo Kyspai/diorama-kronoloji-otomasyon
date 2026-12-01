@@ -1,0 +1,714 @@
+{
+  "slug": "ayasofya-1500",
+  "seed": 53701,
+  "cityName": {
+    "tr": "AYASOFYA",
+    "en": "HAGIA SOPHIA"
+  },
+  "spanLabel": {
+    "tr": "1.500 YIL",
+    "en": "1,500 YEARS"
+  },
+  "title": {
+    "tr": "Ayasofya'nın 1.500 Yılı",
+    "en": "1,500 Years of Hagia Sophia"
+  },
+  "outroHeadline": {
+    "tr": "İstanbullu arkadaşına gönder",
+    "en": "Send this to a friend from Istanbul"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "İki kez küllerinden doğup imparatorluklara taht olan Ayasofya, tam 1.500 yıldır gökyüzünü tek bir dev kubbenin altında topluyor.",
+    "en": "Risen twice from ashes to crown empires, Hagia Sophia has gathered the heavens beneath one colossal dome for 1,500 years."
+  },
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 24,
+    "riverFrequency": 0.016,
+    "riverWidth": 24,
+    "citadelHill": {
+      "x": -65,
+      "z": -15
+    }
+  },
+  "structures": [
+    {
+      "id": "forest-west-north",
+      "type": "forest-grove",
+      "x": -115,
+      "z": -105,
+      "bornAtNode": 0
+    },
+    {
+      "id": "forest-east-south",
+      "type": "forest-grove",
+      "x": 110,
+      "z": 110,
+      "bornAtNode": 0
+    },
+    {
+      "id": "acropolis-citadel",
+      "type": "ancient-citadel",
+      "x": -65,
+      "z": -15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "first-basilica-quarter",
+      "type": "sandstone-cluster",
+      "x": -105,
+      "z": -45,
+      "bornAtNode": 0
+    },
+    {
+      "id": "galata-settlement",
+      "type": "sandstone-cluster",
+      "x": 65,
+      "z": -55,
+      "bornAtNode": 0
+    },
+    {
+      "id": "theodosian-walls",
+      "type": "city-walls",
+      "x": -125,
+      "z": 40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "east-harbor-walls",
+      "type": "city-walls",
+      "x": 60,
+      "z": 5,
+      "bornAtNode": 2
+    },
+    {
+      "id": "hagia-sophia-dome",
+      "type": "dome-monument",
+      "x": -60,
+      "z": 30,
+      "bornAtNode": 3
+    },
+    {
+      "id": "imperial-forum",
+      "type": "sandstone-cluster",
+      "x": -100,
+      "z": 70,
+      "bornAtNode": 3
+    },
+    {
+      "id": "golden-horn-stone-bridge",
+      "type": "stone-bridge",
+      "x": 0,
+      "z": -60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "pera-grid",
+      "type": "grid-quarter",
+      "x": 105,
+      "z": -20,
+      "bornAtNode": 5
+    },
+    {
+      "id": "sultanahmet-quarter",
+      "type": "grid-quarter",
+      "x": -75,
+      "z": 110,
+      "bornAtNode": 6
+    },
+    {
+      "id": "sinan-complex",
+      "type": "dome-monument",
+      "x": -115,
+      "z": -5,
+      "bornAtNode": 7
+    },
+    {
+      "id": "imperial-east-dome",
+      "type": "dome-monument",
+      "x": 65,
+      "z": 65,
+      "bornAtNode": 7
+    },
+    {
+      "id": "sirkeci-station",
+      "type": "train-station",
+      "x": -55,
+      "z": -75,
+      "bornAtNode": 8
+    },
+    {
+      "id": "east-rail-terminal",
+      "type": "train-station",
+      "x": 105,
+      "z": 45,
+      "bornAtNode": 8
+    },
+    {
+      "id": "galata-modern-bridge",
+      "type": "modern-bridge",
+      "x": 0,
+      "z": 35,
+      "bornAtNode": 8
+    },
+    {
+      "id": "republic-avenue-west",
+      "type": "modern-district",
+      "x": -120,
+      "z": 105,
+      "bornAtNode": 9
+    },
+    {
+      "id": "bosphorus-tower-district",
+      "type": "modern-district",
+      "x": 65,
+      "z": -105,
+      "bornAtNode": 9
+    },
+    {
+      "id": "modern-skyline-east",
+      "type": "modern-district",
+      "x": 115,
+      "z": -80,
+      "bornAtNode": 10
+    },
+    {
+      "id": "modern-skyline-west",
+      "type": "modern-district",
+      "x": -60,
+      "z": -120,
+      "bornAtNode": 10
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Akropolis Tepesi",
+        "en": "Acropolis Hill"
+      },
+      "x": -65,
+      "z": -15,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Haliç Suları",
+        "en": "Golden Horn"
+      },
+      "x": 0,
+      "z": -20,
+      "yOffset": 8,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Galata Kıyısı",
+        "en": "Galata Shore"
+      },
+      "x": 65,
+      "z": -55,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Ayasofya",
+        "en": "Hagia Sophia"
+      },
+      "x": -60,
+      "z": 30,
+      "yOffset": 22,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Hipodrom Meydanı",
+        "en": "Hippodrome"
+      },
+      "x": -100,
+      "z": 70,
+      "yOffset": 14,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Tarihi Köprü",
+        "en": "Grand Crossing"
+      },
+      "x": 0,
+      "z": 35,
+      "yOffset": 14,
+      "bornAtNode": 8
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "ERKEN ROMA ÇAĞI",
+        "en": "EARLY ROMAN ERA"
+      },
+      "flagColor": "#8E3B46",
+      "year": {
+        "tr": "MS 360",
+        "en": "360 AD"
+      },
+      "title": {
+        "tr": "İLK BAZİLİKA VE YANGIN",
+        "en": "FIRST BASILICA & FIRE"
+      },
+      "subtitle": {
+        "tr": "Magna Ecclesia · Küle Dönen Ahşap Çatı",
+        "en": "Magna Ecclesia · Timber Roof Lost to Fire"
+      },
+      "narration": {
+        "tr": "İmparator II. Konstantius'un açtığı ilk ahşap çatılı bazilika, 404 yılındaki halk ayaklanmasının alevlerinde tamamen küle döndü.",
+        "en": "Opened by Emperor Constantius II, the first timber-roofed basilica burned completely to ashes during the riots of 404."
+      },
+      "population": 180000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 32,
+        "pitchDeg": 36,
+        "lookAt": [
+          -65,
+          8,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "DOĞU ROMA",
+        "en": "EASTERN ROME"
+      },
+      "flagColor": "#9C4A3A",
+      "year": {
+        "tr": "MS 415",
+        "en": "415 AD"
+      },
+      "title": {
+        "tr": "İKİNCİ BAZİLİKA YÜKSELİYOR",
+        "en": "THE SECOND BASILICA RISES"
+      },
+      "subtitle": {
+        "tr": "II. Theodosius · Mermer Sütunlu Giriş",
+        "en": "Theodosius II · Marble Portico Splendor"
+      },
+      "narration": {
+        "tr": "II. Theodosius, dev mermer sütunlar ve görkemli kabartmalarla süslü ikinci bazilikayı 415 yılında yeniden ibadete açtı.",
+        "en": "In 415, Emperor Theodosius II dedicated a second grand basilica adorned with towering marble columns and carved friezes."
+      },
+      "population": 280000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 34,
+        "lookAt": [
+          -80,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "NİKA İSYANI",
+        "en": "NIKA REBELLION"
+      },
+      "flagColor": "#B3392E",
+      "year": {
+        "tr": "MS 532",
+        "en": "532 AD"
+      },
+      "title": {
+        "tr": "NİKA İSYANI VE BÜYÜK YANGIN",
+        "en": "NIKA RIOTS & GREAT FIRE"
+      },
+      "subtitle": {
+        "tr": "Beş Günlük Alevler · İkinci Bazilikanın Yıkılışı",
+        "en": "Five Days of Flames · Second Basilica Destroyed"
+      },
+      "narration": {
+        "tr": "532 yılının Nika İsyanı kenti kasıp kavururken çıkan korkunç yangın ikinci bazilikayı yerle bir edip binlerce can aldı.",
+        "en": "As the 532 Nika Riots tore through the capital, a devastating fire razed the second basilica and claimed thousands of lives."
+      },
+      "population": 210000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 24,
+        "pitchDeg": 32,
+        "lookAt": [
+          -65,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "JÜSTİNYEN ÇAĞI",
+        "en": "AGE OF JUSTINIAN"
+      },
+      "flagColor": "#7B2CBF",
+      "year": {
+        "tr": "MS 537",
+        "en": "537 AD"
+      },
+      "title": {
+        "tr": "DEV KUBBENİN İNŞASI",
+        "en": "BUILDING THE GREAT DOME"
+      },
+      "subtitle": {
+        "tr": "5 Yıl 10 Ay · Gökyüzüne Asılı Mucize",
+        "en": "5 Years 10 Months · A Dome Suspended from Heaven"
+      },
+      "narration": {
+        "tr": "On bin işçinin gece gündüz çalıştığı mucizevi yapı, 537 yılında dev kubbesiyle dünyanın en büyük mabedi olarak yükseldi.",
+        "en": "Built by ten thousand workers in record time, its colossal dome crowned the largest cathedral on Earth in 537."
+      },
+      "population": 420000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "İnşaatı sadece 5 yıl 10 ayda bitirmek için kubbede Rodos adasından getirilen hafif sünger taşı tuğlalar kullanıldı.",
+        "en": "To finish in just 5 years and 10 months, builders used ultra-lightweight porous bricks shipped from the island of Rhodes."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 36,
+        "pitchDeg": 30,
+        "lookAt": [
+          -60,
+          14,
+          30
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "BİZANS ALTIN ÇAĞI",
+        "en": "BYZANTINE GOLDEN AGE"
+      },
+      "flagColor": "#9D4EDD",
+      "year": {
+        "tr": "MS 562",
+        "en": "562 AD"
+      },
+      "title": {
+        "tr": "YÜKSELEN YENİ KUBBE",
+        "en": "THE HIGHER DOME REBORN"
+      },
+      "subtitle": {
+        "tr": "558 Depremi · Kırk Pencereli Işık Tacı",
+        "en": "558 Quake · Crown of Forty Windows"
+      },
+      "narration": {
+        "tr": "558 depreminde kısmen çöken ana kubbe, Genç İsidoros tarafından yedi metre daha yüksek ve dayanıklı biçimde yeniden örüldü.",
+        "en": "After the 558 earthquake collapsed the original dome, Isidore the Younger rebuilt it seven meters higher to endure the ages."
+      },
+      "population": 450000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -28,
+        "pitchDeg": 35,
+        "lookAt": [
+          -45,
+          12,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "LATİN İŞGALİ",
+        "en": "LATIN OCCUPATION"
+      },
+      "flagColor": "#4A5568",
+      "year": {
+        "tr": "MS 1204",
+        "en": "1204 AD"
+      },
+      "title": {
+        "tr": "HAÇLI KUŞATMASI VE KIŞ",
+        "en": "CRUSADER SACK & WINTER"
+      },
+      "subtitle": {
+        "tr": "Dördüncü Haçlı Seferi · Yağmalanan Hazineler",
+        "en": "Fourth Crusade · Plundered Sacred Treasures"
+      },
+      "narration": {
+        "tr": "1204'te Haçlı orduları Konstantinopolis'i yağmalayıp kenti yarım yüzyıllık soğuk bir karanlığa sürükledi.",
+        "en": "In 1204, Crusader armies sacked Constantinople and plunged the wounded imperial city into half a century of winter gloom."
+      },
+      "population": 160000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "siege",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 38,
+        "lookAt": [
+          -40,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "OSMANLI FETHİ",
+        "en": "OTTOMAN CONQUEST"
+      },
+      "flagColor": "#B80C09",
+      "year": {
+        "tr": "MS 1453",
+        "en": "1453 AD"
+      },
+      "title": {
+        "tr": "FETİH VE CAMİYE DÖNÜŞÜM",
+        "en": "CONQUEST & MOSQUE CONVERSION"
+      },
+      "subtitle": {
+        "tr": "Fatih Sultan Mehmed · İmparatorluğun Yeni Kalbi",
+        "en": "Mehmed the Conqueror · Heart of a New Empire"
+      },
+      "narration": {
+        "tr": "29 Mayıs 1453'te şehri fetheden Fatih Sultan Mehmed, bu eşsiz eseri koruyup Cami-i Kebir olarak fethin sembolüne dönüştürdü.",
+        "en": "Conquering the city on May 29, 1453, Sultan Mehmed preserved the monument and consecrated it as Istanbul's grand imperial mosque."
+      },
+      "population": 380000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Fatih Sultan Mehmed mozaiklerin kazınmasını yasaklayarak yalnızca ince sıva ile örtülmelerini emretti; böylece sanat eserleri günümüze ulaştı.",
+        "en": "Sultan Mehmed forbade destroying the Byzantine mosaics, ordering them gently plastered over so they survived intact for centuries."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 28,
+        "lookAt": [
+          -60,
+          14,
+          30
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "KLASİK OSMANLI",
+        "en": "CLASSICAL OTTOMAN"
+      },
+      "flagColor": "#C1121F",
+      "year": {
+        "tr": "MS 1574",
+        "en": "1574 AD"
+      },
+      "title": {
+        "tr": "DÖRT MİNARE VE MİMAR SİNAN",
+        "en": "FOUR MINARETS & SINAN"
+      },
+      "subtitle": {
+        "tr": "Dev Payandalar · Silueti Tamamlayan Zarafet",
+        "en": "Great Buttresses · Completing the Skyline"
+      },
+      "narration": {
+        "tr": "Mimar Sinan yapıyı dev payandalarla depremlere karşı zırhlarken, yükselen dört minare Ayasofya'nın efsanevi siluetini tamamladı.",
+        "en": "Master architect Sinan armored the walls with massive buttresses while four soaring minarets completed Hagia Sophia's iconic silhouette."
+      },
+      "population": 680000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -35,
+        "pitchDeg": 32,
+        "lookAt": [
+          -65,
+          14,
+          25
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "TANZİMAT VE SANAYİ",
+        "en": "REFORM & INDUSTRIAL ERA"
+      },
+      "flagColor": "#9B2226",
+      "year": {
+        "tr": "MS 1849",
+        "en": "1849 AD"
+      },
+      "title": {
+        "tr": "BÜYÜK RESTORASYON VE BUHAR ÇAĞI",
+        "en": "FOSSATI RESTORATION & STEAM"
+      },
+      "subtitle": {
+        "tr": "Hünkar Mahfili · Demiryolları ve Buharlı Gemiler",
+        "en": "Imperial Lodge · Steam Trains and Iron Bridges"
+      },
+      "narration": {
+        "tr": "Fossati Kardeşler kubbeyi demir kuşaklarla kurtarıp dev hat levhalarını asarken, kentin kıyılarına ilk trenler ve vapurlar ulaştı.",
+        "en": "As the Fossati brothers secured the dome with iron chains and hung giant calligraphic medallions, steam trains reached the waterfront."
+      },
+      "population": 920000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 36,
+        "lookAt": [
+          -20,
+          10,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 7.3,
+      "era": {
+        "tr": "TÜRKİYE CUMHURİYETİ",
+        "en": "REPUBLIC OF TURKEY"
+      },
+      "flagColor": "#E30A17",
+      "year": {
+        "tr": "MS 1935",
+        "en": "1935 AD"
+      },
+      "title": {
+        "tr": "CUMHURİYET VE İNSANLIK MİRASI",
+        "en": "REPUBLIC & WORLD MUSEUM"
+      },
+      "subtitle": {
+        "tr": "1935 Kararı · Gün Yüzüne Çıkan Mozaikler",
+        "en": "1935 Decree · Golden Mosaics Uncovered"
+      },
+      "narration": {
+        "tr": "Genç Cumhuriyet'in 1935'te müze olarak tüm dünyaya açtığı anıt, sıvaların altından çıkan altın mozaikleriyle yeniden parladı.",
+        "en": "Opened to humanity as a museum in 1935 by the young Republic, its uncovered golden mosaics shone once more."
+      },
+      "population": 1100000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "modern",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 25,
+        "pitchDeg": 34,
+        "lookAt": [
+          -55,
+          12,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 8.2,
+      "era": {
+        "tr": "GÜNÜMÜZ İSTANBUL'U",
+        "en": "MODERN ISTANBUL"
+      },
+      "flagColor": "#E30A17",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "BİN BEŞ YÜZ YILLIK YAŞAYAN MİRAS",
+        "en": "LIVING 1,500-YEAR LEGACY"
+      },
+      "subtitle": {
+        "tr": "Ayasofya-i Kebir · İki Kıtanın Ebedi Tacı",
+        "en": "Grand Mosque · Eternal Crown of Two Continents"
+      },
+      "narration": {
+        "tr": "2020'de yeniden camiye dönüşen Ayasofya, 2026'da iki kıtayı birleştiren dev bir metropolün kalbinde milyonları ağırlamaya devam ediyor.",
+        "en": "Reopened as a mosque in 2020, Hagia Sophia still welcomes millions in 2026 at the glowing heart of a transcontinental metropolis."
+      },
+      "population": 15800000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 35,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          14,
+          10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 4.5,
+  "outroDurationSec": 4.5
+}

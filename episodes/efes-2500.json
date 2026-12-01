@@ -1,0 +1,67 @@
+{
+  "slug": "efes-2500",
+  "seed": 250035,
+  "cityName": { "tr": "EFES", "en": "EPHESUS" },
+  "spanLabel": { "tr": "2.500 YIL", "en": "2,500 YEARS" },
+  "title": { "tr": "Efes'in 2.500 Yılı", "en": "2,500 Years of Ephesus" },
+  "openingHook": {
+    "tr": "Antik dünyanın en zengin liman şehri nasıl denizden koptu?",
+    "en": "How did antiquity's richest harbor city lose the sea?"
+  },
+  "outroHeadline": { "tr": "Tarih seven arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Ankara mı, Göbeklitepe mi? Yorumda seç 👇",
+    "en": "Next episode: Ankara or Göbeklitepe? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Ankara'nın 3.000 Yılı →", "en": "Next: 3,000 Years of Ankara →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Denizin çekildiği mermer sokaklarda iki bin beş yüz yıllık ihtişam hâlâ ayakta. Ankara mı, Göbeklitepe mi? Yorumda seç.",
+    "en": "Even after the sea retreated, marble splendor still stands. Ankara or Göbeklitepe next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 26,
+    "riverFrequency": 0.015,
+    "riverWidth": 30,
+    "citadelHill": { "x": -58, "z": -20 }
+  },
+  "structures": [
+    { "id": "olive-west", "type": "forest-grove", "x": -118, "z": -84, "count": 40, "radius": 44, "bornAtNode": 0 },
+    { "id": "olive-east", "type": "forest-grove", "x": 112, "z": 74, "count": 34, "radius": 42, "bornAtNode": 0 },
+    { "id": "ayasuluk-citadel", "type": "ancient-citadel", "x": -58, "z": -20, "bornAtNode": 0 },
+    { "id": "artemis-quarter", "type": "sandstone-cluster", "x": -72, "z": 26, "count": 36, "radius": 24, "bornAtNode": 1, "destroyedAtNode": 5, "destructionType": "fire" },
+    { "id": "lysimachus-walls", "type": "city-walls", "x": -58, "z": -20, "radius": 52, "segments": 24, "bornAtNode": 2 },
+    { "id": "ephesus-harbor-light", "type": "lighthouse", "x": 24, "z": 14, "bornAtNode": 2 },
+    { "id": "ephesus-theater", "type": "amphitheater", "x": -34, "z": 42, "rotationY": 0.3, "bornAtNode": 3 },
+    { "id": "polio-aqueduct", "type": "aqueduct", "x": 76, "z": -22, "length": 48, "rotationY": -0.25, "bornAtNode": 4 },
+    { "id": "celsus-quarter", "type": "sandstone-cluster", "x": -22, "z": 72, "count": 42, "radius": 26, "bornAtNode": 4, "destroyedAtNode": 7, "destructionType": "dust" },
+    { "id": "isabey-mosque", "type": "dome-monument", "x": 58, "z": 46, "minarets": 0, "color": "#E6DEC8", "domeColor": "#53585D", "bornAtNode": 8 },
+    { "id": "isabey-minaret", "type": "minaret-spire", "x": 66, "z": 40, "bornAtNode": 8 },
+    { "id": "selcuk-grid", "type": "grid-quarter", "x": 86, "z": -68, "rows": 4, "cols": 5, "spacing": 7.6, "bornAtNode": 9 },
+    { "id": "modern-way-bridge", "type": "modern-bridge", "x": 4, "z": -56, "length": 50, "rotationY": 0.04, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Ayasuluk Kalesi", "en": "Ayasuluk Citadel" }, "x": -58, "z": -20, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Efes Liman Feneri", "en": "Harbor Lighthouse" }, "x": 24, "z": 14, "yOffset": 18, "bornAtNode": 2 },
+    { "name": { "tr": "Büyük Tiyatro", "en": "Great Theater" }, "x": -34, "z": 42, "yOffset": 12, "bornAtNode": 3 },
+    { "name": { "tr": "Roma Su Kemeri", "en": "Roman Aqueduct" }, "x": 76, "z": -22, "yOffset": 14, "bornAtNode": 4 },
+    { "name": { "tr": "İsa Bey Camii", "en": "İsa Bey Mosque" }, "x": 58, "z": 46, "yOffset": 16, "bornAtNode": 8 }
+  ],
+  "nodes": [
+    { "durationSec": 5.5, "era": { "tr": "İyonya Kuruluşu", "en": "Ionian Founding" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 600", "en": "600 BCE" }, "title": { "tr": "ARTEMİS'İN KUTSAL ŞEHRİ", "en": "SACRED CITY OF ARTEMIS" }, "subtitle": { "tr": "Dünyanın yedi harikasından biri burada yükseldi", "en": "Home to one of the Seven Wonders" }, "narration": { "tr": "İyonya kıyısında dünyanın yedi harikasından Artemis Tapınağı yükselir.", "en": "On the Ionian coast rises the Temple of Artemis, a World Wonder." }, "population": 15000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.5, "era": { "tr": "Klasik Çağ", "en": "Classical Era" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 450", "en": "450 BCE" }, "title": { "tr": "EGE'NİN ALTIN LİMANI", "en": "GOLDEN AEGEAN PORT" }, "subtitle": { "tr": "Herakleitos'un kenti · zengin mermer ticaret", "en": "City of Heraclitus and maritime wealth" }, "narration": { "tr": "Filozof Herakleitos'un doğduğu Efes, Ege'nin en zengin limanına dönüşür.", "en": "Birthplace of Heraclitus, Ephesus becomes the Aegean's richest port." }, "population": 45000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-60, 6, 18] } },
+    { "durationSec": 5.5, "era": { "tr": "Helenistik Efes", "en": "Hellenistic Ephesus" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 290", "en": "290 BCE" }, "title": { "tr": "LİSİMAHOS SURLARI VE FENER", "en": "WALLS & HARBOR BEACON" }, "subtitle": { "tr": "Dokuz kilometrelik surlar ve yeni liman", "en": "Nine-kilometer walls and new harbor" }, "narration": { "tr": "Komutan Lisimahos şehri kalın surlar ve dev liman feneriyle yeniden kurar.", "en": "General Lysimachus rebuilds the city with vast walls and a beacon." }, "population": 90000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 36, "lookAt": [-18, 6, 6] } },
+    { "durationSec": 5.5, "era": { "tr": "Roma Başkenti", "en": "Roman Capital" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 41", "en": "41 CE" }, "title": { "tr": "YİRMİ BEŞ BİNLİK TİYATRO", "en": "THE GREAT THEATER" }, "subtitle": { "tr": "Asya eyaletinin başkenti · mermer sahne", "en": "Capital of Roman Asia · grand marble stage" }, "narration": { "tr": "Roma'nın Asya başkenti Efes'te yirmi beş bin kişilik büyük tiyatro açılır.", "en": "As capital of Roman Asia, Ephesus opens its twenty-five-thousand-seat theater." }, "population": 180000, "scaleMeters": 100, "secretFact": { "tr": "Efes Büyük Tiyatrosu'nun akustiği sayesinde en üst sıradan bile fısıltılar duyulabiliyordu.", "en": "The Great Theater's acoustics carried even a whisper to the top marble tier." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 34, "lookAt": [-34, 6, 40] } },
+    { "durationSec": 5.5, "era": { "tr": "Altın Çağ · Celsus", "en": "Golden Age · Celsus" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 117", "en": "117 CE" }, "title": { "tr": "CELSUS KÜTÜPHANESİ VE KEMER", "en": "CELSUS LIBRARY & AQUEDUCT" }, "subtitle": { "tr": "On iki bin el yazması · 250 bin nüfuslu metropol", "en": "Twelve thousand scrolls · quarter-million metropolis" }, "narration": { "tr": "Celsus Kütüphanesi ve su kemerleriyle Efes iki yüz elli bin nüfusa ulaşır.", "en": "With Celsus Library and aqueducts, Ephesus reaches a quarter million people." }, "population": 250000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [24, 6, 12] } },
+    { "durationSec": 5.5, "era": { "tr": "Got Akını", "en": "Gothic Raid" }, "flagColor": "#B84A39", "year": { "tr": "MS 263", "en": "263 CE" }, "title": { "tr": "ARTEMİS'İN YANGINI", "en": "FIRE OF ARTEMIS" }, "subtitle": { "tr": "Antik harikayı yıkan büyük saldırı", "en": "Devastating raid burning the great temple" }, "narration": { "tr": "İki yüz altmış üçte Got akını tapınağı yakar; mermer şehir ağır yara alır.", "en": "In two sixty-three CE, a Gothic raid burns the temple and scars the city." }, "population": 130000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 36, "lookAt": [-54, 6, 20] } },
+    { "durationSec": 5.5, "era": { "tr": "Bizans Çağı", "en": "Byzantine Era" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 550", "en": "550 CE" }, "title": { "tr": "DENİZDEN KOPAN LİMAN", "en": "THE SILTING HARBOR" }, "subtitle": { "tr": "Küçük Menderes alüvyonları limanı dolduruyor", "en": "River silt steadily pushes the sea away" }, "narration": { "tr": "Küçük Menderes'in taşıdığı alüvyonlar limanı doldurur; deniz şehirden uzaklaşır.", "en": "River silt chokes the harbor as the sea slowly retreats miles away." }, "population": 65000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 37, "lookAt": [12, 6, 16] } },
+    { "durationSec": 5.5, "era": { "tr": "Terk Edilen Mermer", "en": "Abandoned Marble" }, "flagColor": "#4A667A", "year": { "tr": "1000", "en": "1000" }, "title": { "tr": "SESSİZ MERMER CADDELER", "en": "SILENT MARBLE AVENUES" }, "subtitle": { "tr": "Limansız kalan metropol Ayasuluk'a çekiliyor", "en": "Landlocked metropolis retreats to Ayasuluk" }, "narration": { "tr": "Limanını kaybeden dev şehir boşalır; yaşam Ayasuluk kalesine taşınır.", "en": "Without its sea port, the marble metropolis empties toward Ayasuluk hill." }, "population": 12000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 37, "lookAt": [-36, 6, 46] } },
+    { "durationSec": 5.5, "era": { "tr": "Aydınoğulları Beyliği", "en": "Aydınid Beylik" }, "flagColor": "#2D7A6E", "year": { "tr": "1375", "en": "1375" }, "title": { "tr": "İSA BEY CAMİİ YÜKSELİYOR", "en": "ISA BEY MOSQUE RISES" }, "subtitle": { "tr": "Anadolu Türk mimarisinin taş başyapıtı", "en": "Masterpiece of Anatolian Turkish stonecraft" }, "narration": { "tr": "Bin üç yüz yetmiş beşte Aydınoğulları görkemli İsa Bey Camii'ni inşa eder.", "en": "In thirteen seventy-five, the Aydınids raise the grand İsa Bey Mosque." }, "population": 22000, "scaleMeters": 100, "secretFact": { "tr": "İsa Bey Camii, erken Osmanlı ve Selçuklu avlulu cami mimarisinin öncüsü kabul edilir.", "en": "İsa Bey Mosque pioneered the courtyard plan of Anatolian Turkish architecture." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 34, "lookAt": [58, 7, 44] } },
+    { "durationSec": 5.5, "era": { "tr": "Modern Kazılar", "en": "Modern Excavations" }, "flagColor": "#C83737", "year": { "tr": "1978", "en": "1978" }, "title": { "tr": "CELSUS YENİDEN AYAKTA", "en": "CELSUS RESTORED" }, "subtitle": { "tr": "Topraktan çıkarılan antik başkent", "en": "Ancient capital brought back to light" }, "narration": { "tr": "Kazılarla Celsus Kütüphanesi ayağa kaldırılır; Efes yeniden dünyaya açılır.", "en": "Restorations raise Celsus Library again, reopening Ephesus to the world." }, "population": 30000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [28, 6, -24] } },
+    { "durationSec": 6.0, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "GECE MÜZESİ EFES", "en": "NIGHT MUSEUM OF EPHESUS" }, "subtitle": { "tr": "Yılda iki milyon ziyaretçi · ışıklandırılan tarih", "en": "Two million visitors a year · illuminated antiquity" }, "narration": { "tr": "Bugün Efes, gece ışıkları altında iki bin beş yüz yıllık ihtişamını yaşatıyor.", "en": "Today Ephesus glows at night, keeping twenty-five centuries alive." }, "population": 38000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

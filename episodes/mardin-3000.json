@@ -1,0 +1,66 @@
+{
+  "slug": "mardin-3000",
+  "seed": 473000,
+  "cityName": { "tr": "MARDİN", "en": "MARDIN" },
+  "spanLabel": { "tr": "3.000 YIL", "en": "3,000 YEARS" },
+  "title": { "tr": "Mardin'in 3.000 Yılı", "en": "3,000 Years of Mardin" },
+  "openingHook": {
+    "tr": "Gündüz seyranlık, gece gerdanlık taş şehir nasıl kuruldu?",
+    "en": "How was the golden stone city above Mesopotamia built?"
+  },
+  "outroHeadline": { "tr": "Mardinli arkadaşına gönder", "en": "Send to a friend from Mardin" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: İstanbul mu, Çanakkale mi? Yorumda seç 👇",
+    "en": "Next episode: Istanbul or Çanakkale? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm Çok Yakında →", "en": "Next Episode Coming Soon →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Üç bin yıl sonra Kartal Yuvası kalesinden Mezopotamya'ya bakan altın gerdanlığa. İstanbul mu, Çanakkale mi? Yorumda seç.",
+    "en": "Three millennia later, from Eagle's Nest fortress to the golden necklace of Mesopotamia. Istanbul or Çanakkale next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": { "x": -56, "z": -16 }
+  },
+  "structures": [
+    { "id": "mardin-citadel", "type": "ancient-citadel", "x": -56, "z": -16, "color": "#E2CEAA", "bornAtNode": 0 },
+    { "id": "dara-aqueduct", "type": "aqueduct", "x": 64, "z": -24, "length": 44, "rotationY": -0.25, "color": "#E2CEAA", "bornAtNode": 2 },
+    { "id": "mardin-walls", "type": "city-walls", "x": -56, "z": -16, "radius": 48, "segments": 22, "bornAtNode": 2 },
+    { "id": "terrace-houses-1", "type": "sandstone-cluster", "x": -44, "z": 36, "count": 44, "radius": 26, "bornAtNode": 3 },
+    { "id": "ulu-cami-mardin", "type": "dome-monument", "x": 38, "z": 24, "minarets": 0, "color": "#E6D2AE", "domeColor": "#C4AE84", "bornAtNode": 4 },
+    { "id": "ulu-minaret", "type": "minaret-spire", "x": 46, "z": 18, "color": "#E6D2AE", "bornAtNode": 4 },
+    { "id": "zinciriye-quarter", "type": "sandstone-cluster", "x": -78, "z": 58, "count": 40, "radius": 25, "bornAtNode": 5 },
+    { "id": "kasimiye-quarter", "type": "sandstone-cluster", "x": 58, "z": 56, "count": 38, "radius": 24, "bornAtNode": 6 },
+    { "id": "artuklu-grid", "type": "grid-quarter", "x": -86, "z": -74, "rows": 4, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "yenisehir-skyline", "type": "modern-district", "x": 102, "z": -72, "count": 26, "radius": 32, "bornAtNode": 9 },
+    { "id": "mezopotamya-modern", "type": "modern-district", "x": -96, "z": 80, "count": 24, "radius": 30, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Mardin Kalesi", "en": "Mardin Citadel" }, "x": -56, "z": -16, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Dara Su Kemeri", "en": "Dara Aqueduct" }, "x": 64, "z": -24, "yOffset": 14, "bornAtNode": 2 },
+    { "name": { "tr": "Mardin Ulu Cami", "en": "Grand Mosque" }, "x": 38, "z": 24, "yOffset": 17, "bornAtNode": 4 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Asur & Sümer", "en": "Assyrian Era" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1000", "en": "1000 BCE" }, "title": { "tr": "KARTAL YUVASI KALESİ", "en": "EAGLE'S NEST CITADEL" }, "subtitle": { "tr": "Mezopotamya ovasına hakim sarp kaya zirvesi", "en": "Steep cliff fortress overlooking Mesopotamia" }, "narration": { "tr": "Mezopotamya ovasına bakan sarp kayada Kartal Yuvası Mardin Kalesi kurulur.", "en": "High above Mesopotamia rises the cliff fortress known as Eagle's Nest." }, "population": 4000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Süryani & Manastır", "en": "Syriac Monasteries" }, "flagColor": "#8E6B4B", "year": { "tr": "MS 493", "en": "493 CE" }, "title": { "tr": "DEYRULZAFARAN VE TAŞ İŞÇİLİĞİ", "en": "SAFFRON MONASTERY" }, "subtitle": { "tr": "Sarı kalker taşından oyulan kadim mabetler", "en": "Ancient sanctuaries carved from golden limestone" }, "narration": { "tr": "Beşinci yüzyılda sarı kalker taşından Deyrulzafaran Manastırı yükselir.", "en": "In the fifth century, the golden stone Saffron Monastery rises." }, "population": 14000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-48, 6, 8] } },
+    { "durationSec": 5.2, "era": { "tr": "Bizans · Dara", "en": "Byzantine Dara" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 505", "en": "505 CE" }, "title": { "tr": "DARA SU KEMERLERİ VE SURLAR", "en": "DARA AQUEDUCT & WALLS" }, "subtitle": { "tr": "Doğu sınırının dev taş garnizonu ve sarnıçları", "en": "Massive stone frontier cisterns and walls" }, "narration": { "tr": "Bizanslılar dev su kemerleri ve yeraltı sarnıçlarıyla doğu sınırını tahkim eder.", "en": "Byzantines fortify the frontier with towering aqueducts and cisterns." }, "population": 30000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 36, "lookAt": [12, 6, -16] } },
+    { "durationSec": 5.2, "era": { "tr": "Teraslı Taş Şehir", "en": "Terraced Stone City" }, "flagColor": "#B58D3D", "year": { "tr": "1085", "en": "1085" }, "title": { "tr": "GÖLGESİ DÜŞMEYEN EVLER", "en": "NO-SHADOW TERRACES" }, "subtitle": { "tr": "Birbirinin manzarasını kesmeyen basamaklı mimari", "en": "Stepped houses never blocking a neighbor's sun" }, "narration": { "tr": "Yamaç boyunca hiçbir evin diğerinin güneşini kesmediği teraslı taş şehir kurulur.", "en": "Terraced stone houses climb the cliff without blocking a neighbor's view." }, "population": 42000, "scaleMeters": 100, "secretFact": { "tr": "Mardin'de alt katın damı üst evin avlusudur; hiçbir ev diğerinin Mezopotamya manzarasını kapatmaz.", "en": "In Mardin, each roof serves as the terrace above so every home views the plain." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 34, "lookAt": [-44, 6, 34] } },
+    { "durationSec": 5.2, "era": { "tr": "Artuklu Altın Çağı", "en": "Artuqid Golden Age" }, "flagColor": "#2D7A6E", "year": { "tr": "1176", "en": "1176" }, "title": { "tr": "MARDİN ULU CAMİİ", "en": "MARDIN GRAND MOSQUE" }, "subtitle": { "tr": "Artuklu başkenti · dilimli kubbe ve nakışlı minare", "en": "Artuqid capital · ribbed dome and carved minaret" }, "narration": { "tr": "Artuklular döneminde şehrin simgesi dilimli kubbeli Ulu Cami yükselir.", "en": "Under the Artuqids, the iconic ribbed Grand Mosque crowns the slope." }, "population": 65000, "scaleMeters": 100, "secretFact": { "tr": "Sibernetiğin kurucusu El-Cezeri en ünlü robot ve su saatlerini Artuklu sarayında tasarladı.", "en": "Robotics pioneer Al-Jazari built his famous automata for the Artuqid court." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 34, "lookAt": [40, 7, 22] } },
+    { "durationSec": 5.2, "era": { "tr": "Zinciriye Medresesi", "en": "Zinciriye Madrasa" }, "flagColor": "#2D7A6E", "year": { "tr": "1385", "en": "1385" }, "title": { "tr": "GÖKYÜZÜNÜ İZLEYEN MEDRESE", "en": "ASTRONOMY MADRASA" }, "subtitle": { "tr": "Çifte dilimli kubbe · astronomi ve ilim merkezi", "en": "Twin fluted domes watching the stars" }, "narration": { "tr": "Sultan İsa'nın yaptırdığı Zinciriye Medresesi Mezopotamya'ya karşı yükselir.", "en": "Zinciriye Madrasa rises high on the ridge for astronomy and learning." }, "population": 72000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 36, "lookAt": [-68, 6, 48] } },
+    { "durationSec": 5.2, "era": { "tr": "Kasımiye & Osmanlı", "en": "Kasimiye & Ottoman" }, "flagColor": "#1F5E4B", "year": { "tr": "1517", "en": "1517" }, "title": { "tr": "ABBARA SOKAKLAR VE İPEK YOLU", "en": "ABBARA ARCHED STREETS" }, "subtitle": { "tr": "Tonozlu taş geçitler · diller ve dinler buluşması", "en": "Vaulted stone passages where cultures meet" }, "narration": { "tr": "Osmanlı çağında abbara geçitleri ve taş çarşılar İpek Yolu'nu canlandırır.", "en": "Vaulted stone abbara passages and bazaars thrive along the Silk Road." }, "population": 85000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 36, "lookAt": [54, 6, 52] } },
+    { "durationSec": 5.2, "era": { "tr": "Kış & Taş Konaklar", "en": "Winter Stone Mansions" }, "flagColor": "#B84A39", "year": { "tr": "1890", "en": "1890" }, "title": { "tr": "ALTIN TAŞ KONAKLAR", "en": "GOLDEN STONE MANSIONS" }, "subtitle": { "tr": "Telkâri gümüş ustalığı ve zarif eyvanlar", "en": "Filigree silverwork and carved stone courtyards" }, "narration": { "tr": "On dokuzuncu yüzyılda telkâri sanatı ve taş konaklar Mardin'e zarafet katar.", "en": "Filigree silverwork and carved limestone mansions adorn the ridge." }, "population": 95000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [-52, 6, 26] } },
+    { "durationSec": 5.2, "era": { "tr": "Cumhuriyet & Koruma", "en": "Republic Heritage" }, "flagColor": "#C83737", "year": { "tr": "1979", "en": "1979" }, "title": { "tr": "SİT ALANI · AÇIK HAVA MÜZESİ", "en": "OPEN-AIR MUSEUM" }, "subtitle": { "tr": "Eski Mardin koruma altında, yeni şehir ovada", "en": "Old Mardin preserved as new town grows below" }, "narration": { "tr": "Eski Mardin kentsel sit alanı ilan edilir; tarihi taş doku koruma altına alınır.", "en": "Old Mardin is protected as an open-air museum of living stone." }, "population": 220000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [-64, 6, -48] } },
+    { "durationSec": 5.2, "era": { "tr": "Kültür & Sinema", "en": "Culture & Tourism" }, "flagColor": "#C83737", "year": { "tr": "2010", "en": "2010" }, "title": { "tr": "DÜNYANIN GÖRDÜĞÜ TAŞ MASAL", "en": "GLOBAL STONE FAIRYTALE" }, "subtitle": { "tr": "Yüz binlerce gezginin hayran kaldığı gün batımı", "en": "Golden sunsets drawing travelers worldwide" }, "narration": { "tr": "İki binlerde Mardin gün batımı ve taş sokaklarıyla dünyanın gözdesi olur.", "en": "Golden stone sunsets make Mardin a beloved cultural destination." }, "population": 740000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [44, 7, -44] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "GECE GERDANLIK MARDİN", "en": "NECKLACE OF LIGHT" }, "subtitle": { "tr": "890 bin nüfus · Mezopotamya'ya bakan altın ışıklar", "en": "890,000 strong · glowing golden over Mesopotamia" }, "narration": { "tr": "Ve bugün Mardin, gece ışıklarıyla Mezopotamya'nın boynunda altın bir gerdanlık gibi parlıyor.", "en": "And today Mardin glows at night like a golden necklace over Mesopotamia." }, "population": 890000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

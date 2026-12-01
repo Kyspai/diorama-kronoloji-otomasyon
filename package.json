@@ -1,0 +1,23 @@
+{
+  "name": "diorama-kronoloji-engine",
+  "version": "2.0.0",
+  "description": "3D Izometrik Tarihsel Diorama v2 - Single-Take Three.js + Puppeteer + FFmpeg Video Engine",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "render": "node render/render-video.mjs",
+    "render:preview": "node render/render-video.mjs --episode=demo-diorama --lang=tr --preview",
+    "render:both": "node render/render-video.mjs --episode=demo-diorama --lang=both",
+    "audio": "node audio/generate-soundscape.mjs --episode=demo-diorama",
+    "generate:next": "node scripts/generate-next-episode.mjs",
+    "qc": "node publish/verify-video-qc.mjs",
+    "publish": "node publish/auto-publish.mjs",
+    "publish:dry": "node publish/auto-publish.mjs --dry-run --no-voice",
+    "verify": "node scripts/verify-engine.mjs"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "puppeteer": "^24.4.0",
+    "three": "^0.174.0"
+  }
+}

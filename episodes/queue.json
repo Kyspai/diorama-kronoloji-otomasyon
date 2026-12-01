@@ -1,0 +1,236 @@
+{
+  "scheduleNote": "istanbul-2600 is kept in 'standby' reserve per user request. 5 pre-built ready 'pending' episodes (izmir-3000, truva-9-katman, kapadokya-3000, efes-2500, ankara-3000) ensure zero cloud outage even if Gemini text API hits 503/429.",
+  "episodes": [
+    {
+      "slug": "istanbul-2600",
+      "lang": "tr",
+      "status": "standby",
+      "tags": [
+        "istanbul",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels",
+        "belgesel"
+      ]
+    },
+    {
+      "slug": "bursa-2200",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "bursa",
+        "osmanli",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/Mo8F4yXalE8",
+      "instagramId": "18398052706163510",
+      "publishedAt": "2026-11-24T15:22:57.410Z"
+    },
+    {
+      "slug": "ayasofya-1500",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "ayasofya",
+        "istanbul",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "generatedAt": "2026-11-24T18:08:53.566Z",
+      "youtubeUrl": "https://youtube.com/shorts/aksp20_cbwM",
+      "instagramId": "17979140664140598",
+      "publishedAt": "2026-11-25T18:25:34.725Z"
+    },
+    {
+      "slug": "izmir-3000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "izmir",
+        "ege",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/0Qv-TCA7Uoc",
+      "instagramId": "18651379753017607",
+      "publishedAt": "2026-11-26T21:26:50.380Z"
+    },
+    {
+      "slug": "truva-9-katman",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "truva",
+        "canakkale",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/nB3Fuqu0r2w",
+      "instagramId": "18065578097635608",
+      "publishedAt": "2026-11-27T11:05:44.769Z"
+    },
+    {
+      "slug": "kapadokya-3000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "kapadokya",
+        "peribacalari",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/gz5Ic3NikbE",
+      "instagramId": "18102984677560636",
+      "publishedAt": "2026-11-27T18:51:38.690Z"
+    },
+    {
+      "slug": "efes-2500",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "efes",
+        "izmir",
+        "antik",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/RYIv3kUXERk",
+      "instagramId": "18081966521741499",
+      "publishedAt": "2026-11-28T08:13:52.678Z"
+    },
+    {
+      "slug": "ankara-3000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "ankara",
+        "cumhuriyet",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/WlrbbUv6LzM",
+      "instagramId": "18119240693172903",
+      "publishedAt": "2026-11-28T18:40:10.227Z"
+    },
+    {
+      "slug": "trabzon-4000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "trabzon",
+        "karadeniz",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/ITdt9UIlbps",
+      "instagramId": "18444041116198876",
+      "publishedAt": "2026-11-29T08:13:12.072Z"
+    },
+    {
+      "slug": "antalya-2200",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "antalya",
+        "akdeniz",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/iTVShJ1Nf2E",
+      "instagramId": "18105448223553765",
+      "publishedAt": "2026-11-29T18:49:06.891Z"
+    },
+    {
+      "slug": "gaziantep-6000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "gaziantep",
+        "zeugma",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/w-wtgKPhiqw",
+      "instagramId": "18652417852056719",
+      "publishedAt": "2026-11-30T08:35:18.349Z"
+    },
+    {
+      "slug": "konya-9000",
+      "lang": "tr",
+      "status": "published",
+      "tags": [
+        "konya",
+        "mevlana",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/5V8jjHEoHpE",
+      "instagramId": "18131923330914047",
+      "publishedAt": "2026-11-30T19:02:02.914Z"
+    },
+    {
+      "slug": "gobeklitepe-12000",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "gobeklitepe",
+        "sanliurfa",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "mardin-3000",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "mardin",
+        "mezopotamya",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    }
+  ]
+}

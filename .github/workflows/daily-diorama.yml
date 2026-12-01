@@ -1,0 +1,98 @@
+name: Katman Tarih — Autonomous 3D Diorama Pipeline (YouTube + Instagram)
+
+on:
+  schedule:
+    # Türkiye'de sabah-akşam en yüksek etkileşimli 2 zirve saat (günde 2 video, 11 saat arayla):
+    # 09:17 TR (06:17 UTC) — Sabah işe/okula gidiş zirvesi (off-peak cron dakikası, sıfır kuyruk gecikmesi)
+    - cron: '17 6 * * *'
+    # 20:17 TR (17:17 UTC) — Akşam prime-time zirvesi
+    - cron: '17 17 * * *'
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Bölüm slug (boş bırakılırsa sıradaki pending bölüm seçilir veya otomatik yeni senaryo üretilir)'
+        required: false
+        default: ''
+      lang:
+        description: 'Dil (tr veya en)'
+        required: false
+        default: 'tr'
+      no_voice:
+        description: 'TTS seslendirmeyi kapat (true/false)'
+        required: false
+        default: 'false'
+      dry_run:
+        description: 'Sadece render + QC yap, YouTube/Instagram yükleme yapma (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: katman-tarih-publish
+  cancel-in-progress: false
+
+jobs:
+  autonomous-render-qc-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg & Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium-browser || sudo apt-get install -y ffmpeg chromium
+
+      - name: Install npm dependencies
+        run: npm install --ignore-scripts
+
+      - name: Auto-Generate Scenario -> Render -> 8-Point QC -> Publish (YouTube + Instagram)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            ARGS="$ARGS --episode=${{ github.event.inputs.episode }}"
+          fi
+          if [ -n "${{ github.event.inputs.lang }}" ]; then
+            ARGS="$ARGS --lang=${{ github.event.inputs.lang }}"
+          fi
+          if [ "${{ github.event.inputs.no_voice }}" = "true" ]; then
+            ARGS="$ARGS --no-voice"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node publish/auto-publish.mjs $ARGS
+
+      - name: Upload Rendered MP4 Artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: katman-tarih-video
+          path: output/**/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Commit newly generated episodes & updated queue.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet episodes/ || [ -n "$(git ls-files --others --exclude-standard episodes/)" ]; then
+            git add episodes/
+            git commit -m "chore(episodes): auto-generated scenario & updated publish queue [skip ci]"
+            git push
+          fi

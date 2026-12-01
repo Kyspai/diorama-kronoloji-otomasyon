@@ -1,0 +1,17 @@
+{
+  "provider": "google-gemini-tts",
+  "models": [
+    "gemini-3.8-flash-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+    "gemini-2.5-pro-preview-tts"
+  ],
+  "voiceName": "Sadaltager",
+  "sampleRate": 24000,
+  "channels": 1,
+  "tempo": 1.14,
+  "stylePrompt": {
+    "tr": "authoritative, warm, deep historical documentary narrator speaking Turkish with clear articulation and steady measured pacing",
+    "en": "authoritative, warm, cinematic historical documentary narrator speaking with clear articulation and steady measured pacing"
+  }
+}

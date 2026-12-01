@@ -1,0 +1,69 @@
+{
+  "slug": "gaziantep-6000",
+  "seed": 276000,
+  "cityName": { "tr": "GAZİANTEP", "en": "GAZIANTEP" },
+  "spanLabel": { "tr": "6.000 YIL", "en": "6,000 YEARS" },
+  "title": { "tr": "Gaziantep'in 6.000 Yılı", "en": "6,000 Years of Gaziantep" },
+  "openingHook": {
+    "tr": "Altı bin yıllık kale şehri nasıl UNESCO lezzet başkenti oldu?",
+    "en": "How did a 6,000-year fortress become a UNESCO food capital?"
+  },
+  "outroHeadline": { "tr": "Gaziantepli arkadaşına gönder", "en": "Send to a friend from Gaziantep" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Konya mı, Göbeklitepe mi? Yorumda seç 👇",
+    "en": "Next episode: Konya or Göbeklitepe? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Konya'nın 9.000 Yılı →", "en": "Next: 9,000 Years of Konya →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Altı bin yıl sonra Hitit höyüğünden dünyanın gastronomi ve sanayi kentine. Konya mı, Göbeklitepe mi? Yorumda seç.",
+    "en": "Six millennia later, from Hittite mound to world capital of craft and cuisine. Konya or Göbeklitepe next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": { "x": -56, "z": -16 }
+  },
+  "structures": [
+    { "id": "antep-citadel", "type": "ancient-citadel", "x": -56, "z": -16, "bornAtNode": 0 },
+    { "id": "hitit-quarter", "type": "sandstone-cluster", "x": -72, "z": 28, "count": 34, "radius": 24, "bornAtNode": 1 },
+    { "id": "zeugma-aqueduct", "type": "aqueduct", "x": 66, "z": -24, "length": 44, "rotationY": -0.25, "bornAtNode": 2 },
+    { "id": "zeugma-theater", "type": "amphitheater", "x": -28, "z": 34, "rotationY": 0.4, "bornAtNode": 2 },
+    { "id": "justinian-walls", "type": "city-walls", "x": -56, "z": -16, "radius": 50, "segments": 24, "bornAtNode": 3 },
+    { "id": "alleben-bridge", "type": "stone-bridge", "x": -2, "z": 10, "length": 26, "rotationY": 0.06, "bornAtNode": 4 },
+    { "id": "kurtulus-mosque", "type": "dome-monument", "x": 46, "z": 30, "minarets": 0, "color": "#E8DFCE", "domeColor": "#5C5449", "bornAtNode": 5 },
+    { "id": "kurtulus-minaret", "type": "minaret-spire", "x": 54, "z": 24, "bornAtNode": 5 },
+    { "id": "bakircilar-bazaar", "type": "sandstone-cluster", "x": 58, "z": -56, "count": 42, "radius": 25, "bornAtNode": 6 },
+    { "id": "sahinbey-grid", "type": "grid-quarter", "x": -84, "z": 74, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 7 },
+    { "id": "sehitkamil-grid", "type": "grid-quarter", "x": 88, "z": 66, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "ibrahimli-skyline", "type": "modern-district", "x": 104, "z": -74, "count": 28, "radius": 34, "bornAtNode": 9 },
+    { "id": "modern-viaduct", "type": "modern-bridge", "x": 4, "z": -54, "length": 48, "rotationY": 0.05, "bornAtNode": 9 },
+    { "id": "karatas-modern", "type": "modern-district", "x": -96, "z": -76, "count": 26, "radius": 32, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Gaziantep Kalesi", "en": "Gaziantep Castle" }, "x": -56, "z": -16, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Zeugma Kemeri", "en": "Zeugma Aqueduct" }, "x": 66, "z": -24, "yOffset": 14, "bornAtNode": 2 },
+    { "name": { "tr": "Bakırcılar Çarşısı", "en": "Coppersmith Bazaar" }, "x": 58, "z": -56, "yOffset": 13, "bornAtNode": 6 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Kalkolitik Höyük", "en": "Chalcolithic Mound" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 3600", "en": "3600 BCE" }, "title": { "tr": "MEZOPOTAMYA'NIN KUZEY KAPISI", "en": "GATEWAY OF MESOPOTAMIA" }, "subtitle": { "tr": "Dünyanın en eski kesintisiz yerleşimlerinden", "en": "Among the oldest continuously inhabited cities" }, "narration": { "tr": "Altı bin yıl önce verimli Mezopotamya yolunda ilk Antep höyüğü kurulur.", "en": "Six thousand years ago, the first settlement rises on the ancient trade road." }, "population": 2500, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Hitit & Kargamış", "en": "Hittite Era" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1600", "en": "1600 BCE" }, "title": { "tr": "HİTİT TAŞ KABARTMALARI", "en": "HITTITE STRONGHOLD" }, "subtitle": { "tr": "Fırat'tan Akdeniz'e uzanan kervan kalesi", "en": "Fortress linking Euphrates to the sea" }, "narration": { "tr": "Hititler höyüğü taş kaleye çevirir; bölge ticaret kervanlarının merkezi olur.", "en": "Hittites fortify the mound as caravans pour across the plateau." }, "population": 14000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-60, 6, 12] } },
+    { "durationSec": 5.2, "era": { "tr": "Roma & Zeugma", "en": "Rome & Zeugma" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 100", "en": "100 CE" }, "title": { "tr": "MOZAİKLER VE SU KEMERİ", "en": "MOSAICS & AQUEDUCT" }, "subtitle": { "tr": "Çingene Kızı · Roma villaları ve tiyatro", "en": "Gypsy Girl mosaics · Roman villas and theater" }, "narration": { "tr": "Roma çağında Zeugma villaları eşsiz mozaikler ve su kemerleriyle parlar.", "en": "Under Rome, Zeugma's villas gleam with mosaics and aqueducts." }, "population": 45000, "scaleMeters": 100, "secretFact": { "tr": "Zeugma'nın Çingene Kızı mozaiği bakış tekniğiyle 'Antik Çağ'ın Mona Lisa'sı' sayılır.", "en": "Zeugma's Gypsy Girl mosaic is famed as the Mona Lisa of antiquity." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 34, "lookAt": [-26, 6, 30] } },
+    { "durationSec": 5.2, "era": { "tr": "Bizans · Jüstinyen", "en": "Byzantine Fortress" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 550", "en": "550 CE" }, "title": { "tr": "ON İKİ BURÇLU KALE", "en": "TWELVE-TOWER CASTLE" }, "subtitle": { "tr": "İmparator Jüstinyen'in dairesel taş surları", "en": "Emperor Justinian's circular stone fortress" }, "narration": { "tr": "Jüstinyen kaleyi on iki yüksek burçla bugünkü dairesel formuna kavuşturur.", "en": "Justinian expands the castle into its twelve-tower circular form." }, "population": 38000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 36, "lookAt": [-56, 7, -14] } },
+    { "durationSec": 5.2, "era": { "tr": "Selçuklu & İpek Yolu", "en": "Seljuk Silk Road" }, "flagColor": "#2D7A6E", "year": { "tr": "1183", "en": "1183" }, "title": { "tr": "AYINTAP · PINARLAR ŞEHRİ", "en": "AYINTAP · CITY OF SPRINGS" }, "subtitle": { "tr": "Taş köprüler, medreseler ve fıstık bahçeleri", "en": "Stone bridges, madrasas, and pistachio groves" }, "narration": { "tr": "Selçuklu ve Memlük çağında Ayıntap medreseleri ve köprüleriyle gelişir.", "en": "In the Seljuk age, Ayıntap flourishes with stone bridges and schools." }, "population": 52000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [-4, 6, 10] } },
+    { "durationSec": 5.2, "era": { "tr": "Osmanlı Zanaat Çağı", "en": "Ottoman Craft Era" }, "flagColor": "#1F5E4B", "year": { "tr": "1516", "en": "1516" }, "title": { "tr": "HANLAR VE KUBBELER", "en": "CARAVANSERAIS & DOMES" }, "subtitle": { "tr": "Yavuz Sultan Selim dönemi · İpek Yolu hanları", "en": "Grand Ottoman inns along the Silk Road" }, "narration": { "tr": "Osmanlı döneminde hanlar, camiler ve yeraltı su kanalları şehri büyütür.", "en": "Ottoman inns, mosques, and stone water channels expand the city." }, "population": 78000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 35, "lookAt": [46, 7, 26] } },
+    { "durationSec": 5.2, "era": { "tr": "Bakırcılar & Lezzet", "en": "Coppersmiths & Cuisine" }, "flagColor": "#B84A39", "year": { "tr": "1850", "en": "1850" }, "title": { "tr": "BAKIRÇILAR ÇARŞISI VE BAKLAVA", "en": "COPPERSMITH BAZAAR" }, "subtitle": { "tr": "Beş yüz yıllık çekiç sesleri ve eşsiz mutfak", "en": "Centuries of hand-hammered copper and cuisine" }, "narration": { "tr": "Bakırcılar Çarşısı'nda çekiç sesleri yükselir; Antep mutfağı dünyaya ün salar.", "en": "Coppersmiths hammer away as Antep's legendary cuisine takes shape." }, "population": 92000, "scaleMeters": 100, "secretFact": { "tr": "Gaziantep mutfağında dört yüzü aşkın özgün yemek ve tatlı çeşidi kayıt altındadır.", "en": "Over four hundred traditional dishes are recorded in Gaziantep's cuisine." }, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 34, "lookAt": [56, 6, -50] } },
+    { "durationSec": 5.2, "era": { "tr": "Antep Savunması", "en": "Defense of Antep" }, "flagColor": "#C83737", "year": { "tr": "1921", "en": "1921" }, "title": { "tr": "GAZİ UNVANI · 11 AYLIK DİRENİŞ", "en": "THE GAZI TITLE" }, "subtitle": { "tr": "Şahinbey ve destansı kurtuluş mücadelesi", "en": "Eleven months of heroic resistance" }, "narration": { "tr": "On bir aylık destansı direnişin ardından Meclis şehre Gazi unvanını verir.", "en": "After eleven months of resistance, Parliament awards the title Gazi." }, "population": 65000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [-56, 6, 48] } },
+    { "durationSec": 5.2, "era": { "tr": "Sanayi Atılımı", "en": "Industrial Boom" }, "flagColor": "#C83737", "year": { "tr": "1975", "en": "1975" }, "title": { "tr": "ANADOLU KAPLANI DOĞUYOR", "en": "INDUSTRIAL POWERHOUSE" }, "subtitle": { "tr": "Organize sanayi ve ihracat fabrikaları", "en": "Factories and booming export trade" }, "narration": { "tr": "Yetmişlerde sanayi atılımı başlar; Gaziantep üretim ve ihracat devine dönüşür.", "en": "In the seventies, industry booms and Gaziantep becomes an export giant." }, "population": 420000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [46, 6, 46] } },
+    { "durationSec": 5.2, "era": { "tr": "UNESCO Gastronomi", "en": "UNESCO Gastronomy" }, "flagColor": "#C83737", "year": { "tr": "2015", "en": "2015" }, "title": { "tr": "DÜNYANIN LEZZET BAŞKENTİ", "en": "WORLD FOOD CAPITAL" }, "subtitle": { "tr": "UNESCO Yaratıcı Şehirler Ağı'nda ilk Türk şehri", "en": "Turkey's first UNESCO City of Gastronomy" }, "narration": { "tr": "İki bin on beşte Gaziantep, UNESCO'nun gastronomi başkenti seçilir.", "en": "In twenty fifteen, UNESCO crowns Gaziantep a City of Gastronomy." }, "population": 1930000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [46, 7, -46] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "ALTI BİN YILLIK DEV METROPOL", "en": "SIX-MILLENNIA METROPOLIS" }, "subtitle": { "tr": "2,2 milyon nüfus · kale etrafında parlayan modern şehir", "en": "2.2 million strong · ancient castle amid glowing towers" }, "narration": { "tr": "Ve bugün iki milyonluk Gaziantep, altı bin yıllık kalesiyle dünyaya ilham veriyor.", "en": "And today two-million-strong Gaziantep shines around its ancient citadel." }, "population": 2200000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

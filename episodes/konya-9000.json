@@ -1,0 +1,65 @@
+{
+  "slug": "konya-9000",
+  "seed": 429000,
+  "cityName": { "tr": "KONYA", "en": "KONYA" },
+  "spanLabel": { "tr": "9.000 YIL", "en": "9,000 YEARS" },
+  "title": { "tr": "Konya'nın 9.000 Yılı", "en": "9,000 Years of Konya" },
+  "openingHook": {
+    "tr": "İnsanlığın ilk şehirlerinden biri nasıl Selçuklu başkenti oldu?",
+    "en": "How did one of humanity's first towns become the Seljuk capital?"
+  },
+  "outroHeadline": { "tr": "Konyalı arkadaşına gönder", "en": "Send to a friend from Konya" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Göbeklitepe mi, Mardin mi? Yorumda seç 👇",
+    "en": "Next episode: Göbeklitepe or Mardin? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Göbeklitepe'nin 12.000 Yılı →", "en": "Next: 12,000 Years of Göbeklitepe →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Dokuz bin yıl sonra Çatalhöyük'ten Mevlana'nın hoşgörü başkentine. Göbeklitepe mi, Mardin mi? Yorumda seç.",
+    "en": "Nine millennia later, from Çatalhöyük to Rumi's city of wisdom. Göbeklitepe or Mardin next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 16,
+    "riverFrequency": 0.013,
+    "riverWidth": 14,
+    "citadelHill": { "x": -52, "z": -14 }
+  },
+  "structures": [
+    { "id": "catalhoyuk-mound", "type": "sandstone-cluster", "x": -68, "z": 32, "count": 38, "radius": 24, "bornAtNode": 0 },
+    { "id": "alaeddin-hill", "type": "ancient-citadel", "x": -52, "z": -14, "bornAtNode": 1 },
+    { "id": "iconium-theater", "type": "amphitheater", "x": -22, "z": -48, "rotationY": 2.4, "bornAtNode": 2 },
+    { "id": "seljuk-walls", "type": "city-walls", "x": -52, "z": -14, "radius": 52, "segments": 24, "bornAtNode": 3 },
+    { "id": "mevlana-dome", "type": "dome-monument", "x": 46, "z": 18, "minarets": 0, "color": "#E6DEC8", "domeColor": "#2D7A6E", "bornAtNode": 5 },
+    { "id": "mevlana-minaret", "type": "minaret-spire", "x": 54, "z": 12, "bornAtNode": 5 },
+    { "id": "seljuk-madrasa", "type": "sandstone-cluster", "x": 58, "z": -38, "count": 40, "radius": 25, "bornAtNode": 4 },
+    { "id": "ottoman-bazaar", "type": "sandstone-cluster", "x": -34, "z": 66, "count": 38, "radius": 24, "bornAtNode": 6 },
+    { "id": "baghdad-station", "type": "train-station", "x": 48, "z": 64, "rotationY": -1.57, "bornAtNode": 7 },
+    { "id": "meram-grid", "type": "grid-quarter", "x": -88, "z": -70, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "selcuklu-skyline", "type": "modern-district", "x": 102, "z": -74, "count": 28, "radius": 34, "bornAtNode": 9 },
+    { "id": "karatay-modern", "type": "modern-district", "x": -96, "z": 78, "count": 26, "radius": 32, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Çatalhöyük", "en": "Çatalhöyük" }, "x": -68, "z": 32, "yOffset": 12, "bornAtNode": 0 },
+    { "name": { "tr": "Alaeddin Tepesi", "en": "Alaeddin Hill" }, "x": -52, "z": -14, "yOffset": 15, "bornAtNode": 1 },
+    { "name": { "tr": "Mevlana Türbesi", "en": "Mevlana Museum" }, "x": 46, "z": 18, "yOffset": 17, "bornAtNode": 5 },
+    { "name": { "tr": "Konya Garı", "en": "Konya Station" }, "x": 48, "z": 64, "yOffset": 13, "bornAtNode": 7 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Neolitik · Çatalhöyük", "en": "Neolithic · Çatalhöyük" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 7400", "en": "7400 BCE" }, "title": { "tr": "İNSANLIĞIN İLK ŞEHRİ", "en": "HUMANITY'S FIRST TOWN" }, "subtitle": { "tr": "Sokaksız bitişik kerpiç evler · çatıdan girişler", "en": "Rooftop-entry mudbrick homes of Çatalhöyük" }, "narration": { "tr": "Dokuz bin yıl önce Çatalhöyük'te insanlığın ilk düzenli şehir yaşamı başlar.", "en": "Nine thousand years ago, humanity's earliest town rises at Çatalhöyük." }, "population": 8000, "scaleMeters": 100, "secretFact": { "tr": "Çatalhöyük evlerinin kapısı yoktu; insanlar evlere damdaki merdivenlerden girerdi.", "en": "Çatalhöyük houses had no street doors; residents entered via rooftop ladders." }, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 35, "lookAt": [-64, 6, 26] } },
+    { "durationSec": 5.2, "era": { "tr": "Hitit & Frigya", "en": "Hittite & Phrygian" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1500", "en": "1500 BCE" }, "title": { "tr": "ALAEDDİN TEPESİ KALESİ", "en": "ALAEDDIN CITADEL" }, "subtitle": { "tr": "Bozkırın ortasında yükselen kraliyet höyüğü", "en": "Royal mound rising above the plain" }, "narration": { "tr": "Hititler ve Frigler Alaeddin Tepesi'ni stratejik bir bozkır kalesine çevirir.", "en": "Hittites and Phrygians fortify Alaeddin Hill across the steppe." }, "population": 16000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Roma · İkonium", "en": "Roman Iconium" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 130", "en": "130 CE" }, "title": { "tr": "İMPARATORLUK KOLONİSİ", "en": "IMPERIAL COLONY" }, "subtitle": { "tr": "Taş tiyatro ve Anadolu'nun anayol kavşağı", "en": "Stone theater at Anatolia's main crossroads" }, "narration": { "tr": "Roma döneminde İkonium mermer tiyatrosu ve yollarıyla Anadolu'nun kavşağı olur.", "en": "Under Rome, Iconium grows into Anatolia's great highway crossroads." }, "population": 45000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 35, "lookAt": [-26, 6, -42] } },
+    { "durationSec": 5.2, "era": { "tr": "Selçuklu Başkenti", "en": "Seljuk Capital" }, "flagColor": "#2D7A6E", "year": { "tr": "1097", "en": "1097" }, "title": { "tr": "ANADOLU SELÇUKLU BAŞKENTİ", "en": "SELJUK CAPITAL" }, "subtitle": { "tr": "İki yüz yıl boyunca Anadolu'nun yönetim merkezi", "en": "Heart of Anatolian Seljuk power for two centuries" }, "narration": { "tr": "Bin doksan yedide Konya, Anadolu Selçuklu Devleti'nin başkenti ilan edilir.", "en": "In ten ninety-seven, Konya becomes the grand Seljuk capital." }, "population": 75000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 36, "lookAt": [-50, 7, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Bilim & Medrese Çağı", "en": "Age of Scholars" }, "flagColor": "#2D7A6E", "year": { "tr": "1251", "en": "1251" }, "title": { "tr": "KARATAY VE İNCE MİNARE", "en": "KARATAY MADRASA" }, "subtitle": { "tr": "Çinili kubbeler ve Anadolu'nun ilim üniversiteleri", "en": "Turquoise-tiled colleges of astronomy and law" }, "narration": { "tr": "Karatay ve İnce Minare medreseleriyle Konya bilim ve sanatın zirvesine çıkar.", "en": "Tiled madrasas turn Konya into a beacon of science and art." }, "population": 110000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 35, "lookAt": [48, 6, -30] } },
+    { "durationSec": 5.2, "era": { "tr": "Mevlana Çağı", "en": "Age of Rumi" }, "flagColor": "#1F5E4B", "year": { "tr": "1273", "en": "1273" }, "title": { "tr": "YEŞİL KUBBE VE HOŞGÖRÜ", "en": "THE GREEN DOME OF RUMI" }, "subtitle": { "tr": "Mevlana Celaleddin Rumi · dünyaya yayılan çağrı", "en": "Rumi's turquoise dome calling the world to peace" }, "narration": { "tr": "Mevlana'nın Yeşil Kubbesi yükselir; Konya tüm dünyaya hoşgörünün simgesi olur.", "en": "Rumi's turquoise Green Dome rises, symbolizing peace across the world." }, "population": 120000, "scaleMeters": 100, "secretFact": { "tr": "Mevlana Türbesi'nin turkuaz çinili Kubbe-i Hadra'sı on altı dilimli eşsiz bir tasarıma sahiptir.", "en": "Rumi's Kubbe-i Hadra rises in sixteen turquoise-tiled ribs." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 34, "lookAt": [46, 7, 16] } },
+    { "durationSec": 5.2, "era": { "tr": "Osmanlı Eyaleti", "en": "Ottoman Province" }, "flagColor": "#B84A39", "year": { "tr": "1565", "en": "1565" }, "title": { "tr": "SELİMİYE VE TAHIL AMBARI", "en": "GRANARY OF ANATOLIA" }, "subtitle": { "tr": "Sonsuz buğday ovaları ve Osmanlı külliyeleri", "en": "Endless wheat plains and Ottoman complexes" }, "narration": { "tr": "Osmanlı döneminde geniş Konya Ovası imparatorluğun tahıl ambarına dönüşür.", "en": "Under the Ottomans, Konya's vast plain becomes the empire's granary." }, "population": 95000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 36, "lookAt": [-28, 6, 54] } },
+    { "durationSec": 5.2, "era": { "tr": "Bağdat Demiryolu", "en": "Baghdad Railway" }, "flagColor": "#B84A39", "year": { "tr": "1896", "en": "1896" }, "title": { "tr": "BOZKIRDA BUHARLI TREN", "en": "STEAM ACROSS THE STEPPE" }, "subtitle": { "tr": "İstanbul-Bağdat hattının kalbi Konya Garı", "en": "Konya Station on the great Baghdad railway" }, "narration": { "tr": "Bağdat demiryolu Konya'ya ulaşır; buharlı trenler Anadolu tahılını dünyaya taşır.", "en": "The Baghdad railway arrives, carrying Anatolian grain by steam." }, "population": 125000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [44, 6, 56] } },
+    { "durationSec": 5.2, "era": { "tr": "Cumhuriyet & Tarım", "en": "Republic & Industry" }, "flagColor": "#C83737", "year": { "tr": "1960", "en": "1960" }, "title": { "tr": "GENİŞ BULVARLAR VE SANAYİ", "en": "MODERN BOULEVARDS" }, "subtitle": { "tr": "Planlı şehirleşme ve tarım makineleri sanayisi", "en": "Planned avenues and agricultural industry" }, "narration": { "tr": "Cumhuriyetle birlikte planlı bulvarlar ve güçlü makine sanayisi yükselir.", "en": "In the republic era, wide avenues and manufacturing boom." }, "population": 350000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [-52, 6, -44] } },
+    { "durationSec": 5.2, "era": { "tr": "Hızlı Tren & Metropol", "en": "High-Speed Rail Hub" }, "flagColor": "#C83737", "year": { "tr": "2011", "en": "2011" }, "title": { "tr": "YÜKSEK HIZLI TREN VE KULELER", "en": "HIGH-SPEED RAIL & TOWERS" }, "subtitle": { "tr": "İki milyonu aşan modern Anadolu başkenti", "en": "Over two million strong with high-speed rail" }, "narration": { "tr": "Yüksek hızlı trenle başkentlere bağlanan Konya iki milyon nüfusu aşar.", "en": "Linked by high-speed rail, Konya surpasses two million residents." }, "population": 2040000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [46, 7, -46] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "DOKUZ BİN YILLIK MİRAS", "en": "NINE-MILLENNIA LEGACY" }, "subtitle": { "tr": "2,3 milyon nüfus · Çatalhöyük'ten bugüne uzanan ışık", "en": "2.3 million strong · nine millennia glowing on the plain" }, "narration": { "tr": "Ve bugün Konya, dokuz bin yıllık insanlık hikâyesini modern ışıklarıyla sürdürüyor.", "en": "And today Konya carries nine millennia of human history into the future." }, "population": 2330000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

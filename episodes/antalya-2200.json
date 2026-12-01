@@ -1,0 +1,67 @@
+{
+  "slug": "antalya-2200",
+  "seed": 702200,
+  "cityName": { "tr": "ANTALYA", "en": "ANTALYA" },
+  "spanLabel": { "tr": "2.200 YIL", "en": "2,200 YEARS" },
+  "title": { "tr": "Antalya'nın 2.200 Yılı", "en": "2,200 Years of Antalya" },
+  "openingHook": {
+    "tr": "Bir kralın 'Yeryüzündeki cenneti bulun' emriyle kurulan şehir!",
+    "en": "The city founded by a king's command: Find heaven on Earth!"
+  },
+  "outroHeadline": { "tr": "Antalyalı arkadaşına gönder", "en": "Send to a friend from Antalya" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Gaziantep mi, Konya mı? Yorumda seç 👇",
+    "en": "Next episode: Gaziantep or Konya? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Gaziantep'in 6.000 Yılı →", "en": "Next: 6,000 Years of Gaziantep →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "İki bin iki yüz yıl sonra Kral Attalos'un limanından Akdeniz'in dev başkentine. Gaziantep mi, Konya mı? Yorumda seç.",
+    "en": "Twenty-two centuries later, from King Attalus's cove to the Mediterranean capital. Gaziantep or Konya next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 28,
+    "riverFrequency": 0.015,
+    "riverWidth": 34,
+    "citadelHill": { "x": -56, "z": -16 }
+  },
+  "structures": [
+    { "id": "attaleia-citadel", "type": "ancient-citadel", "x": -56, "z": -16, "bornAtNode": 0 },
+    { "id": "hidirlik-lighthouse", "type": "lighthouse", "x": 26, "z": 18, "bornAtNode": 1 },
+    { "id": "kaleici-walls", "type": "city-walls", "x": -56, "z": -16, "radius": 48, "segments": 22, "bornAtNode": 1 },
+    { "id": "pamphylia-theater", "type": "amphitheater", "x": -44, "z": 36, "rotationY": 0.4, "bornAtNode": 2 },
+    { "id": "roman-aqueduct", "type": "aqueduct", "x": 74, "z": -24, "length": 46, "rotationY": -0.25, "bornAtNode": 2 },
+    { "id": "kaleici-houses", "type": "sandstone-cluster", "x": -34, "z": 66, "count": 40, "radius": 24, "bornAtNode": 3 },
+    { "id": "yivli-mosque", "type": "dome-monument", "x": 52, "z": 34, "minarets": 0, "color": "#E6DEC8", "domeColor": "#3C7A72", "bornAtNode": 5 },
+    { "id": "yivli-minaret", "type": "minaret-spire", "x": 60, "z": 28, "bornAtNode": 5 },
+    { "id": "ottoman-bazaar", "type": "sandstone-cluster", "x": 66, "z": -60, "count": 36, "radius": 24, "bornAtNode": 6 },
+    { "id": "muratpasa-grid", "type": "grid-quarter", "x": -86, "z": -70, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 7 },
+    { "id": "lara-grid", "type": "grid-quarter", "x": 90, "z": 64, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "konyaalti-bridge", "type": "modern-bridge", "x": 4, "z": -56, "length": 58, "rotationY": 0.05, "bornAtNode": 9 },
+    { "id": "konyaalti-skyline", "type": "modern-district", "x": 106, "z": -74, "count": 28, "radius": 34, "bornAtNode": 9 },
+    { "id": "lara-modern", "type": "modern-district", "x": -96, "z": 78, "count": 26, "radius": 32, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Kaleiçi Hisarı", "en": "Kaleiçi Citadel" }, "x": -56, "z": -16, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Hıdırlık Kulesi", "en": "Hıdırlık Tower" }, "x": 26, "z": 18, "yOffset": 18, "bornAtNode": 1 },
+    { "name": { "tr": "Antik Tiyatro", "en": "Roman Theater" }, "x": -44, "z": 36, "yOffset": 12, "bornAtNode": 2 },
+    { "name": { "tr": "Yivli Minare", "en": "Yivli Minaret" }, "x": 60, "z": 28, "yOffset": 18, "bornAtNode": 5 }
+  ],
+  "nodes": [
+    { "durationSec": 5.2, "era": { "tr": "Bergama Krallığı", "en": "Kingdom of Pergamon" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 158", "en": "158 BCE" }, "title": { "tr": "ATTALEİA KURULUYOR", "en": "ATTALEIA FOUNDED" }, "subtitle": { "tr": "Kral II. Attalos'un Akdeniz'deki cennet limanı", "en": "King Attalus II's paradise port" }, "narration": { "tr": "Kral İkinci Attalos, Akdeniz falezlerinde kendi adını taşıyan Attaleia'yı kurar.", "en": "King Attalus II founds Attaleia atop the Mediterranean cliffs." }, "population": 6000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-52, 6, -12] } },
+    { "durationSec": 5.2, "era": { "tr": "Roma Limanı", "en": "Roman Harbor" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 130", "en": "130 CE" }, "title": { "tr": "HADRİANUS KAPISI VE KULE", "en": "HADRIAN'S GATE & BEACON" }, "subtitle": { "tr": "Üç kemerli zafer kapısı ve Hıdırlık feneri", "en": "Triumphal arch and Hıdırlık lighthouse" }, "narration": { "tr": "İmparator Hadrianus'un gelişiyle görkemli kapı ve Hıdırlık kulesi yükselir.", "en": "Emperor Hadrian's visit brings the triumphal gate and coastal beacon." }, "population": 28000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-12, 6, 8] } },
+    { "durationSec": 5.2, "era": { "tr": "Pamfilya Altın Çağı", "en": "Pamphylian Golden Age" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 200", "en": "200 CE" }, "title": { "tr": "TİYATRO VE SU KEMERLERİ", "en": "THEATER & AQUEDUCTS" }, "subtitle": { "tr": "Toroslar'dan şehre ulaşan Roma kemerleri", "en": "Roman aqueducts carrying mountain water" }, "narration": { "tr": "Roma tiyatrosu ve Toroslar'dan inen su kemerleri şehri Akdeniz'in gözdesi yapar.", "en": "A marble theater and aqueducts turn the city into a Roman jewel." }, "population": 55000, "scaleMeters": 100, "secretFact": { "tr": "Hadrianus Kapısı bugün hâlâ iki bin yıl önceki mermer sütunlarıyla ayaktadır.", "en": "Hadrian's Gate still stands today on its original two-thousand-year-old columns." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 34, "lookAt": [-44, 6, 34] } },
+    { "durationSec": 5.2, "era": { "tr": "Bizans Donanma Üssü", "en": "Byzantine Naval Base" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 700", "en": "700 CE" }, "title": { "tr": "KALEİÇİ SURLARI GÜÇLENİYOR", "en": "FORTIFIED KALEICI" }, "subtitle": { "tr": "Akdeniz korsanlarına karşı çifte sur hattı", "en": "Double walls guarding the inner cove" }, "narration": { "tr": "Bizans döneminde Kaleiçi limanı çifte surlarla Akdeniz'in kalesine dönüşür.", "en": "Under Byzantium, Kaleiçi becomes a double-walled naval stronghold." }, "population": 36000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 36, "lookAt": [-36, 6, 48] } },
+    { "durationSec": 5.2, "era": { "tr": "Selçuklu Fethi", "en": "Seljuk Conquest" }, "flagColor": "#2D7A6E", "year": { "tr": "1207", "en": "1207" }, "title": { "tr": "SELÇUKLU AKDENİZ'DE", "en": "SELJUKS REACH THE SEA" }, "subtitle": { "tr": "Gıyaseddin Keyhüsrev'in tarihi liman fethi", "en": "Seljuk gateway to Mediterranean trade" }, "narration": { "tr": "Bin iki yüz yedide Anadolu Selçukluları Antalya'yı fethedip Akdeniz'e açılır.", "en": "In twelve oh-seven, the Seljuks claim Antalya and open the sea." }, "population": 42000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [-44, 6, -4] } },
+    { "durationSec": 5.2, "era": { "tr": "Selçuklu Şaheseri", "en": "Seljuk Masterpiece" }, "flagColor": "#2D7A6E", "year": { "tr": "1230", "en": "1230" }, "title": { "tr": "YİVLİ MİNARE YÜKSELİYOR", "en": "YIVLI MINARET RISES" }, "subtitle": { "tr": "Alaeddin Keykubat · turkuaz çinili sekiz yiv", "en": "Turquoise-tiled fluted minaret landmark" }, "narration": { "tr": "Sultan Alaeddin Keykubat şehrin simgesi turkuaz çinili Yivli Minare'yi yaptırır.", "en": "Sultan Keykubat raises the turquoise-tiled Yivli Minaret." }, "population": 58000, "scaleMeters": 100, "secretFact": { "tr": "Yivli Minare sekiz yarım silindir yiviyle Anadolu Türk mimarisinin ilk özgün simgelerindendir.", "en": "Yivli Minaret's eight fluted ribs made it an icon of Anatolian architecture." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 34, "lookAt": [54, 7, 30] } },
+    { "durationSec": 5.2, "era": { "tr": "Osmanlı Sancağı", "en": "Ottoman Port" }, "flagColor": "#B84A39", "year": { "tr": "1570", "en": "1570" }, "title": { "tr": "TURUNÇ BAHÇELERİ VE KONAKLAR", "en": "CITRUS GROVES & MANSIONS" }, "subtitle": { "tr": "Kaleiçi'nin ahşap cumbalı taş evleri", "en": "Timber-bay mansions inside Kaleiçi" }, "narration": { "tr": "Osmanlı döneminde Kaleiçi cumbalı konaklar ve turunç bahçeleriyle süslenir.", "en": "Under the Ottomans, Kaleiçi blossoms with timber mansions and citrus." }, "population": 68000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 36, "lookAt": [54, 6, -42] } },
+    { "durationSec": 5.2, "era": { "tr": "Cumhuriyet Dönemi", "en": "Republic Era" }, "flagColor": "#C83737", "year": { "tr": "1930", "en": "1930" }, "title": { "tr": "DÜNYANIN EN GÜZEL YERİ", "en": "FAIREST PLACE ON EARTH" }, "subtitle": { "tr": "Atatürk'ün ziyareti · yeni falez bulvarları", "en": "Atatürk's visit and new cliffside avenues" }, "narration": { "tr": "Atatürk'ün 'hiç şüphesiz dünyanın en güzel yeri' dediği Antalya büyümeye başlar.", "en": "Praised by Atatürk as the fairest place on Earth, Antalya expands." }, "population": 115000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "industrial", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 37, "lookAt": [-64, 6, -48] } },
+    { "durationSec": 5.2, "era": { "tr": "Turizm Atılımı", "en": "Tourism Boom" }, "flagColor": "#C83737", "year": { "tr": "1985", "en": "1985" }, "title": { "tr": "AKDENİZ'İN TURİZM BAŞKENTİ", "en": "TOURISM CAPITAL" }, "subtitle": { "tr": "Lara ve Konyaaltı kıyılarında dev dönüşüm", "en": "Rapid coastal growth along Lara and Konyaaltı" }, "narration": { "tr": "Seksenlerde turizm patlamasıyla Lara ve Konyaaltı kıyıları dünyayı ağırlar.", "en": "In the eighties, tourism transforms the sunlit beaches into a global hub." }, "population": 450000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [46, 6, 42] } },
+    { "durationSec": 5.2, "era": { "tr": "Küresel Metropol", "en": "Global Metropolis" }, "flagColor": "#C83737", "year": { "tr": "2010", "en": "2010" }, "title": { "tr": "İKİ MİLYONLUK KIYI ŞEHRİ", "en": "TWO-MILLION COASTLINE" }, "subtitle": { "tr": "Modern bulvarlar ve parlayan yat limanı", "en": "Modern boulevards and glowing marinas" }, "narration": { "tr": "İki milyon nüfusu aşan Antalya, her yıl on beş milyondan fazla gezgini çeker.", "en": "Passing two million residents, Antalya draws over fifteen million visitors." }, "population": 2100000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [46, 7, -46] } },
+    { "durationSec": 5.6, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "AKDENİZ'İN IŞILTI BAŞKENTİ", "en": "GLOWING MEDITERRANEAN HUB" }, "subtitle": { "tr": "2,7 milyonluk metropol · falezlerde iki bin yıllık tarih", "en": "2.7 million strong · ancient cliffs meet modern skyline" }, "narration": { "tr": "Ve bugün Antalya, iki bin iki yüz yıllık Kaleiçi ile parlayan falezlerde yaşıyor.", "en": "And today Antalya shines atop its cliffs, blending two millennia with modern life." }, "population": 2700000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

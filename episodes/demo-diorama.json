@@ -1,0 +1,264 @@
+{
+  "slug": "demo-diorama",
+  "seed": 1453,
+  "cityName": {
+    "tr": "ANADOLU KALE ŞEHRİ",
+    "en": "ANATOLIAN CITADEL CITY"
+  },
+  "spanLabel": {
+    "tr": "2.600 YIL",
+    "en": "2,600 YEARS"
+  },
+  "title": {
+    "tr": "Anadolu Kale Şehri — v2 Motor Demo",
+    "en": "Anatolian Citadel City — v2 Engine Demo"
+  },
+  "outroHeadline": {
+    "tr": "Tarih tutkunu arkadaşına gönder",
+    "en": "Send this to a friend who loves history"
+  },
+  "finaleNarration": {
+    "tr": "İki bin altı yüz yıl sonra, ilk kaleden bugünün ışıklarına. Sıradaki şehir hangisi olsun, yorumlara yaz.",
+    "en": "Two thousand six hundred years later, from the first citadel to tonight's lights. Which city next? Comment below."
+  },
+  "splitWipeDurationSec": 4.5,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 220,
+    "segments": 72,
+    "riverAmplitude": 14,
+    "riverFrequency": 0.032,
+    "riverWidth": 13.5,
+    "citadelHill": { "x": -24, "z": -12 }
+  },
+  "structures": [
+    { "id": "forest-north", "type": "forest-grove", "x": -46, "z": -38, "count": 16, "radius": 16, "bornAtNode": 0 },
+    { "id": "forest-east", "type": "forest-grove", "x": 42, "z": -30, "count": 14, "radius": 15, "bornAtNode": 0, "destroyedAtNode": 7, "destructionType": "dust" },
+    { "id": "citadel-core", "type": "ancient-citadel", "x": -24, "z": -12, "bornAtNode": 0 },
+    { "id": "early-village", "type": "sandstone-cluster", "x": -18, "z": 10, "count": 9, "radius": 11, "bornAtNode": 1, "destroyedAtNode": 4, "destructionType": "fire" },
+    { "id": "inner-walls", "type": "city-walls", "x": -22, "z": -6, "radius": 20, "segments": 14, "bornAtNode": 2 },
+    { "id": "old-stone-bridge", "type": "stone-bridge", "x": 0, "z": 6, "length": 24, "rotationY": 0.08, "bornAtNode": 3 },
+    { "id": "imperial-dome", "type": "dome-monument", "x": -16, "z": 12, "minarets": 4, "bornAtNode": 5 },
+    { "id": "caravan-quarter", "type": "sandstone-cluster", "x": 20, "z": 18, "count": 11, "radius": 12, "bornAtNode": 5 },
+    { "id": "grid-east", "type": "grid-quarter", "x": 22, "z": -8, "rows": 3, "cols": 4, "spacing": 5.2, "bornAtNode": 6 },
+    { "id": "central-station", "type": "train-station", "x": 38, "z": 4, "rotationY": -1.57, "bornAtNode": 7 },
+    { "id": "grid-south", "type": "grid-quarter", "x": -24, "z": 32, "rows": 3, "cols": 4, "spacing": 5.2, "bornAtNode": 8 },
+    { "id": "modern-bridge", "type": "modern-bridge", "x": 2, "z": -22, "length": 28, "rotationY": -0.1, "bornAtNode": 9 },
+    { "id": "modern-skyline", "type": "modern-district", "x": 28, "z": 28, "count": 12, "radius": 15, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Yukarı Kale", "en": "Upper Citadel" }, "x": -24, "z": -12, "yOffset": 12, "bornAtNode": 0 },
+    { "name": { "tr": "Taş Köprü", "en": "Stone Bridge" }, "x": 0, "z": 6, "yOffset": 7, "bornAtNode": 3 },
+    { "name": { "tr": "Büyük Külliye", "en": "Grand Dome" }, "x": -16, "z": 12, "yOffset": 14, "bornAtNode": 5 },
+    { "name": { "tr": "Merkez Garı", "en": "Central Station" }, "x": 38, "z": 4, "yOffset": 10, "bornAtNode": 7 },
+    { "name": { "tr": "Yeni Köprü", "en": "New Bridge" }, "x": 2, "z": -22, "yOffset": 13, "bornAtNode": 9 }
+  ],
+  "nodes": [
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "İlk Yerleşim", "en": "Early Settlement" },
+      "flagColor": "#8E6B4B",
+      "year": { "tr": "MÖ 650", "en": "650 BCE" },
+      "title": { "tr": "TEPEDEKİ İLK KALE", "en": "THE FIRST CITADEL" },
+      "subtitle": { "tr": "Nehir kıvrımında savunmalı akropolis · ticaret geçidinin başlangıcı", "en": "Fortified acropolis above the river bend · birth of a trade crossing" },
+      "narration": {
+        "tr": "Milattan önce altı yüz ellide, nehir kıvrımına hakim kayalık tepede ilk kale yükseliyor.",
+        "en": "In six fifty BCE, the first fortified citadel rises above the river bend."
+      },
+      "population": 1800,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": -35, "pitchDeg": 36, "lookAt": [-18, 4, -8] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Antik Krallık", "en": "Ancient Kingdom" },
+      "flagColor": "#B58D3D",
+      "year": { "tr": "MÖ 220", "en": "220 BCE" },
+      "title": { "tr": "AŞAĞI ŞEHİR KURULUYOR", "en": "THE LOWER TOWN RISES" },
+      "subtitle": { "tr": "Yamaçta kumtaşı mahalleler · nehir kıyısında ilk iskeleler", "en": "Sandstone quarters on the slope · first wooden piers along the river" },
+      "narration": {
+        "tr": "Yüzyıllar içinde yerleşim yamaçlara taşar; kumtaşı evler ve nehir iskeleleri aşağı şehri doğurur.",
+        "en": "Over the centuries, sandstone quarters spill down the slope to meet the first river piers."
+      },
+      "population": 6400,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": -12, "pitchDeg": 34, "lookAt": [-14, 3, 2] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "İmparatorluk Çağı", "en": "Imperial Era" },
+      "flagColor": "#9C2F2F",
+      "year": { "tr": "MS 340", "en": "340 CE" },
+      "title": { "tr": "BÜYÜK SURLAR VE BURÇLAR", "en": "GREAT WALLS & BASTIONS" },
+      "subtitle": { "tr": "Çifte savunma hattı · doğu-batı kervan yolunun kilit kapısı", "en": "Double defensive ring · key gateway on the east-west caravan road" },
+      "narration": {
+        "tr": "Üç yüz kırk yılında dev surlar ve burçlar kenti kuşatır; burası artık doğu-batı ticaretinin kilididir.",
+        "en": "In three forty CE, great stone walls encircle the town, securing a vital caravan gateway."
+      },
+      "population": 18500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 18, "pitchDeg": 38, "lookAt": [-16, 3, -4] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Orta Çağ", "en": "Medieval Era" },
+      "flagColor": "#4A667A",
+      "year": { "tr": "1085", "en": "1085" },
+      "title": { "tr": "TAŞ KÖPRÜ VE KERVANLAR", "en": "STONE BRIDGE & CARAVANS" },
+      "subtitle": { "tr": "İki yakayı birleştiren kemerli köprü · altın ipek ticareti", "en": "Arched stone bridge uniting both banks · golden silk trade" },
+      "narration": {
+        "tr": "Bin seksen beşte inşa edilen taş köprü iki yakayı birleştirir; kervanlar altın çağını başlatır.",
+        "en": "Built in ten eighty-five, the arched stone bridge unites both banks as silk caravans pour through."
+      },
+      "population": 34000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Köprünün kemer taşları harç yerine demir kenetlerle kilitlenmişti.",
+        "en": "The bridge's arch stones were locked with iron clamps instead of mortar."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 42, "pitchDeg": 30, "lookAt": [0, 3, 6] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Büyük Kuşatma", "en": "The Great Siege" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1453", "en": "1453" },
+      "title": { "tr": "ATEŞ VE YIKIM YILI", "en": "YEAR OF FIRE & SIEGE" },
+      "subtitle": { "tr": "Kuşatma topları altında çöken mahalleler · yeni çağın eşiği", "en": "Quarters collapsing under siege cannons · threshold of a new era" },
+      "narration": {
+        "tr": "Bin dört yüz elli üçte kuşatma topları gökyüzünü kızıla boyar; eski mahalleler çöker, nüfus sertçe düşer.",
+        "en": "In fourteen fifty-three, siege cannons light the dusk crimson as old quarters fall and the population drops."
+      },
+      "population": 21200,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": ["siege-cannon-sparks", "waving-era-flags"],
+      "camera": { "yawDeg": 68, "pitchDeg": 35, "lookAt": [-14, 4, 2] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Klasik İmparatorluk", "en": "Classical Empire" },
+      "flagColor": "#1F5E4B",
+      "year": { "tr": "1570", "en": "1570" },
+      "title": { "tr": "KÜLLERDEN YENİDEN DOĞUŞ", "en": "REBIRTH FROM THE ASHES" },
+      "subtitle": { "tr": "Büyük kubbeli külliye ve hanlar · şehrin altın yüzyılı", "en": "Grand domed complex and caravanserais · the city's golden century" },
+      "narration": {
+        "tr": "Küllerden yeniden doğan şehirde büyük kubbeli külliye yükselir; doğu yakasında yeni hanlar açılır.",
+        "en": "Rising from the ashes, a grand domed complex crowns the skyline as new inns open across the river."
+      },
+      "population": 58000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Büyük kubbenin akustiği için duvarlara 64 adet boş toprak küp yerleştirildi.",
+        "en": "64 hollow clay jars were embedded in the dome walls for natural acoustics."
+      },
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 102, "pitchDeg": 32, "lookAt": [-14, 5, 12] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Kış ve Yeniden Planlama", "en": "Winter & Grid Plan" },
+      "flagColor": "#4A667A",
+      "year": { "tr": "1842", "en": "1842" },
+      "title": { "tr": "IZGARA PLANLI DOĞU YAKASI", "en": "THE GRID-PLANNED EAST BANK" },
+      "subtitle": { "tr": "Geniş caddeler ve taş konaklar · sert kışlarda büyüyen şehir", "en": "Wide avenues and stone mansions · expansion through harsh winters" },
+      "narration": {
+        "tr": "On dokuzuncu yüzyılın sert kışlarında doğu yakası ızgara planlı caddeler ve taş konaklarla genişler.",
+        "en": "Through harsh nineteenth-century winters, the east bank expands in crisp grid avenues and stone mansions."
+      },
+      "population": 89000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 138, "pitchDeg": 37, "lookAt": [16, 3, -6] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Demiryolu Çağı", "en": "Railway Era" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1898", "en": "1898" },
+      "title": { "tr": "İLK BUHARLI TREN GARA GİRİYOR", "en": "FIRST STEAM TRAIN ARRIVES" },
+      "subtitle": { "tr": "Saat kuleli Merkez Gar · şehri kıtalara bağlayan demir hat", "en": "Clock-tower Central Station · iron rails linking continents" },
+      "narration": {
+        "tr": "Bin sekiz yüz doksan sekizde ilk buharlı tren Merkez Gara girer; şehir artık demir raylarla dünyaya bağlanır.",
+        "en": "In eighteen ninety-eight, the first steam train rolls into Central Station, linking the city to distant capitals."
+      },
+      "population": 142000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": ["steam-train", "river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 175, "pitchDeg": 34, "lookAt": [28, 4, 4] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Cumhuriyet Dönemi", "en": "Republic Era" },
+      "flagColor": "#C83737",
+      "year": { "tr": "1935", "en": "1935" },
+      "title": { "tr": "MODERN BULVARLAR VE MEYDANLAR", "en": "MODERN BOULEVARDS" },
+      "subtitle": { "tr": "Güney yakada yeni yerleşim · okullar, parklar ve sanayi", "en": "New southern quarters · schools, parks, and early industry" },
+      "narration": {
+        "tr": "Cumhuriyetle birlikte güney yakada modern bulvarlar, okullar ve yeni mahalleler hızla kurulur.",
+        "en": "Under the new republic, wide boulevards, schools, and modern neighborhoods surge across the south."
+      },
+      "population": 245000,
+      "scaleMeters": 500,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": ["steam-train", "river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 218, "pitchDeg": 40, "lookAt": [-6, 3, 14] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Büyük Büyüme", "en": "Rapid Expansion" },
+      "flagColor": "#C83737",
+      "year": { "tr": "1980", "en": "1980" },
+      "title": { "tr": "İKİNCİ KÖPRÜ VE METROPOL", "en": "SECOND BRIDGE & METROPOLIS" },
+      "subtitle": { "tr": "Çelik asma köprü · nehri aşan kesintisiz şehir dokusu", "en": "Steel suspension bridge · uninterrupted urban fabric across the river" },
+      "narration": {
+        "tr": "Bin dokuz yüz seksenlerde dev çelik köprü nehri aşar; iki yaka tek bir metropole dönüşür.",
+        "en": "By the nineteen eighties, a steel suspension bridge spans the river, fusing both banks into a metropolis."
+      },
+      "population": 620000,
+      "scaleMeters": 500,
+      "weather": "golden-dawn",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 265, "pitchDeg": 41, "lookAt": [4, 4, -8] }
+    },
+    {
+      "durationSec": 8.2,
+      "era": { "tr": "Bugün", "en": "Present Day" },
+      "flagColor": "#C83737",
+      "year": { "tr": "2026", "en": "2026" },
+      "title": { "tr": "IŞIKLAR ALTINDA YAŞAYAN TARİH", "en": "LIVING HISTORY IN LIGHTS" },
+      "subtitle": { "tr": "2.600 yıllık katmanlar · gökdelenlerle yan yana antik kale", "en": "2,600 years of layers · ancient citadel beside glowing towers" },
+      "narration": {
+        "tr": "Ve bugün, bir buçuk milyona yaklaşan nüfusuyla antik kale ve parlayan gökdelenler aynı ufukta buluşuyor.",
+        "en": "And today, nearly one and a half million people live where ancient stone meets a glowing modern skyline."
+      },
+      "population": 1480000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 318, "pitchDeg": 38, "lookAt": [2, 4, 4] }
+    }
+  ]
+}

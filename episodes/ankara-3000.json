@@ -1,0 +1,68 @@
+{
+  "slug": "ankara-3000",
+  "seed": 192306,
+  "cityName": { "tr": "ANKARA", "en": "ANKARA" },
+  "spanLabel": { "tr": "3.000 YIL", "en": "3,000 YEARS" },
+  "title": { "tr": "Ankara'nın 3.000 Yılı", "en": "3,000 Years of Ankara" },
+  "openingHook": {
+    "tr": "Küçük bir bozkır kasabası nasıl 6 milyonluk başkent oldu?",
+    "en": "How did a small steppe town become a 6-million capital?"
+  },
+  "outroHeadline": { "tr": "Ankaralı arkadaşına gönder", "en": "Send to a friend from Ankara" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Trabzon mu, Antalya mı? Yorumda seç 👇",
+    "en": "Next episode: Trabzon or Antalya? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm Çok Yakında →", "en": "Next Episode Coming Soon →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Üç bin yıl sonra Frig kalesinden Cumhuriyet'in dev başkentine. Sıradaki bölüm Trabzon mu, Antalya mı? Yorumda seç.",
+    "en": "Three thousand years later, from Phrygian fortress to the Republic's grand capital. Trabzon or Antalya next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.015,
+    "riverWidth": 18,
+    "citadelHill": { "x": -56, "z": -18 }
+  },
+  "structures": [
+    { "id": "steppe-woods", "type": "forest-grove", "x": -116, "z": -82, "count": 30, "radius": 42, "bornAtNode": 0 },
+    { "id": "ankara-citadel", "type": "ancient-citadel", "x": -56, "z": -18, "bornAtNode": 0 },
+    { "id": "galatian-town", "type": "sandstone-cluster", "x": -72, "z": 28, "count": 34, "radius": 24, "bornAtNode": 1 },
+    { "id": "roman-theater", "type": "amphitheater", "x": -34, "z": 16, "rotationY": 0.5, "bornAtNode": 2 },
+    { "id": "ankara-aqueduct", "type": "aqueduct", "x": 64, "z": -20, "length": 44, "rotationY": -0.2, "bornAtNode": 2 },
+    { "id": "citadel-walls", "type": "city-walls", "x": -56, "z": -18, "radius": 50, "segments": 24, "bornAtNode": 3 },
+    { "id": "haci-bayram-mosque", "type": "dome-monument", "x": -30, "z": -52, "minarets": 0, "color": "#E6DEC8", "domeColor": "#4A5258", "bornAtNode": 5 },
+    { "id": "haci-bayram-minaret", "type": "minaret-spire", "x": -22, "z": -58, "bornAtNode": 5 },
+    { "id": "sof-bazaar", "type": "sandstone-cluster", "x": 54, "z": 36, "count": 40, "radius": 26, "bornAtNode": 5 },
+    { "id": "ankara-station", "type": "train-station", "x": 42, "z": 66, "rotationY": -1.57, "bornAtNode": 6 },
+    { "id": "ulus-kizilay-grid", "type": "grid-quarter", "x": -82, "z": 74, "rows": 5, "cols": 6, "spacing": 7.6, "bornAtNode": 7 },
+    { "id": "cankaya-grid", "type": "grid-quarter", "x": 88, "z": 64, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "sogutozu-skyline", "type": "modern-district", "x": 106, "z": -68, "count": 30, "radius": 34, "bornAtNode": 9 },
+    { "id": "cankaya-modern", "type": "modern-district", "x": -98, "z": -74, "count": 28, "radius": 32, "bornAtNode": 10 },
+    { "id": "modern-viaduct", "type": "modern-bridge", "x": 6, "z": -52, "length": 52, "rotationY": 0.05, "bornAtNode": 9 }
+  ],
+  "labels": [
+    { "name": { "tr": "Ankara Kalesi", "en": "Ankara Castle" }, "x": -56, "z": -18, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Roma Tiyatrosu", "en": "Roman Theater" }, "x": -34, "z": 16, "yOffset": 12, "bornAtNode": 2 },
+    { "name": { "tr": "Hacı Bayram", "en": "Hacı Bayram" }, "x": -30, "z": -52, "yOffset": 16, "bornAtNode": 5 },
+    { "name": { "tr": "Ankara Garı", "en": "Ankara Station" }, "x": 42, "z": 66, "yOffset": 13, "bornAtNode": 6 }
+  ],
+  "nodes": [
+    { "durationSec": 5.5, "era": { "tr": "Frig Çağı", "en": "Phrygian Era" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 800", "en": "800 BCE" }, "title": { "tr": "BOZKIRIN İLK KALESİ", "en": "FIRST STEPPE CITADEL" }, "subtitle": { "tr": "Kral Midas efsanesi · sarp kaya üzerinde ilk sur", "en": "Legend of King Midas · first hilltop fortress" }, "narration": { "tr": "Frigler bozkırın kalbindeki sarp kayaya ilk Ankara kalesini kurar.", "en": "Phrygians build the first fortress of Ankara atop the steppe crag." }, "population": 4000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-54, 6, -16] } },
+    { "durationSec": 5.5, "era": { "tr": "Galatlar", "en": "Galatian Era" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 278", "en": "278 BCE" }, "title": { "tr": "GALATYA'NIN BAŞKENTİ", "en": "CAPITAL OF GALATIA" }, "subtitle": { "tr": "Ankyra · ticaret yollarının kesişim noktası", "en": "Ancyra · crossroads of Anatolian trade" }, "narration": { "tr": "Kelt kökenli Galatlar Ankyra'yı Anadolu'daki başkentleri ilan eder.", "en": "Celtic Galatians make Ancyra their Anatolian capital." }, "population": 18000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 64, "pitchDeg": 36, "lookAt": [-60, 6, 10] } },
+    { "durationSec": 5.5, "era": { "tr": "Roma · Augustus", "en": "Roman · Augustus" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 25", "en": "25 BCE" }, "title": { "tr": "ROMA TİYATROSU VE KEMER", "en": "ROMAN THEATER & AQUEDUCT" }, "subtitle": { "tr": "Augustus Tapınağı · taş tiyatro ve su kemerleri", "en": "Temple of Augustus · marble theater and aqueduct" }, "narration": { "tr": "Roma döneminde taş tiyatro, su kemerleri ve Augustus Tapınağı yükselir.", "en": "Under Rome, a stone theater, aqueducts, and Augustus's temple rise." }, "population": 55000, "scaleMeters": 100, "secretFact": { "tr": "İmparator Augustus'un siyasi vasiyetinin en eksiksiz kopyası Ankara'daki tapınak duvarındadır.", "en": "The most complete copy of Emperor Augustus's deeds survives on Ankara's temple wall." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 98, "pitchDeg": 34, "lookAt": [-34, 6, 16] } },
+    { "durationSec": 5.5, "era": { "tr": "Bizans Surları", "en": "Byzantine Walls" }, "flagColor": "#6B4E9B", "year": { "tr": "MS 660", "en": "660 CE" }, "title": { "tr": "ÇİFT KATLI HİSAR SURLARI", "en": "DOUBLE CITADEL WALLS" }, "subtitle": { "tr": "Beşgen kulelerle korunan iç ve dış kale", "en": "Inner and outer fortress walls with towers" }, "narration": { "tr": "Bizanslılar kaleyi çift katlı yüksek surlar ve burçlarla güçlendirir.", "en": "Byzantines fortify the citadel with double walls and towers." }, "population": 35000, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 134, "pitchDeg": 36, "lookAt": [-56, 7, -14] } },
+    { "durationSec": 5.5, "era": { "tr": "Ankara Savaşı", "en": "Battle of Ankara" }, "flagColor": "#B84A39", "year": { "tr": "1402", "en": "1402" }, "title": { "tr": "ÇUBUK OVASI ÇARPIŞMASI", "en": "CLASH ON THE PLAIN" }, "subtitle": { "tr": "Timur ve Yıldırım Bayezid'in tarihi savaşı", "en": "Historic battle reshaping Anatolian history" }, "narration": { "tr": "Bin dört yüz ikide Ankara Ovası tarihin en büyük meydan savaşlarından birine tanık olur.", "en": "In fourteen oh-two, Ankara's plain witnesses a titanic clash of empires." }, "population": 25000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 168, "pitchDeg": 36, "lookAt": [-42, 6, 8] } },
+    { "durationSec": 5.5, "era": { "tr": "Osmanlı & Sof Ticareti", "en": "Ottoman & Mohair" }, "flagColor": "#1F5E4B", "year": { "tr": "1428", "en": "1428" }, "title": { "tr": "HACI BAYRAM VE TİFTİK ÇARŞISI", "en": "HACI BAYRAM & MOHAIR" }, "subtitle": { "tr": "Avrupa'ya uzanan Ankara tiftiği ve hanlar", "en": "Famous Ankara mohair trade reaching Europe" }, "narration": { "tr": "Hacı Bayram Camii yükselir; Ankara tiftiği Avrupa pazarlarına taşınır.", "en": "Hacı Bayram Mosque rises as Ankara mohair reaches European markets." }, "population": 40000, "scaleMeters": 100, "secretFact": { "tr": "Ankara keçisinin ipeksi tiftiği yüzyıllarca dünyaya sadece bu bölgeden ihraç edildi.", "en": "Silky Angora mohair was exported worldwide exclusively from Ankara for centuries." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 202, "pitchDeg": 34, "lookAt": [-28, 7, -50] } },
+    { "durationSec": 5.5, "era": { "tr": "Demiryolu Gelişi", "en": "Arrival of Rail" }, "flagColor": "#B84A39", "year": { "tr": "1892", "en": "1892" }, "title": { "tr": "ANKARA GARI AÇILIYOR", "en": "ANKARA STATION OPENS" }, "subtitle": { "tr": "Bozkırı İstanbul'a bağlayan demir hat", "en": "Iron rails linking the steppe to Istanbul" }, "narration": { "tr": "Bin sekiz yüz doksan ikide buharlı tren Ankara'ya ulaşır; yeni çağ başlar.", "en": "In eighteen ninety-two, steam trains reach Ankara, opening a new era." }, "population": 32000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "waving-era-flags"], "camera": { "yawDeg": 236, "pitchDeg": 36, "lookAt": [42, 6, 62] } },
+    { "durationSec": 5.5, "era": { "tr": "Cumhuriyetin Başkenti", "en": "Capital of the Republic" }, "flagColor": "#C83737", "year": { "tr": "1923", "en": "1923" }, "title": { "tr": "ON ÜÇ EKİM · YENİ BAŞKENT", "en": "THE NEW CAPITAL" }, "subtitle": { "tr": "Meclis ve Ulus'tan doğan modern Cumhuriyet", "en": "Modern Republic born from Parliament and Ulus" }, "narration": { "tr": "Bin dokuz yüz yirmi üçte Ankara başkent ilan edilir; modern bulvarlar hızla kurulur.", "en": "In nineteen twenty-three, Ankara becomes capital and modern boulevards rise." }, "population": 75000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "waving-era-flags"], "camera": { "yawDeg": 270, "pitchDeg": 36, "lookAt": [-46, 6, 56] } },
+    { "durationSec": 5.5, "era": { "tr": "Anıtkabir & Çankaya", "en": "Anıtkabir & Çankaya" }, "flagColor": "#C83737", "year": { "tr": "1953", "en": "1953" }, "title": { "tr": "BAŞKENT BOZKIRA YAYILIYOR", "en": "CAPITAL EXPANDS" }, "subtitle": { "tr": "Kızılay ve Çankaya'da büyüyen yeni mahalleler", "en": "New quarters spreading across Kızılay and Çankaya" }, "narration": { "tr": "Ellilerde Çankaya ve Kızılay hızla büyür; Ankara yarım milyon nüfusa yaklaşır.", "en": "By the fifties, Çankaya and Kızılay expand rapidly across the hills." }, "population": 450000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "waving-era-flags"], "camera": { "yawDeg": 302, "pitchDeg": 39, "lookAt": [36, 6, 48] } },
+    { "durationSec": 5.5, "era": { "tr": "Metropol Çağı", "en": "Metropolis Era" }, "flagColor": "#C83737", "year": { "tr": "1995", "en": "1995" }, "title": { "tr": "ÜÇ MİLYONLUK BAŞKENT", "en": "THREE-MILLION CAPITAL" }, "subtitle": { "tr": "Söğütözü kuleleri ve geniş çevre yolları", "en": "Söğütözü towers and sweeping ring highways" }, "narration": { "tr": "Doksanlarda üç milyonu aşan Ankara, batı koridorunda gökdelenlerle yükselir.", "en": "Passing three million in the nineties, gleaming towers rise to the west." }, "population": 3400000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [44, 7, -44] } },
+    { "durationSec": 6.0, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "CUMHURİYETİN IŞILTI BAŞKENTİ", "en": "GLOWING CAPITAL" }, "subtitle": { "tr": "5,8 milyonluk başkent · kale ile modern kuleler", "en": "5.8-million capital · ancient castle meets towers" }, "narration": { "tr": "Ve bugün altı milyona yaklaşan Ankara, bozkırın ortasında ışıldayan bir dev metropol.", "en": "And today, nearly six million strong, Ankara glows across the Anatolian steppe." }, "population": 5850000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

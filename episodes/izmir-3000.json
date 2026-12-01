@@ -1,0 +1,71 @@
+{
+  "slug": "izmir-3000",
+  "seed": 300035,
+  "cityName": { "tr": "İZMİR", "en": "IZMIR" },
+  "spanLabel": { "tr": "3.000 YIL", "en": "3,000 YEARS" },
+  "title": { "tr": "İzmir'in 3.000 Yılı", "en": "3,000 Years of Izmir" },
+  "openingHook": {
+    "tr": "İzmir 3.000 yılda nasıl 3 kez küllerinden doğdu?",
+    "en": "How did Izmir rise from ashes 3 times in 3,000 years?"
+  },
+  "outroHeadline": { "tr": "İzmirli arkadaşına gönder", "en": "Send to a friend from Izmir" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Truva mı, Kapadokya mı? Yorumda seç 👇",
+    "en": "Next episode: Troy or Cappadocia? Pick in the comments 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Truva'nın 9 Katmanı →", "en": "Next: 9 Layers of Troy →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Üç bin yıl sonra Smyrna'dan Ege'nin parlayan incisine. Sıradaki bölüm Truva mı, Kapadokya mı? Yorumda seç.",
+    "en": "Three thousand years later, from ancient Smyrna to the glowing pearl of the Aegean. Troy or Cappadocia next?"
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 28,
+    "riverFrequency": 0.015,
+    "riverWidth": 34,
+    "citadelHill": { "x": -62, "z": -18 }
+  },
+  "structures": [
+    { "id": "pine-west", "type": "forest-grove", "x": -120, "z": -80, "count": 38, "radius": 44, "bornAtNode": 0 },
+    { "id": "pine-east", "type": "forest-grove", "x": 115, "z": 78, "count": 34, "radius": 42, "bornAtNode": 0, "destroyedAtNode": 8, "destructionType": "dust" },
+    { "id": "bayrakli-smyrna", "type": "sandstone-cluster", "x": 58, "z": -38, "count": 30, "radius": 24, "bornAtNode": 0, "destroyedAtNode": 2, "destructionType": "fire" },
+    { "id": "kadifekale", "type": "ancient-citadel", "x": -62, "z": -18, "bornAtNode": 1 },
+    { "id": "smyrna-walls", "type": "city-walls", "x": -62, "z": -18, "radius": 48, "segments": 22, "bornAtNode": 2 },
+    { "id": "smyrna-theater", "type": "amphitheater", "x": -48, "z": 24, "rotationY": 0.4, "bornAtNode": 2 },
+    { "id": "kizilcullu-aqueduct", "type": "aqueduct", "x": -88, "z": 58, "length": 48, "rotationY": 0.35, "bornAtNode": 3 },
+    { "id": "harbor-lighthouse", "type": "lighthouse", "x": 22, "z": 16, "bornAtNode": 3 },
+    { "id": "agora-quarter", "type": "sandstone-cluster", "x": -34, "z": 56, "count": 42, "radius": 26, "bornAtNode": 4, "destroyedAtNode": 7, "destructionType": "fire" },
+    { "id": "hisar-mosque", "type": "dome-monument", "x": -22, "z": 12, "minarets": 0, "color": "#E6DEC8", "domeColor": "#465159", "bornAtNode": 5 },
+    { "id": "hisar-minaret", "type": "minaret-spire", "x": -12, "z": 6, "bornAtNode": 5 },
+    { "id": "alsancak-station", "type": "train-station", "x": 56, "z": 48, "rotationY": -1.57, "bornAtNode": 6 },
+    { "id": "kordon-grid", "type": "grid-quarter", "x": 74, "z": -6, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 6 },
+    { "id": "republic-boulevards", "type": "grid-quarter", "x": -82, "z": 86, "rows": 5, "cols": 6, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "karsiyaka-bridge", "type": "modern-bridge", "x": 4, "z": -56, "length": 58, "rotationY": 0.06, "bornAtNode": 9 },
+    { "id": "bayrakli-skyline", "type": "modern-district", "x": 96, "z": -74, "count": 28, "radius": 34, "bornAtNode": 9 },
+    { "id": "konak-modern", "type": "modern-district", "x": -96, "z": -76, "count": 26, "radius": 32, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Kadifekale", "en": "Kadifekale" }, "x": -62, "z": -18, "yOffset": 15, "bornAtNode": 1 },
+    { "name": { "tr": "Smyrna Tiyatrosu", "en": "Smyrna Theater" }, "x": -48, "z": 24, "yOffset": 12, "bornAtNode": 2 },
+    { "name": { "tr": "Kızılçullu Kemeri", "en": "Roman Aqueduct" }, "x": -88, "z": 58, "yOffset": 14, "bornAtNode": 3 },
+    { "name": { "tr": "Liman Feneri", "en": "Harbor Lighthouse" }, "x": 22, "z": 16, "yOffset": 18, "bornAtNode": 3 },
+    { "name": { "tr": "Alsancak Garı", "en": "Alsancak Station" }, "x": 56, "z": 48, "yOffset": 13, "bornAtNode": 6 }
+  ],
+  "nodes": [
+    { "durationSec": 5.5, "era": { "tr": "Antik Smyrna", "en": "Ancient Smyrna" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1000", "en": "1000 BCE" }, "title": { "tr": "KÖRFEZİN İLK LİMANI", "en": "FIRST HARBOR OF THE GULF" }, "subtitle": { "tr": "Bayraklı kıyısında ilk ticaret yerleşimi", "en": "First trading settlement on the gulf" }, "narration": { "tr": "Üç bin yıl önce Ege kıyısında antik Smyrna kurulur.", "en": "Three thousand years ago, ancient Smyrna rises on the Aegean." }, "population": 4000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 28, "pitchDeg": 37, "lookAt": [42, 6, -24] } },
+    { "durationSec": 5.5, "era": { "tr": "Helenistik Çağ", "en": "Hellenistic Era" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 334", "en": "334 BCE" }, "title": { "tr": "KADİFEKALE YÜKSELİYOR", "en": "KADIFEKALE RISES" }, "subtitle": { "tr": "Büyük İskender'in rüyasıyla taşınan yeni şehir", "en": "New hilltop fortress planned by Alexander" }, "narration": { "tr": "Büyük İskender'in emriyle şehir Pagos tepesine, Kadifekale'ye taşınır.", "en": "By Alexander's order, the city moves up to Mount Pagos." }, "population": 25000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 56, "pitchDeg": 36, "lookAt": [-60, 7, -14] } },
+    { "durationSec": 5.5, "era": { "tr": "Yunan-Roma Tiyatrosu", "en": "Greco-Roman Era" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 100", "en": "100 BCE" }, "title": { "tr": "YİRMİ BİNLİK ANTİK TİYATRO", "en": "ANCIENT THEATER" }, "subtitle": { "tr": "Körfeze bakan mermer basamaklar ve surlar", "en": "Marble tiers overlooking the gulf" }, "narration": { "tr": "Yamaca yirmi bin kişilik mermer tiyatro ve surlar inşa edilir.", "en": "A twenty-thousand-seat marble theater crowns the slope." }, "population": 65000, "scaleMeters": 100, "secretFact": { "tr": "Smyrna Tiyatrosu, antik dünyanın en büyük deniz manzaralı tiyatrolarındandı.", "en": "Smyrna Theater was among the largest sea-view theaters of antiquity." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 88, "pitchDeg": 34, "lookAt": [-48, 6, 20] } },
+    { "durationSec": 5.5, "era": { "tr": "Roma İhtişamı", "en": "Roman Splendor" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 178", "en": "178 CE" }, "title": { "tr": "SU KEMERLERİ VE FENER", "en": "AQUEDUCTS & LIGHTHOUSE" }, "subtitle": { "tr": "Marcus Aurelius dönemi · yeniden doğan Agora", "en": "Rebuilt under Marcus Aurelius with grand aqueducts" }, "narration": { "tr": "Büyük depremden sonra Roma su kemerleri ve liman feneri kenti ayağa kaldırır.", "en": "After a vast quake, Roman aqueducts and a lighthouse revive the port." }, "population": 110000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 122, "pitchDeg": 36, "lookAt": [-32, 6, 36] } },
+    { "durationSec": 5.5, "era": { "tr": "Selçuklu & Çaka Bey", "en": "Seljuk & Çaka Bey" }, "flagColor": "#2D7A6E", "year": { "tr": "1081", "en": "1081" }, "title": { "tr": "İLK TÜRK DONANMASI", "en": "FIRST TURKISH FLEET" }, "subtitle": { "tr": "Çaka Bey İzmir tersanesinde ilk filoyu kuruyor", "en": "Çaka Bey launches the first Turkish naval fleet" }, "narration": { "tr": "Bin seksen birde Çaka Bey İzmir'de ilk Türk donanmasını kurar.", "en": "In ten eighty-one, Çaka Bey builds the first Turkish fleet here." }, "population": 45000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 156, "pitchDeg": 36, "lookAt": [-18, 6, 28] } },
+    { "durationSec": 5.5, "era": { "tr": "Osmanlı Liman Çağı", "en": "Ottoman Port Era" }, "flagColor": "#B84A39", "year": { "tr": "1592", "en": "1592" }, "title": { "tr": "HİSAR CAMİ VE KEMERALTI", "en": "HISAR MOSQUE & BAZAAR" }, "subtitle": { "tr": "Akdeniz'in en hareketli ticaret hanları", "en": "Bustling Mediterranean trade bazaars" }, "narration": { "tr": "Osmanlı çağında Hisar Cami ve Kemeraltı İzmir'i Akdeniz ticaretine açar.", "en": "Under the Ottomans, Hisar Mosque and Kemeraltı anchor Mediterranean trade." }, "population": 90000, "scaleMeters": 100, "secretFact": { "tr": "Kemeraltı Çarşısı, zamanla dolan antik iç limanın kıvrımını takip eder.", "en": "Kemeraltı Bazaar still traces the curve of the silted ancient harbor." }, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 192, "pitchDeg": 34, "lookAt": [-20, 7, 12] } },
+    { "durationSec": 5.5, "era": { "tr": "Demiryolu & Kordon", "en": "Railway & Kordon" }, "flagColor": "#B84A39", "year": { "tr": "1860", "en": "1860" }, "title": { "tr": "ANADOLU'NUN İLK TRENİ", "en": "ANATOLIA'S FIRST RAILWAY" }, "subtitle": { "tr": "İzmir-Aydın hattı ve rıhtım bulvarları", "en": "Izmir-Aydın rail line and Kordon promenade" }, "narration": { "tr": "Bin sekiz yüz altmışta Anadolu'nun ilk demiryolu Alsancak'tan limana uzanır.", "en": "In eighteen sixty, Anatolia's first steam railway reaches the harbor." }, "population": 195000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 228, "pitchDeg": 36, "lookAt": [54, 6, 36] } },
+    { "durationSec": 5.5, "era": { "tr": "Kurtuluş & Yangın", "en": "Liberation & Fire" }, "flagColor": "#C83737", "year": { "tr": "1922", "en": "1922" }, "title": { "tr": "DOKUZ EYLÜL VE BÜYÜK YANGIN", "en": "LIBERATION & GREAT FIRE" }, "subtitle": { "tr": "Küllerinden yeniden doğmaya hazırlanan şehir", "en": "Liberation followed by the devastating 1922 fire" }, "narration": { "tr": "Dokuz Eylül'de kurtulan şehir, büyük yangının ardından küllerinden doğmaya hazırlanır.", "en": "Liberated in nineteen twenty-two, the city prepares to rise from fire." }, "population": 150000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 264, "pitchDeg": 36, "lookAt": [-24, 6, 36] } },
+    { "durationSec": 5.5, "era": { "tr": "Cumhuriyet İmarı", "en": "Republic Rebuilding" }, "flagColor": "#C83737", "year": { "tr": "1936", "en": "1936" }, "title": { "tr": "KÜLTÜRPARK VE GENİŞ BULVARLAR", "en": "KÜLTÜRPARK & BOULEVARDS" }, "subtitle": { "tr": "Cumhuriyet meydanları ve uluslararası fuar", "en": "Modern avenues and the international fair" }, "narration": { "tr": "Cumhuriyetle birlikte yanmış alanlar Kültürpark ve modern bulvarlara dönüşür.", "en": "In the republic era, burned quarters become Kültürpark and grand boulevards." }, "population": 210000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "industrial", "simulations": ["steam-train", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 298, "pitchDeg": 39, "lookAt": [-30, 6, 48] } },
+    { "durationSec": 5.5, "era": { "tr": "Metropol Büyümesi", "en": "Metropolitan Boom" }, "flagColor": "#C83737", "year": { "tr": "1995", "en": "1995" }, "title": { "tr": "KÖRFEZİ SARAN METROPOL", "en": "GULF METROPOLIS" }, "subtitle": { "tr": "Yeni çevre yolları ve Bayraklı silueti", "en": "New bridges and rising Bayraklı towers" }, "narration": { "tr": "Doksanlarda nüfus üç milyonu aşar; Bayraklı kıyısında modern kuleler yükselir.", "en": "By the nineties, modern high-rises frame the sprawling gulf." }, "population": 3100000, "scaleMeters": 500, "weather": "golden-dawn", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 330, "pitchDeg": 39, "lookAt": [40, 7, -46] } },
+    { "durationSec": 6.0, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "EGE'NİN PARLAYAN İNCİSİ", "en": "PEARL OF THE AEGEAN" }, "subtitle": { "tr": "4,5 milyonluk körfez · antik mirasla ışıldayan kuleler", "en": "4.5-million bay · ancient heritage meets glowing skyline" }, "narration": { "tr": "Ve bugün dört buçuk milyonluk İzmir, antik kalenin gölgesinde ışıldıyor.", "en": "And today, four-and-a-half-million strong, Izmir glows beneath its ancient citadel." }, "population": 4500000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [0, 8, 0] } }
+  ]
+}

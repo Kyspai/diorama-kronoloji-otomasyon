@@ -1,0 +1,65 @@
+{
+  "slug": "truva-9-katman",
+  "seed": 118401,
+  "cityName": { "tr": "TRUVA", "en": "TROY" },
+  "spanLabel": { "tr": "9 KATMAN", "en": "9 LAYERS" },
+  "title": { "tr": "Truva'nın 9 Katmanı", "en": "9 Layers of Troy" },
+  "openingHook": {
+    "tr": "Aynı tepede üst üste 9 farklı şehir nasıl kuruldu?",
+    "en": "How were 9 cities built atop one another on one hill?"
+  },
+  "outroHeadline": { "tr": "Tarih meraklısı arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Sıradaki bölüm: Kapadokya mı, Efes mi? Yorumda seç 👇",
+    "en": "Next episode: Cappadocia or Ephesus? Pick below 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Kapadokya'nın 3.000 Yılı →", "en": "Next: 3,000 Years of Cappadocia →" },
+  "rewindHookSec": 2.4,
+  "finaleNarration": {
+    "tr": "Üç bin yıllık dokuz katman, tek bir tepenin altında yaşıyor. Sıradaki bölüm Kapadokya mı, Efes mi? Yorumda seç.",
+    "en": "Nine layers across three millennia rest beneath one hill. Cappadocia or Ephesus next? Pick in the comments."
+  },
+  "splitWipeDurationSec": 4.2,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 22,
+    "riverFrequency": 0.015,
+    "riverWidth": 26,
+    "citadelHill": { "x": -52, "z": -14 }
+  },
+  "structures": [
+    { "id": "ida-forest", "type": "forest-grove", "x": -118, "z": -82, "count": 40, "radius": 44, "bornAtNode": 0 },
+    { "id": "plain-forest", "type": "forest-grove", "x": 108, "z": 68, "count": 32, "radius": 40, "bornAtNode": 0 },
+    { "id": "troia-1-citadel", "type": "ancient-citadel", "x": -52, "z": -14, "bornAtNode": 0 },
+    { "id": "troia-2-town", "type": "sandstone-cluster", "x": -78, "z": 28, "count": 34, "radius": 24, "bornAtNode": 1, "destroyedAtNode": 2, "destructionType": "fire" },
+    { "id": "troia-6-walls", "type": "city-walls", "x": -52, "z": -14, "radius": 52, "segments": 24, "bornAtNode": 3 },
+    { "id": "troia-6-lower", "type": "sandstone-cluster", "x": -34, "z": 52, "count": 46, "radius": 28, "bornAtNode": 4, "destroyedAtNode": 5, "destructionType": "fire" },
+    { "id": "dardanelles-lighthouse", "type": "lighthouse", "x": 38, "z": -24, "bornAtNode": 4 },
+    { "id": "ilion-theater", "type": "amphitheater", "x": -18, "z": -48, "rotationY": 2.2, "bornAtNode": 6 },
+    { "id": "roman-aqueduct", "type": "aqueduct", "x": 76, "z": 26, "length": 44, "rotationY": -0.3, "bornAtNode": 7 },
+    { "id": "roman-ilion", "type": "sandstone-cluster", "x": -84, "z": -56, "count": 38, "radius": 26, "bornAtNode": 7, "destroyedAtNode": 8, "destructionType": "dust" },
+    { "id": "modern-museum-grid", "type": "grid-quarter", "x": 74, "z": -64, "rows": 4, "cols": 4, "spacing": 7.8, "bornAtNode": 9 },
+    { "id": "canakkale-bridge", "type": "modern-bridge", "x": 10, "z": 66, "length": 56, "rotationY": 0.1, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Hisarlık Kalesi", "en": "Hisarlık Citadel" }, "x": -52, "z": -14, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Truva VI Surları", "en": "Troy VI Walls" }, "x": -22, "z": 18, "yOffset": 11, "bornAtNode": 3 },
+    { "name": { "tr": "Boğaz Feneri", "en": "Strait Beacon" }, "x": 38, "z": -24, "yOffset": 18, "bornAtNode": 4 },
+    { "name": { "tr": "Roma Tiyatrosu", "en": "Roman Theater" }, "x": -18, "z": -48, "yOffset": 12, "bornAtNode": 6 }
+  ],
+  "nodes": [
+    { "durationSec": 5.5, "era": { "tr": "Truva I", "en": "Troy I" }, "flagColor": "#8E6B4B", "year": { "tr": "MÖ 3000", "en": "3000 BCE" }, "title": { "tr": "İLK TUNÇ ÇAĞI KALESİ", "en": "FIRST BRONZE CITADEL" }, "subtitle": { "tr": "Çanakkale Boğazı'na hakim ilk taş sur", "en": "First stone fortress guarding the strait" }, "narration": { "tr": "Milattan önce üç binde Hisarlık tepesinde ilk Truva kurulur.", "en": "In three thousand BCE, the first Troy rises on Hisarlık Hill." }, "population": 1200, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 30, "pitchDeg": 37, "lookAt": [-48, 6, -12] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva II", "en": "Troy II" }, "flagColor": "#C9963B", "year": { "tr": "MÖ 2500", "en": "2500 BCE" }, "title": { "tr": "ALTIN HAZİNELİ SARAY", "en": "GOLDEN TREASURE CITADEL" }, "subtitle": { "tr": "Priamos hazinesiyle ünlenen ikinci katman", "en": "Wealthy second layer of famed gold" }, "narration": { "tr": "İkinci Truva görkemli sarayları ve altın hazineleriyle zenginleşir.", "en": "Troy Two grows wealthy with grand palaces and golden hoards." }, "population": 3500, "scaleMeters": 200, "weather": "bright-noon", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 62, "pitchDeg": 35, "lookAt": [-64, 6, 8] } },
+    { "durationSec": 5.5, "era": { "tr": "Büyük Yangın", "en": "Great Fire" }, "flagColor": "#B84A39", "year": { "tr": "MÖ 2200", "en": "2200 BCE" }, "title": { "tr": "KÜLE DÖNEN İKİNCİ ŞEHİR", "en": "ASHES OF TROY II" }, "subtitle": { "tr": "Yıkıntıların üstüne yükselen yeni katmanlar", "en": "New layers rise directly over the rubble" }, "narration": { "tr": "Büyük yangın ikinci şehri yıkar; ama insanlar aynı tepeye yeni katman kurar.", "en": "Fire destroys Troy Two, yet builders raise new walls atop the ash." }, "population": 2000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 94, "pitchDeg": 36, "lookAt": [-64, 6, 14] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva VI", "en": "Troy VI" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1700", "en": "1700 BCE" }, "title": { "tr": "AŞILMAZ EĞİMLİ SURLAR", "en": "UNBREAKABLE SLOPED WALLS" }, "subtitle": { "tr": "Homeros destanındaki dev kale", "en": "The mighty fortress of Homer's epic" }, "narration": { "tr": "Altıncı Truva, kalın taş surlarıyla Ege'nin en güçlü kalesine dönüşür.", "en": "Troy Six becomes the Aegean's mightiest fortress with towering walls." }, "population": 8500, "scaleMeters": 100, "secretFact": { "tr": "Truva VI surları dokuz metre yüksekliğe ve beş metre kalınlığa ulaşıyordu.", "en": "Troy VI walls stood nine meters high and five meters thick." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 128, "pitchDeg": 34, "lookAt": [-46, 7, -4] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva VIIa", "en": "Troy VIIa" }, "flagColor": "#B58D3D", "year": { "tr": "MÖ 1250", "en": "1250 BCE" }, "title": { "tr": "BOĞAZ TİCARETİNİN KALBİ", "en": "HEART OF STRAIT TRADE" }, "subtitle": { "tr": "Alt şehir mahalleleri ve liman feneri", "en": "Dense lower quarters and coastal beacon" }, "narration": { "tr": "Boğaz ticaretini yöneten alt şehir hızla genişler; sur içi tamamen dolar.", "en": "Controlling strait trade, the lower town swells to capacity." }, "population": 10000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 162, "pitchDeg": 36, "lookAt": [-12, 6, 20] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva Savaşı", "en": "The Trojan War" }, "flagColor": "#9C2F2F", "year": { "tr": "MÖ 1184", "en": "1184 BCE" }, "title": { "tr": "ON YILLIK KUŞATMA", "en": "TEN-YEAR SIEGE" }, "subtitle": { "tr": "Akha donanması ve efsanevi düşüş", "en": "Achaean siege and legendary fall" }, "narration": { "tr": "Bin yüz seksen dörtte büyük kuşatma ve yangın efsanevi Truva'yı yerle bir eder.", "en": "In eleven eighty-four BCE, siege and fire bring legendary Troy down." }, "population": 2500, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 196, "pitchDeg": 35, "lookAt": [-40, 6, 22] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva VIII · İlion", "en": "Troy VIII · Ilion" }, "flagColor": "#5E7B99", "year": { "tr": "MÖ 334", "en": "334 BCE" }, "title": { "tr": "İSKENDER'İN ZİYARETİ", "en": "ALEXANDER'S PILGRIMAGE" }, "subtitle": { "tr": "Athena tapınağı ve antik mermer tiyatro", "en": "Athena sanctuary and marble theater" }, "narration": { "tr": "Büyük İskender Truva'yı kutsal ilan eder; tepede yeni mermer tiyatro yükselir.", "en": "Alexander honors Troy as sacred, and a marble theater rises." }, "population": 12000, "scaleMeters": 100, "secretFact": { "tr": "Büyük İskender, Truva'da Akhilleus'un mezarına çelenk bırakıp zırhını değiştirdi.", "en": "Alexander laid a wreath at Achilles' tomb and took ancient armor from Troy." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 230, "pitchDeg": 34, "lookAt": [-22, 6, -42] } },
+    { "durationSec": 5.5, "era": { "tr": "Truva IX · Roma", "en": "Troy IX · Rome" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 124", "en": "124 CE" }, "title": { "tr": "ROMA'NIN KUTSAL ATASI", "en": "ROME'S ANCESTRAL CITY" }, "subtitle": { "tr": "Su kemerleri ve dokuzuncu katman", "en": "Imperial aqueducts and the ninth layer" }, "narration": { "tr": "Roma imparatorları kendilerini Truvalı sayar; dokuzuncu katmanı su kemerleriyle donatır.", "en": "Claiming Trojan roots, Roman emperors adorn layer nine with aqueducts." }, "population": 18000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 266, "pitchDeg": 37, "lookAt": [12, 6, 8] } },
+    { "durationSec": 5.5, "era": { "tr": "Sessiz Yüzyıllar", "en": "Silent Centuries" }, "flagColor": "#4A667A", "year": { "tr": "1400", "en": "1400" }, "title": { "tr": "TOPRAK ALTINDAKİ EFSANE", "en": "BURIED LEGEND" }, "subtitle": { "tr": "Kış rüzgârları altında saklı dokuz şehir", "en": "Nine cities sleeping beneath quiet earth" }, "narration": { "tr": "Depremlerle terk edilen şehir yüzyıllarca toprağın altında bir efsane olarak uyur.", "en": "Abandoned after quakes, nine cities sleep for centuries as myth." }, "population": 600, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 300, "pitchDeg": 38, "lookAt": [-48, 6, -12] } },
+    { "durationSec": 5.5, "era": { "tr": "Arkeolojik Keşif", "en": "Rediscovery" }, "flagColor": "#C83737", "year": { "tr": "1998", "en": "1998" }, "title": { "tr": "UNESCO DÜNYA MİRASI", "en": "UNESCO WORLD HERITAGE" }, "subtitle": { "tr": "Kazılarla gün yüzüne çıkan 9 katman", "en": "Nine stacked layers revealed to the world" }, "narration": { "tr": "Kazılar efsanenin gerçek olduğunu kanıtlar; Truva dünya mirası listesine girer.", "en": "Excavations prove the myth real, earning UNESCO World Heritage status." }, "population": 4000, "scaleMeters": 500, "weather": "bright-noon", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 332, "pitchDeg": 39, "lookAt": [12, 6, -24] } },
+    { "durationSec": 6.0, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#C83737", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "ÇANAKKALE'NİN ÖLÜMSÜZ TEPESİ", "en": "ETERNAL HILL OF TROY" }, "subtitle": { "tr": "Beş bin yıllık dokuz medeniyet tek karede", "en": "Five millennia of nine civilizations in one view" }, "narration": { "tr": "Bugün Truva, Çanakkale Boğazı'nın ışıkları karşısında beş bin yıllık mirasını sergiliyor.", "en": "Today Troy stands glowing beside the Dardanelles, five millennia strong." }, "population": 12000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [-10, 7, 10] } }
+  ]
+}

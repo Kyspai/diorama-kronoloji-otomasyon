@@ -1,0 +1,280 @@
+{
+  "slug": "istanbul-2600",
+  "seed": 145301,
+  "cityName": {
+    "tr": "İSTANBUL",
+    "en": "ISTANBUL"
+  },
+  "spanLabel": {
+    "tr": "2.600 YIL",
+    "en": "2,600 YEARS"
+  },
+  "title": {
+    "tr": "İstanbul'un 2.600 Yılı",
+    "en": "2,600 Years of Istanbul in 90 Seconds"
+  },
+  "outroHeadline": {
+    "tr": "İstanbullu arkadaşına gönder",
+    "en": "Send this to a friend from Istanbul"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm: Bursa'nın 2.200 Yılı →",
+    "en": "Next Episode: 2,200 Years of Bursa →"
+  },
+  "rewindHookSec": 1.8,
+  "finaleNarration": {
+    "tr": "İki bin altı yüz yıl sonra, Sarayburnu'ndaki ilk kaleden iki kıtayı birleştiren ışıklara. Sıradaki şehir hangisi olsun, yorumlara yaz.",
+    "en": "Two thousand six hundred years later, from a hilltop colony to lights spanning two continents. Which city next? Comment below."
+  },
+  "splitWipeDurationSec": 4.5,
+  "outroDurationSec": 4.5,
+  "terrain": {
+    "preset": "istanbul-bosphorus",
+    "size": 640,
+    "segments": 160,
+    "citadelHill": { "x": -24, "z": 30 }
+  },
+  "structures": [
+    { "id": "camlica-forest", "type": "forest-grove", "x": 116, "z": -16, "count": 42, "radius": 44, "bornAtNode": 0 },
+    { "id": "beykoz-forest", "type": "forest-grove", "x": 96, "z": -120, "count": 38, "radius": 46, "bornAtNode": 0 },
+    { "id": "belgrad-forest", "type": "forest-grove", "x": -110, "z": -130, "count": 36, "radius": 46, "bornAtNode": 0 },
+    { "id": "byzantion-acropolis", "type": "ancient-citadel", "x": -24, "z": 30, "bornAtNode": 0 },
+    { "id": "maiden-tower", "type": "maiden-tower", "x": 38, "z": 36, "yOffset": -0.3, "bornAtNode": 1 },
+    { "id": "roman-quarters", "type": "sandstone-cluster", "x": -56, "z": 52, "count": 44, "radius": 26, "bornAtNode": 1, "destroyedAtNode": 4, "destructionType": "fire" },
+    { "id": "theodosian-walls", "type": "city-walls", "x": -78, "z": 42, "radius": 58, "segments": 28, "bornAtNode": 2 },
+    { "id": "hagia-sophia-byz", "type": "dome-monument", "x": -42, "z": 48, "minarets": 0, "color": "#DEC9B0", "domeColor": "#B84A39", "bornAtNode": 3, "destroyedAtNode": 6, "destructionType": "dust" },
+    { "id": "byz-fatih-quarter", "type": "sandstone-cluster", "x": -102, "z": 38, "count": 48, "radius": 28, "bornAtNode": 3 },
+    { "id": "galata-tower", "type": "galata-tower", "x": -32, "z": -38, "bornAtNode": 5 },
+    { "id": "galata-quarter", "type": "sandstone-cluster", "x": -52, "z": -48, "count": 44, "radius": 26, "bornAtNode": 5 },
+    { "id": "hagia-sophia-ott", "type": "dome-monument", "x": -42, "z": 48, "minarets": 4, "color": "#E2D2BA", "domeColor": "#4A667A", "bornAtNode": 6 },
+    { "id": "ottoman-sultanahmet", "type": "sandstone-cluster", "x": -62, "z": 58, "count": 48, "radius": 26, "bornAtNode": 6 },
+    { "id": "suleymaniye", "type": "dome-monument", "x": -74, "z": 24, "minarets": 4, "color": "#EAE1D2", "domeColor": "#52555A", "bornAtNode": 7 },
+    { "id": "uskudar-quarter", "type": "sandstone-cluster", "x": 76, "z": 16, "count": 52, "radius": 32, "bornAtNode": 7 },
+    { "id": "galata-bridge", "type": "stone-bridge", "x": -30, "z": -6, "length": 28, "rotationY": 1.32, "bornAtNode": 8 },
+    { "id": "haydarpasa-station", "type": "train-station", "x": 68, "z": 62, "rotationY": -1.57, "bornAtNode": 8 },
+    { "id": "pera-grid", "type": "grid-quarter", "x": -58, "z": -82, "rows": 5, "cols": 6, "spacing": 7.6, "bornAtNode": 8 },
+    { "id": "bosphorus-bridge", "type": "modern-bridge", "x": 22, "z": -64, "length": 58, "rotationY": -0.06, "bornAtNode": 9 },
+    { "id": "kadikoy-grid", "type": "grid-quarter", "x": 96, "z": 80, "rows": 5, "cols": 6, "spacing": 7.6, "bornAtNode": 9 },
+    { "id": "besiktas-grid", "type": "grid-quarter", "x": -22, "z": -82, "rows": 5, "cols": 4, "spacing": 7.4, "bornAtNode": 9 },
+    { "id": "levent-skyline", "type": "modern-district", "x": -48, "z": -138, "count": 30, "radius": 34, "bornAtNode": 10 },
+    { "id": "atasehir-skyline", "type": "modern-district", "x": 134, "z": 36, "count": 24, "radius": 30, "bornAtNode": 10 },
+    { "id": "uskudar-north-grid", "type": "grid-quarter", "x": 86, "z": -52, "rows": 5, "cols": 5, "spacing": 7.6, "bornAtNode": 10 }
+  ],
+  "labels": [
+    { "name": { "tr": "Sarayburnu", "en": "Sarayburnu" }, "x": -24, "z": 30, "yOffset": 14, "bornAtNode": 0 },
+    { "name": { "tr": "Kız Kulesi", "en": "Maiden's Tower" }, "x": 38, "z": 36, "yOffset": 12, "bornAtNode": 1 },
+    { "name": { "tr": "Ayasofya", "en": "Hagia Sophia" }, "x": -42, "z": 48, "yOffset": 18, "bornAtNode": 3 },
+    { "name": { "tr": "Galata Kulesi", "en": "Galata Tower" }, "x": -32, "z": -38, "yOffset": 24, "bornAtNode": 5 },
+    { "name": { "tr": "Süleymaniye", "en": "Süleymaniye" }, "x": -74, "z": 24, "yOffset": 18, "bornAtNode": 7 },
+    { "name": { "tr": "Haydarpaşa", "en": "Haydarpaşa" }, "x": 68, "z": 62, "yOffset": 14, "bornAtNode": 8 },
+    { "name": { "tr": "Boğaziçi Köprüsü", "en": "Bosphorus Bridge" }, "x": 22, "z": -64, "yOffset": 26, "bornAtNode": 9 }
+  ],
+  "nodes": [
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Byzantion", "en": "Byzantion" },
+      "flagColor": "#8E6B4B",
+      "year": { "tr": "MÖ 667", "en": "667 BCE" },
+      "title": { "tr": "SARAYBURNU'NDA İLK KOLONİ", "en": "FIRST COLONY AT SARAYBURNU" },
+      "subtitle": { "tr": "Boğaz ile Haliç'in birleştiği burunda · ticaretin stratejik kapısı", "en": "Where the Bosphorus meets the Golden Horn · gateway of sea trade" },
+      "narration": {
+        "tr": "Milattan önce altı yüz altmış yedide, Boğaz ile Haliç'in birleştiği Sarayburnu'nda Byzantion kuruluyor.",
+        "en": "In six sixty-seven BCE, Greek settlers found Byzantion where the Bosphorus meets the Golden Horn."
+      },
+      "population": 2500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 34, "pitchDeg": 37, "lookAt": [-18, 6, 22] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Roma İmparatorluğu", "en": "Roman Empire" },
+      "flagColor": "#9C2F2F",
+      "year": { "tr": "MS 330", "en": "330 CE" },
+      "title": { "tr": "YENİ ROMA: KONSTANTİNOPOLİS", "en": "NEW ROME: CONSTANTINOPLE" },
+      "subtitle": { "tr": "İmparator Konstantin'in başkenti · Boğaz ağzında Kız Kulesi", "en": "Emperor Constantine's capital · Maiden's Tower guards the strait" },
+      "narration": {
+        "tr": "Üç yüz otuzda İmparator Konstantin burayı Roma'nın yeni başkenti ilan eder; şehir hızla büyür.",
+        "en": "In three thirty CE, Emperor Constantine makes it the new Roman capital and the city explodes in scale."
+      },
+      "population": 80000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 52, "pitchDeg": 36, "lookAt": [-26, 6, 36] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Doğu Roma", "en": "Eastern Rome" },
+      "flagColor": "#9C2F2F",
+      "year": { "tr": "MS 413", "en": "413 CE" },
+      "title": { "tr": "THEODOSİUS KARA SURLARI", "en": "THEODOSIAN LAND WALLS" },
+      "subtitle": { "tr": "Bin yıl aşılamayacak üç katlı sur hattı · Avrupa'nın en güçlü kalesi", "en": "Triple defensive walls unconquered for a millennium" },
+      "narration": {
+        "tr": "Dört yüz on üçte yükselen Theodosius surları, kenti tam bin yıl boyunca kuşatmalara karşı korur.",
+        "en": "Built in four thirteen, the triple Theodosian Walls shield the capital for a thousand years."
+      },
+      "population": 250000,
+      "scaleMeters": 500,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 76, "pitchDeg": 39, "lookAt": [-56, 6, 36] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Bizans Altın Çağı", "en": "Byzantine Golden Age" },
+      "flagColor": "#B58D3D",
+      "year": { "tr": "MS 537", "en": "537 CE" },
+      "title": { "tr": "AYASOFYA YÜKSELİYOR", "en": "HAGIA SOPHIA RISES" },
+      "subtitle": { "tr": "Dünyanın en büyük kubbesi · yarım milyona yaklaşan metropol", "en": "World's largest dome · a metropolis nearing half a million" },
+      "narration": {
+        "tr": "Beş yüz otuz yedide Ayasofya'nın dev kubbesi göğe yükselir; şehir dünyanın en büyük metropolüne dönüşür.",
+        "en": "In five thirty-seven, Hagia Sophia's vast dome crowns the skyline as half a million people fill the city."
+      },
+      "population": 450000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Ayasofya sadece 5 yılda inşa edildi ve 1.000 yıl boyunca dünyanın en büyük kubbesi kaldı.",
+        "en": "Hagia Sophia was built in just 5 years and held the world's largest dome for a millennium."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 104, "pitchDeg": 32, "lookAt": [-42, 8, 48] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Latin İşgali", "en": "Latin Occupation" },
+      "flagColor": "#7A2A2A",
+      "year": { "tr": "1204", "en": "1204" },
+      "title": { "tr": "YANGINLAR VE ÇÖKÜŞ", "en": "FIRES & DECLINE" },
+      "subtitle": { "tr": "IV. Haçlı Seferi yağması · nüfus dörtte bire düşüyor", "en": "Sack of the Fourth Crusade · population plunges by three-quarters" },
+      "narration": {
+        "tr": "Bin iki yüz dörtte Dördüncü Haçlı Seferi kenti yağmalar; büyük yangınlar mahalleleri küle çevirir, nüfus hızla erir.",
+        "en": "In twelve oh-four, the Fourth Crusade sacks the city; sweeping fires empty whole districts."
+      },
+      "population": 120000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": ["siege-cannon-sparks", "waving-era-flags"],
+      "camera": { "yawDeg": 138, "pitchDeg": 37, "lookAt": [-50, 6, 42] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Ceneviz Galata", "en": "Genoese Galata" },
+      "flagColor": "#4A667A",
+      "year": { "tr": "1348", "en": "1348" },
+      "title": { "tr": "GALATA KULESİ YÜKSELİYOR", "en": "GALATA TOWER RISES" },
+      "subtitle": { "tr": "Haliç'in kuzeyinde Ceneviz gözetleme kulesi · karlı Boğaz", "en": "Genoese watchtower north of the Golden Horn · winter on the strait" },
+      "narration": {
+        "tr": "Bin üç yüz kırk sekizde Haliç'in kuzeyinde Galata Kulesi yükselir; Boğaz'ı gözleyen yeni bir ticaret merkezi doğar.",
+        "en": "In thirteen forty-eight, Galata Tower rises north of the Golden Horn, watching over winter waters."
+      },
+      "population": 85000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 176, "pitchDeg": 34, "lookAt": [-32, 9, -34] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Osmanlı Fethi", "en": "Ottoman Conquest" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1453", "en": "1453" },
+      "title": { "tr": "İSTANBUL'UN FETHİ", "en": "CONQUEST OF ISTANBUL" },
+      "subtitle": { "tr": "53 günlük kuşatma · bir çağ kapanıp yeni bir çağ açılıyor", "en": "53-day siege · closing the Middle Ages and opening a new era" },
+      "narration": {
+        "tr": "Bin dört yüz elli üçte Fatih Sultan Mehmed'in topları surları aşar; bir çağ kapanır, İstanbul Osmanlı başkenti olur.",
+        "en": "In fourteen fifty-three, Mehmed the Conqueror's cannons breach the walls, turning Istanbul into an imperial capital."
+      },
+      "population": 110000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 212, "pitchDeg": 36, "lookAt": [-44, 7, 36] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Klasik Osmanlı", "en": "Classical Ottoman" },
+      "flagColor": "#1F5E4B",
+      "year": { "tr": "1557", "en": "1557" },
+      "title": { "tr": "MİMAR SİNAN VE SÜLEYMANİYE", "en": "SİNAN & THE SÜLEYMANİYE" },
+      "subtitle": { "tr": "Yedi tepede yükselen kubbeler · Üsküdar ve Haliç'in altın çağı", "en": "Domes crowning the seven hills · golden age of the Golden Horn" },
+      "narration": {
+        "tr": "Bin beş yüz elli yedide Mimar Sinan'ın Süleymaniye'si Haliç'e mührünü vurur; İstanbul yeniden yarım milyonu aşar.",
+        "en": "In fifteen fifty-seven, Architect Sinan's Süleymaniye crowns the ridge as Istanbul surpasses half a million."
+      },
+      "population": 520000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Mimar Sinan, Süleymaniye'nin temel harcı tam otursun diye inşaatı yıllarca bekletti.",
+        "en": "Architect Sinan paused construction for years so Süleymaniye's foundation mortar could cure."
+      },
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"],
+      "camera": { "yawDeg": 248, "pitchDeg": 33, "lookAt": [-74, 9, 24] }
+    },
+    {
+      "durationSec": 7.4,
+      "era": { "tr": "Modernleşme Çağı", "en": "Modernization Era" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1908", "en": "1908" },
+      "title": { "tr": "HAYDARPAŞA VE GALATA KÖPRÜSÜ", "en": "HAYDARPAŞA & GALATA BRIDGE" },
+      "subtitle": { "tr": "Anadolu'ya açılan buharlı trenler · Pera'da modern bulvarlar", "en": "Steam trains bound for Anatolia · modern avenues in Pera" },
+      "narration": {
+        "tr": "Bin dokuz yüz sekizde Haydarpaşa Garı açılır; buharlı trenler, Galata Köprüsü ve Pera şehre modern ritmini verir.",
+        "en": "In nineteen oh-eight, Haydarpaşa Station opens; steam trains and Galata Bridge bring modern rhythm."
+      },
+      "population": 980000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": ["steam-train", "river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 286, "pitchDeg": 36, "lookAt": [46, 6, 48] }
+    },
+    {
+      "durationSec": 7.2,
+      "era": { "tr": "Cumhuriyet & İki Kıta", "en": "Republic & Two Continents" },
+      "flagColor": "#C83737",
+      "year": { "tr": "1973", "en": "1973" },
+      "title": { "tr": "BOĞAZİÇİ KÖPRÜSÜ AÇILIYOR", "en": "BOSPHORUS BRIDGE OPENS" },
+      "subtitle": { "tr": "Asya ile Avrupa ilk kez birleşiyor · milyonluk metropol patlaması", "en": "Asia and Europe linked for the first time · rapid urban boom" },
+      "narration": {
+        "tr": "Bin dokuz yüz yetmiş üçte Boğaziçi Köprüsü Asya ile Avrupa'yı ilk kez birleştirir; nüfus milyonları aşar.",
+        "en": "In nineteen seventy-three, the Bosphorus Bridge links Europe and Asia for the first time."
+      },
+      "population": 3600000,
+      "scaleMeters": 500,
+      "weather": "golden-dawn",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 324, "pitchDeg": 40, "lookAt": [18, 8, -56] }
+    },
+    {
+      "durationSec": 8.2,
+      "era": { "tr": "Bugün", "en": "Present Day" },
+      "flagColor": "#C83737",
+      "year": { "tr": "2026", "en": "2026" },
+      "title": { "tr": "İKİ KITANIN IŞIKLARI", "en": "LIGHTS OF TWO CONTINENTS" },
+      "subtitle": { "tr": "16 milyonluk dünya kenti · antik kubbelerle parlayan gökdelenler", "en": "16-million megacity · ancient domes beside glowing skyscrapers" },
+      "narration": {
+        "tr": "Ve bugün, on altı milyonluk nüfusuyla İstanbul; antik kubbeleri ve ışıl ışıl gökdelenleriyle iki kıtada yaşıyor.",
+        "en": "And today, sixteen million strong, Istanbul glows across two continents where ancient domes meet skyscrapers."
+      },
+      "population": 15900000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 362, "pitchDeg": 39, "lookAt": [4, 8, -14] }
+    }
+  ]
+}
