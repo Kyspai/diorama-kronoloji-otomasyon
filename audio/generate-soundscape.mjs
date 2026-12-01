@@ -29,16 +29,39 @@ export function generateSoundscape(episodeSlug, outputWavPath, overrideDurationS
 
   fs.mkdirSync(path.dirname(outputWavPath), { recursive: true });
 
-  // Drop-in custom orchestral/foley master file override
-  for (const ext of ['.wav', '.mp3', '.m4a']) {
-    const customPath = path.join(PROJECT_ROOT, 'audio', 'assets', `${episodeSlug}${ext}`);
+  // Drop-in custom orchestral/foley master file override (episode-specific, then channel default Forest Mist Whispers)
+  const overrideCandidates = [
+    ...['.wav', '.mp3', '.m4a'].map((ext) => path.join(PROJECT_ROOT, 'audio', 'assets', `${episodeSlug}${ext}`)),
+    path.join(PROJECT_ROOT, 'audio', 'assets', 'default-bg.mp3'),
+  ];
+  for (const customPath of overrideCandidates) {
     if (fs.existsSync(customPath)) {
+      const fadeOutStart = Math.max(0, totalDur - 2.2).toFixed(2);
+      const af = [
+        'highpass=f=45',
+        'lowpass=f=5800',
+        'loudnorm=I=-22:TP=-2.0:LRA=11',
+        'afade=t=in:st=0:d=0.6',
+        `afade=t=out:st=${fadeOutStart}:d=2.2`,
+      ].join(',');
       const res = spawnSync(
         'ffmpeg',
-        ['-y', '-i', customPath, '-t', totalDur.toFixed(2), '-ar', '48000', '-ac', '2', outputWavPath],
-        { stdio: 'pipe' }
+        [
+          '-y',
+          '-stream_loop', '-1',
+          '-i', customPath,
+          '-t', totalDur.toFixed(2),
+          '-af', af,
+          '-ar', '48000',
+          '-ac', '2',
+          outputWavPath,
+        ],
+        { stdio: 'pipe', encoding: 'utf-8' }
       );
-      if (res.status === 0) return outputWavPath;
+      if (res.status === 0) {
+        console.log(`[Audio] ✓ Using documentary soundtrack: ${path.basename(customPath)} (${totalDur.toFixed(1)}s)`);
+        return outputWavPath;
+      }
     }
   }
 
