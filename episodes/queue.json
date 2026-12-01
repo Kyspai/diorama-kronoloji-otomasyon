@@ -207,7 +207,7 @@
     {
       "slug": "gobeklitepe-12000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "tags": [
         "gobeklitepe",
         "sanliurfa",
@@ -216,7 +216,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/YqXuIIzZ9Rs",
+      "instagramId": "18132288044475381",
+      "publishedAt": "2026-12-01T09:25:12.000Z"
     },
     {
       "slug": "mardin-3000",
