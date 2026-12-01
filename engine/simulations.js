@@ -237,18 +237,161 @@ export function buildLivingSimulations(scene, episode, world = null) {
   }
   simRoot.add(trafficGroup);
 
-  // 5. Siege Cannon Sparks & Ember Arcs
+  // 5. Realistic Siege Battle: Working Wooden Catapults + Fireball Arcs + Marching Armies & War Banners!
   const siegeGroup = new THREE.Group();
   const sparks = [];
+  const catapults = [];
+  const battalions = [];
+  const siegeSmokePuffs = [];
+
+  const targetX = terrainCfg.citadelHill?.x ?? -24;
+  const targetZ = terrainCfg.citadelHill?.z ?? -12;
+  const targetY = Math.max(2.0, getTerrainHeight(targetX, targetZ, terrainCfg));
+
   const sparkMat = new THREE.MeshStandardMaterial({
-    color: '#FF7838',
+    color: '#FF9838',
     emissive: '#FF451A',
-    emissiveIntensity: 2.6,
+    emissiveIntensity: 3.0,
   });
+  const woodMat = new THREE.MeshStandardMaterial({ color: '#6E4A2E', flatShading: true, roughness: 0.9 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: '#3B3F46', flatShading: true, metalness: 0.5, roughness: 0.5 });
+  const armorMat = new THREE.MeshStandardMaterial({ color: '#4A525E', flatShading: true, metalness: 0.45 });
+  const shieldMat = new THREE.MeshStandardMaterial({ color: '#B5382B', flatShading: true });
+  const torchMat = new THREE.MeshStandardMaterial({ color: '#FFD875', emissive: '#FF7722', emissiveIntensity: 2.6 });
+  const attackerBannerMat = new THREE.MeshStandardMaterial({ color: '#C82828', side: THREE.DoubleSide, roughness: 0.65 });
+
+  // Place 3 working wooden catapults + 3 marching infantry battalions on dry ground facing the citadel
+  const siegeAngles = [0.25, 0.95, -0.45];
+  for (let cIdx = 0; cIdx < 3; cIdx++) {
+    const ang = siegeAngles[cIdx];
+    let dist = 48 + cIdx * 7;
+    let cx = targetX + Math.cos(ang) * dist;
+    let cz = targetZ + Math.sin(ang) * dist;
+    // Ensure catapult sits on dry land (flip angle if it hits water)
+    if (getTerrainHeight(cx, cz, terrainCfg) < 1.2) {
+      cx = targetX - Math.cos(ang) * dist;
+      cz = targetZ - Math.sin(ang) * dist;
+    }
+    const cy = Math.max(1.5, getTerrainHeight(cx, cz, terrainCfg));
+    const faceAng = Math.atan2(targetX - cx, targetZ - cz);
+
+    // Build miniature 3D Wooden Catapult (Mancınık)
+    const cat = new THREE.Group();
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 3.6), woodMat);
+    frame.position.y = 0.65;
+    frame.castShadow = true;
+    cat.add(frame);
+    for (const wx of [-1.25, 1.25]) {
+      for (const wz of [-1.2, 1.2]) {
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.25, 7), ironMat);
+        wheel.rotation.z = Math.PI * 0.5;
+        wheel.position.set(wx, 0.45, wz);
+        cat.add(wheel);
+      }
+    }
+    const crossBar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.45), woodMat);
+    crossBar.position.set(0, 1.4, 0.6);
+    cat.add(crossBar);
+
+    const armPivot = new THREE.Group();
+    armPivot.position.set(0, 1.1, -0.2);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 3.8), woodMat);
+    arm.position.set(0, 0.6, -1.5);
+    armPivot.add(arm);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.32, 0.4, 7), ironMat);
+    cup.position.set(0, 0.85, -3.2);
+    armPivot.add(cup);
+    cat.add(armPivot);
+
+    cat.position.set(cx, cy, cz);
+    cat.rotation.y = faceAng;
+    siegeGroup.add(cat);
+    catapults.push({ group: cat, armPivot, phase: cIdx * 0.33, x: cx, y: cy, z: cz });
+
+    // 2 Fireballs per catapult arcing cleanly into the besieged walls
+    for (let f = 0; f < 2; f++) {
+      const spark = new THREE.Mesh(new THREE.SphereGeometry(0.62, 7, 7), sparkMat);
+      siegeGroup.add(spark);
+      sparks.push({
+        mesh: spark,
+        phase: (cIdx * 0.33 + f * 0.5) % 1,
+        sx: cx,
+        sy: cy + 3.2,
+        sz: cz,
+        ex: targetX + (f - 0.5) * 8,
+        ey: targetY + 4.5,
+        ez: targetZ + (cIdx - 1) * 5,
+      });
+    }
+
+    // Marching Besieging Army Battalion (8 armored soldiers + shields + spears + torches + crimson war banner)
+    const batGroup = new THREE.Group();
+    const soldiers = [];
+    for (let s = 0; s < 8; s++) {
+      const row = Math.floor(s / 4);
+      const col = s % 4;
+      const soldier = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 1.05, 6), armorMat);
+      body.position.y = 0.55;
+      body.castShadow = true;
+      soldier.add(body);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 6), ironMat);
+      head.position.y = 1.25;
+      soldier.add(head);
+      const shield = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.65, 0.12), shieldMat);
+      shield.position.set(0.22, 0.68, 0.28);
+      soldier.add(shield);
+      const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 5), woodMat);
+      spear.position.set(-0.22, 1.15, 0.15);
+      spear.rotation.x = 0.25;
+      soldier.add(spear);
+      if (s === 0 || s === 3) {
+        const torch = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), torchMat);
+        torch.position.set(-0.22, 2.2, 0.4);
+        soldier.add(torch);
+      }
+      soldier.position.set((col - 1.5) * 1.45, 0, -row * 1.65);
+      batGroup.add(soldier);
+      soldiers.push({ mesh: soldier, stepPhase: s * 0.8 });
+    }
+    // Attacking army war banner
+    const bPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 5), woodMat);
+    bPole.position.set(0, 1.8, -0.8);
+    batGroup.add(bPole);
+    const bCloth = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.1, 4, 2), attackerBannerMat);
+    bCloth.position.set(0.9, 3.1, -0.8);
+    batGroup.add(bCloth);
+
+    batGroup.rotation.y = faceAng;
+    siegeGroup.add(batGroup);
+    battalions.push({
+      group: batGroup,
+      soldiers,
+      startX: cx + Math.cos(ang) * 10,
+      startZ: cz + Math.sin(ang) * 10,
+      endX: targetX + (cx - targetX) * 0.42,
+      endZ: targetZ + (cz - targetZ) * 0.42,
+      phase: cIdx * 0.28,
+    });
+  }
+
+  // Rising dark battle smoke plumes around besieged citadel
   for (let i = 0; i < 6; i++) {
-    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.58, 7, 7), sparkMat);
-    siegeGroup.add(spark);
-    sparks.push({ mesh: spark, phase: i * 0.17, targetOffset: (i - 2.5) * 4.5 });
+    const sMat = new THREE.MeshStandardMaterial({
+      color: '#3A2C28',
+      transparent: true,
+      opacity: 0.45,
+      flatShading: true,
+    });
+    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 0), sMat);
+    siegeGroup.add(puff);
+    siegeSmokePuffs.push({
+      mesh: puff,
+      mat: sMat,
+      ox: (i - 2.5) * 4.5,
+      oz: ((i % 3) - 1) * 4.5,
+      phase: i / 6,
+    });
   }
   simRoot.add(siegeGroup);
 
@@ -356,6 +499,36 @@ export function buildLivingSimulations(scene, episode, world = null) {
   }
   simRoot.add(smokeGroup);
 
+  // 10. Subtle High-Altitude Outer-Perimeter Miniature Clouds (NEVER blocks center monument!)
+  const cloudGroup = new THREE.Group();
+  const clouds = [];
+  const cloudMat = new THREE.MeshStandardMaterial({
+    color: '#F5F1E8',
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+    flatShading: true,
+    roughness: 1.0,
+  });
+  for (let c = 0; c < 10; c++) {
+    const cluster = new THREE.Group();
+    const puffs = 3 + (c % 2);
+    for (let p = 0; p < puffs; p++) {
+      const r = 4.2 + ((c + p) % 3) * 1.8;
+      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), cloudMat);
+      puff.position.set((p - (puffs - 1) * 0.5) * 5.2, (p % 2) * 1.1, ((p % 3) - 1) * 2.2);
+      puff.scale.set(1.45, 0.55, 1.1);
+      cluster.add(puff);
+    }
+    const baseAng = (c / 10) * Math.PI * 2;
+    const radius = 115 + (c % 3) * 26;
+    const alt = 48 + (c % 3) * 6;
+    cluster.position.set(Math.cos(baseAng) * radius, alt, Math.sin(baseAng) * radius);
+    cloudGroup.add(cluster);
+    clouds.push({ mesh: cluster, baseAng, radius, alt, speed: 0.012 + (c % 3) * 0.004 });
+  }
+  simRoot.add(cloudGroup);
+
   const roadPaths = world?.roadPaths || [];
 
   return {
@@ -379,6 +552,12 @@ export function buildLivingSimulations(scene, episode, world = null) {
     trafficCars,
     siegeGroup,
     sparks,
+    catapults,
+    battalions,
+    siegeSmokePuffs,
+    siegeTargetX: targetX,
+    siegeTargetY: targetY,
+    siegeTargetZ: targetZ,
     flagGroup,
     flagMesh,
     flagMat,
@@ -390,6 +569,8 @@ export function buildLivingSimulations(scene, episode, world = null) {
     birds,
     smokeGroup,
     smokePuffs,
+    cloudGroup,
+    clouds,
     roadPaths,
   };
 }
@@ -517,21 +698,55 @@ export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount) {
     }
   }
 
-  // 5. Siege Cannon Sparks
+  // 5. Realistic Siege Battle: Working Catapults, Fireball Arcs, Marching Armies & Battle Smoke
   const showSiege = activeSet.has('siege-cannon-sparks');
   sims.siegeGroup.visible = showSiege;
   if (showSiege) {
+    // Animate catapult swinging throwing arms
+    for (const cat of sims.catapults || []) {
+      const cycle = (timeSec * 0.58 + cat.phase) % 1;
+      // Pull back smoothly 0..0.75, then snap forward 0.75..0.88 to launch!
+      const armAngle = cycle < 0.75
+        ? -0.2 - (cycle / 0.75) * 0.65
+        : cycle < 0.88
+          ? -0.85 + ((cycle - 0.75) / 0.13) * 1.45
+          : 0.6 - ((cycle - 0.88) / 0.12) * 0.8;
+      cat.armPivot.rotation.x = armAngle;
+    }
+
+    // Parabolic fireball arcs from catapults to citadel walls
     for (const sp of sims.sparks) {
-      const u = (timeSec * 0.62 + sp.phase) % 1;
-      const sx = sims.isIstanbul ? -46 : 32;
-      const sz = sims.isIstanbul ? 6 + sp.targetOffset : -26 + sp.targetOffset;
-      const ex = sims.isIstanbul ? -17 : -22;
-      const ez = sims.isIstanbul ? 15 + sp.targetOffset * 0.5 : -10 + sp.targetOffset * 0.5;
-      const x = sx + (ex - sx) * u;
-      const z = sz + (ez - sz) * u;
-      const y = 7 + Math.sin(u * Math.PI) * 19;
+      const u = (timeSec * 0.58 + sp.phase) % 1;
+      const x = sp.sx + (sp.ex - sp.sx) * u;
+      const z = sp.sz + (sp.ez - sp.sz) * u;
+      const baseH = sp.sy + (sp.ey - sp.sy) * u;
+      const y = baseH + Math.sin(u * Math.PI) * 20;
       sp.mesh.position.set(x, y, z);
-      sp.mesh.scale.setScalar(0.75 + Math.sin(u * Math.PI) * 0.9);
+      sp.mesh.scale.setScalar(0.75 + Math.sin(u * Math.PI) * 0.95);
+    }
+
+    // Marching infantry battalions advancing steadily toward the walls
+    for (const bat of sims.battalions || []) {
+      const adv = (timeSec * 0.09 + bat.phase) % 1;
+      const bx = bat.startX + (bat.endX - bat.startX) * adv;
+      const bz = bat.startZ + (bat.endZ - bat.startZ) * adv;
+      const by = Math.max(1.2, getTerrainHeight(bx, bz, sims.terrainCfg));
+      bat.group.position.set(bx, by, bz);
+      for (const s of bat.soldiers) {
+        s.mesh.position.y = Math.abs(Math.sin(timeSec * 8.5 + s.stepPhase)) * 0.24;
+      }
+    }
+
+    // Battle smoke plumes rising around besieged citadel
+    for (const p of sims.siegeSmokePuffs || []) {
+      const life = (timeSec * 0.34 + p.phase) % 1;
+      p.mesh.position.set(
+        sims.siegeTargetX + p.ox + Math.sin(life * 4 + p.phase * 6) * 2.2,
+        sims.siegeTargetY + 3.5 + life * 16.0,
+        sims.siegeTargetZ + p.oz + life * 3.0
+      );
+      p.mesh.scale.setScalar(0.8 + life * 2.4);
+      p.mat.opacity = Math.sin(life * Math.PI) * 0.44;
     }
   }
 
@@ -589,6 +804,17 @@ export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount) {
         p.mesh.position.set(p.x + Math.sin(life * 4 + p.phase * 6) * 1.4, p.baseY + life * 9.5, p.z + life * 2.2);
         p.mesh.scale.setScalar(0.55 + life * 1.5);
         p.mat.opacity = Math.sin(life * Math.PI) * 0.38;
+      }
+    }
+  }
+
+  // 10. Subtle Outer-Perimeter Miniature Clouds (gentle drift, never obscures center)
+  if (sims.cloudGroup) {
+    sims.cloudGroup.visible = !isModern;
+    if (!isModern) {
+      for (const c of sims.clouds || []) {
+        const a = c.baseAng + timeSec * c.speed;
+        c.mesh.position.set(Math.cos(a) * c.radius, c.alt + Math.sin(timeSec * 0.4 + c.baseAng) * 0.8, Math.sin(a) * c.radius);
       }
     }
   }

@@ -69,6 +69,11 @@ function validateAndSanitizeEpisode(ep, topic) {
     'aqueduct',
     'lighthouse',
     'fairy-chimneys',
+    'pyramid',
+    'megalith-ring',
+    'classical-temple',
+    'obelisk-monument',
+    'clock-tower',
   ]);
   const allowedWeathers = new Set([
     'golden-dawn',
@@ -184,7 +189,7 @@ ZORUNLU KURALLAR:
 5. En az 2 düğümde scaleMeters: 100 ve şaşırtıcı tek satırlık "secretFact": { "tr": "...", "en": "..." } olsun.
 6. En az 1 düğümde savaş/kuşatma/deprem/yangın nedeniyle "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"] ve nüfusta gerçekçi bir düşüş olsun.
 7. En az 1 düğümde "weather": "winter-snow", 1 düğümde "sfx": "industrial" + "simulations": ["steam-train", "waving-era-flags"], son düğümde (2026) "weather": "modern-twilight-city-lights" ve "scaleMeters": 500 olsun.
-8. "structures" dizisinde en az 14 yapı olsun; şu tipleri döneme ve coğrafyaya uygun şekilde kullan: forest-grove, ancient-citadel, sandstone-cluster, city-walls, dome-monument, stone-bridge, grid-quarter, train-station, modern-bridge, modern-district, minaret-spire, amphitheater, aqueduct, lighthouse, fairy-chimneys.
+8. "structures" dizisinde en az 14 yapı olsun; SENARYODAKİ GERÇEK ANITLARA BİREBİR UYGUN tipleri seç: pyramid (piramitler), megalith-ring (Göbeklitepe/dikilitaş çemberi), classical-temple (Parthenon/Artemis/Roma tapınağı), obelisk-monument (Nemrut/dikilitaş anıt), clock-tower (saat kulesi), amphitheater (Kolezyum/antik tiyatro), aqueduct (su kemeri), dome-monument (cami/bazilika), minaret-spire, lighthouse, fairy-chimneys, ancient-citadel, city-walls, sandstone-cluster, grid-quarter, stone-bridge, train-station, modern-bridge, modern-district, forest-grove.
 9. "labels" dizisinde 4-6 önemli yer etiketi olsun.
 10. VİRAL BAŞLIK & KUSURSUZ DÖNGÜ KURALLARI:
    - "title": Düz "X'in Y Yılı" yerine merak/şok uyandıran viral başlık yaz (örn: "Piramitler Aslında Bembeyazdı: 4.500 Yıllık Gerçek" veya "1915'te 18 Gemiyi Durduran Boğazın Sırrı").

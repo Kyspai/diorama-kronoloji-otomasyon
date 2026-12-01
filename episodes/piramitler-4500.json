@@ -33,9 +33,10 @@
     "citadelHill": { "x": -62, "z": -16 }
   },
   "structures": [
-    { "id": "khufu-pyramid", "type": "ancient-citadel", "x": -62, "z": -16, "color": "#EFE8D8", "bornAtNode": 0 },
-    { "id": "khafre-complex", "type": "dome-monument", "x": -88, "z": 26, "minarets": 0, "color": "#E6DBC4", "domeColor": "#D4A843", "bornAtNode": 1 },
-    { "id": "workers-village", "type": "sandstone-cluster", "x": -46, "z": 42, "count": 36, "radius": 24, "bornAtNode": 0 },
+    { "id": "khufu-pyramid", "type": "pyramid", "x": -62, "z": -16, "scale": 1.15, "color": "#F2ECE0", "bornAtNode": 0 },
+    { "id": "khafre-pyramid", "type": "pyramid", "x": -92, "z": 28, "scale": 0.95, "color": "#EAE1CE", "bornAtNode": 1 },
+    { "id": "giza-obelisk", "type": "obelisk-monument", "x": -34, "z": -4, "bornAtNode": 1 },
+    { "id": "workers-village", "type": "sandstone-cluster", "x": -46, "z": 46, "count": 36, "radius": 24, "bornAtNode": 0 },
     { "id": "nile-harbor", "type": "sandstone-cluster", "x": 44, "z": -18, "count": 30, "radius": 22, "bornAtNode": 1 },
     { "id": "stone-bridge-nile", "type": "stone-bridge", "x": 0, "z": 8, "length": 30, "rotationY": 0.05, "bornAtNode": 3 },
     { "id": "cairo-citadel", "type": "city-walls", "x": 64, "z": 24, "radius": 42, "segments": 20, "bornAtNode": 4 },

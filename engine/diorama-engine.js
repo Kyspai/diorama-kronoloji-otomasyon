@@ -221,6 +221,12 @@ async function init() {
   sunLight.shadow.bias = -0.0005;
   scene.add(sunLight);
 
+  // Subtle non-shadow-casting Rim/Back Light to sculpt miniature edges cleanly without double shadows
+  const rimLight = new THREE.DirectionalLight('#D8E6FF', 0.58);
+  rimLight.position.set(-55, 34, -48);
+  rimLight.castShadow = false;
+  scene.add(rimLight);
+
   // Snap any coastal structures onto safe dry land & register flat monument plateaus FIRST
   prepareTerrainAndSnapStructures(episode);
 
@@ -263,6 +269,11 @@ async function init() {
       lerp(a.sunPos[1], b.sunPos[1], blend),
       lerp(a.sunPos[2], b.sunPos[2], blend)
     );
+
+    // Keep rimLight strictly opposite sunLight for crisp physical miniature edge separation
+    rimLight.position.set(-sunLight.position.x * 0.9, 32, -sunLight.position.z * 0.9);
+    rimLight.color.copy(tmpHemiSkyA).lerp(tmpHemiSkyB, blend);
+    rimLight.intensity = lerp(0.56, 0.72, lerp(a.night, b.night, blend));
 
     tmpHemiSkyA.set(a.hemiSky);
     tmpHemiSkyB.set(b.hemiSky);

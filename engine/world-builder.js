@@ -242,6 +242,11 @@ const LAND_SNAP_TYPES = new Set([
   'grid-quarter',
   'modern-district',
   'fairy-chimneys',
+  'pyramid',
+  'megalith-ring',
+  'classical-temple',
+  'obelisk-monument',
+  'clock-tower',
 ]);
 
 const PLATEAU_SPECS = {
@@ -251,6 +256,11 @@ const PLATEAU_SPECS = {
   'train-station': { rInner: 10.0, rOuter: 18.5 },
   'lighthouse': { rInner: 5.5, rOuter: 12.0 },
   'galata-tower': { rInner: 6.0, rOuter: 12.5 },
+  'pyramid': { rInner: 14.0, rOuter: 24.0 },
+  'megalith-ring': { rInner: 11.0, rOuter: 19.5 },
+  'classical-temple': { rInner: 11.0, rOuter: 19.5 },
+  'obelisk-monument': { rInner: 6.5, rOuter: 13.5 },
+  'clock-tower': { rInner: 5.5, rOuter: 12.0 },
 };
 
 function isDryLandSpot(x, z, terrainCfg, checkRadius = 5.0) {
@@ -603,6 +613,11 @@ function getMonumentClearance(item) {
     case 'lighthouse': return 6.5 * s;
     case 'minaret-spire': return 2.8 * s;
     case 'fairy-chimneys': return 14.0 * s;
+    case 'pyramid': return 16.5 * s;
+    case 'megalith-ring': return 13.0 * s;
+    case 'classical-temple': return 13.0 * s;
+    case 'obelisk-monument': return 7.5 * s;
+    case 'clock-tower': return 6.5 * s;
     default: return 0;
   }
 }
@@ -1337,6 +1352,132 @@ function createArchetypeMesh(item, terrainCfg, nightLightMaterials, rand, occupi
       spire.position.set(tx, localY, tz);
       group.add(spire);
     }
+  } else if (type === 'pyramid') {
+    // True 4-sided Giza/Ancient Pyramid with polished limestone body & gleaming golden pyramidion cap
+    const stoneMat = makeMat(item.color ?? '#EFE6D2', { roughness: 0.72 });
+    const baseMat = makeMat('#C8B898', { roughness: 0.88 });
+    const goldMat = makeMat('#F2C955', { roughness: 0.22, metalness: 0.72, emissive: '#8A6614', emissiveIntensity: 0.18 });
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(22.5, 4.0, 22.5), baseMat);
+    plinth.position.y = -1.5;
+    plinth.receiveShadow = true;
+    group.add(plinth);
+    const body = new THREE.Mesh(new THREE.ConeGeometry(15.2, 20.0, 4), stoneMat);
+    body.rotation.y = Math.PI / 4;
+    body.position.y = 10.2;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    group.add(body);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(2.65, 3.5, 4), goldMat);
+    cap.rotation.y = Math.PI / 4;
+    cap.position.y = 18.6;
+    cap.castShadow = true;
+    group.add(cap);
+    const portal = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.4, 1.4), makeMat('#4A3C2C'));
+    portal.position.set(0, 1.5, 9.9);
+    group.add(portal);
+  } else if (type === 'megalith-ring') {
+    // Authentic Göbeklitepe / Stonehenge T-pillar stone sanctuary circle
+    const stoneMat = makeMat(item.color ?? '#DFD3BC');
+    const darkStone = makeMat('#A99A7E');
+    const ringWall = new THREE.Mesh(new THREE.CylinderGeometry(9.6, 10.4, 2.0, 16, 1, true), darkStone);
+    ringWall.position.y = 0.8;
+    ringWall.castShadow = true;
+    ringWall.receiveShadow = true;
+    group.add(ringWall);
+    const floor = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 9.8, 0.7, 16), makeMat('#C5B698'));
+    floor.position.y = 0.1;
+    floor.receiveShadow = true;
+    group.add(floor);
+    const addTPillar = (px, pz, h, rotY) => {
+      const p = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.95, h, 0.55), stoneMat);
+      shaft.position.y = h * 0.5;
+      shaft.castShadow = true;
+      p.add(shaft);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.95, 0.75), stoneMat);
+      head.position.y = h + 0.35;
+      head.castShadow = true;
+      p.add(head);
+      p.position.set(px, 0.4, pz);
+      p.rotation.y = rotY;
+      group.add(p);
+    };
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      addTPillar(Math.cos(a) * 7.6, Math.sin(a) * 7.6, 4.0, -a);
+    }
+    // Two towering central T-pillars
+    addTPillar(-1.9, 0, 6.8, Math.PI * 0.5);
+    addTPillar(1.9, 0, 6.8, Math.PI * 0.5);
+  } else if (type === 'classical-temple') {
+    // Authentic Parthenon / Temple of Artemis / Roman Temple with colonnade & pediment
+    const marbleMat = makeMat(item.color ?? '#F0E9DA', { roughness: 0.65 });
+    const trimMat = makeMat('#D7CCB4');
+    const roofMat = makeMat('#B97C5E');
+    const step1 = new THREE.Mesh(new THREE.BoxGeometry(16.0, 2.2, 11.4), trimMat);
+    step1.position.y = -0.3;
+    step1.receiveShadow = true;
+    group.add(step1);
+    const step2 = new THREE.Mesh(new THREE.BoxGeometry(14.6, 0.8, 10.0), marbleMat);
+    step2.position.y = 1.2;
+    step2.receiveShadow = true;
+    group.add(step2);
+    const cella = new THREE.Mesh(new THREE.BoxGeometry(9.2, 4.8, 5.4), trimMat);
+    cella.position.y = 4.0;
+    cella.castShadow = true;
+    group.add(cella);
+    for (let ix = -6.2; ix <= 6.2; ix += 2.48) {
+      for (const iz of [-4.1, 4.1]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 5.2, 8), marbleMat);
+        col.position.set(ix, 4.2, iz);
+        col.castShadow = true;
+        group.add(col);
+      }
+    }
+    const entab = new THREE.Mesh(new THREE.BoxGeometry(14.4, 1.0, 9.6), marbleMat);
+    entab.position.y = 7.3;
+    entab.castShadow = true;
+    group.add(entab);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(7.6, 3.0, 4), roofMat);
+    roof.rotation.y = Math.PI / 4;
+    roof.scale.set(1.32, 1, 0.88);
+    roof.position.y = 9.3;
+    roof.castShadow = true;
+    group.add(roof);
+  } else if (type === 'obelisk-monument') {
+    // Iconic carved stone Obelisk / Nemrut / Hippodrome sanctuary
+    const stoneMat = makeMat(item.color ?? '#DFD1B5');
+    const goldMat = makeMat('#F2C955', { roughness: 0.25, metalness: 0.7 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.8, 7.2), makeMat('#9E8F76'));
+    base.position.y = 0.6;
+    base.castShadow = true;
+    group.add(base);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.65, 15.5, 4), stoneMat);
+    shaft.rotation.y = Math.PI / 4;
+    shaft.position.y = 9.6;
+    shaft.castShadow = true;
+    group.add(shaft);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.86, 2.0, 4), goldMat);
+    tip.rotation.y = Math.PI / 4;
+    tip.position.y = 18.3;
+    group.add(tip);
+  } else if (type === 'clock-tower') {
+    // Historic Ottoman / Mediterranean Clock Tower with glowing night dials
+    const stoneMat = makeMat(item.color ?? '#EBE3D2');
+    const domeMat = makeMat('#4A606D', { roughness: 0.45, metalness: 0.2 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.2, 3.2, 8), makeMat('#C7BBA4'));
+    base.position.y = 1.2;
+    base.castShadow = true;
+    group.add(base);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.2, 11.5, 8), stoneMat);
+    shaft.position.y = 8.4;
+    shaft.castShadow = true;
+    group.add(shaft);
+    addWindowStrip(group, 3.7, 1.4, 3.7, 12.2, nightLightMaterials, '#FFF0B8');
+    const dome = new THREE.Mesh(new THREE.ConeGeometry(2.1, 3.6, 8), domeMat);
+    dome.position.y = 15.9;
+    dome.castShadow = true;
+    group.add(dome);
   } else if (type === 'forest-grove') {
     const count = item.count ?? 28;
     const radius = item.radius ?? 32;

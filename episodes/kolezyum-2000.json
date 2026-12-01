@@ -34,7 +34,7 @@
   },
   "structures": [
     { "id": "colosseum-arena", "type": "amphitheater", "x": -12, "z": -8, "scale": 1.35, "color": "#E6D8BE", "bornAtNode": 0 },
-    { "id": "palatine-palace", "type": "ancient-citadel", "x": -66, "z": 24, "bornAtNode": 0 },
+    { "id": "palatine-temple", "type": "classical-temple", "x": -62, "z": 24, "bornAtNode": 0 },
     { "id": "aqua-claudia", "type": "aqueduct", "x": 64, "z": -30, "length": 50, "rotationY": -0.22, "bornAtNode": 1 },
     { "id": "roman-forum", "type": "sandstone-cluster", "x": -58, "z": -42, "count": 34, "radius": 24, "bornAtNode": 1 },
     { "id": "aurelian-walls", "type": "city-walls", "x": -12, "z": -8, "radius": 52, "segments": 24, "bornAtNode": 2 },
