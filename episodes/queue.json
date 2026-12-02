@@ -224,7 +224,7 @@
     {
       "slug": "mardin-3000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "tags": [
         "mardin",
         "mezopotamya",
@@ -233,7 +233,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/vROapbFLLrk",
+      "instagramId": "17901318993681055",
+      "publishedAt": "2026-12-02T09:06:48.773Z"
     },
     {
       "slug": "canakkale-2500",
