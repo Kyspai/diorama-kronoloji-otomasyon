@@ -241,7 +241,7 @@
     {
       "slug": "canakkale-2500",
       "lang": "tr",
-      "status": "pending",
+      "status": "partial",
       "tags": [
         "canakkale",
         "1915",
@@ -250,7 +250,9 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/64_RkbIaohM",
+      "lastAttemptAt": "2026-12-02T19:58:44.864Z"
     },
     {
       "slug": "piramitler-4500",
