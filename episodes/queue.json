@@ -241,7 +241,7 @@
     {
       "slug": "canakkale-2500",
       "lang": "tr",
-      "status": "partial",
+      "status": "published",
       "tags": [
         "canakkale",
         "1915",
@@ -252,7 +252,8 @@
         "reels"
       ],
       "youtubeUrl": "https://youtube.com/shorts/64_RkbIaohM",
-      "lastAttemptAt": "2026-12-02T19:58:44.864Z"
+      "instagramId": "17997897422848616",
+      "publishedAt": "2026-12-02T20:52:56.900Z"
     },
     {
       "slug": "piramitler-4500",
