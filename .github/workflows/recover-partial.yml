@@ -2,9 +2,9 @@ name: Katman Tarih — Instant Partial Upload Recovery (30m Watchdog)
 
 on:
   schedule:
-    # Günde sadece 2 kez (yayın saatlerinden ~1.5 saat sonra: 10:45 ve 21:45 TR).
+    # Günde sadece 2 kez (yayın saatlerinden ~1.5 saat sonra: 11:15 ve 21:45 TR).
     # (GitHub her 9 sn'lik işi 1 tam dakika saydığı için 30 dk cron yerine günde 2 kez -> ayda 1.380 dk tasarruf!)
-    - cron: '45 7,18 * * *'
+    - cron: '15 8,18 * * *'
   workflow_dispatch:
 
 permissions:
