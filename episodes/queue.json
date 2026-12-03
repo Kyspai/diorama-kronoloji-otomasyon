@@ -275,7 +275,7 @@
     {
       "slug": "kolezyum-2000",
       "lang": "tr",
-      "status": "pending",
+      "status": "partial",
       "tags": [
         "kolezyum",
         "roma",
@@ -284,7 +284,9 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/4dzaJrnStWM",
+      "lastAttemptAt": "2026-12-03T17:28:16.297Z"
     },
     {
       "slug": "edirne-2000",
