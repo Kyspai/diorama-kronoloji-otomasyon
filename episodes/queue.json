@@ -275,7 +275,7 @@
     {
       "slug": "kolezyum-2000",
       "lang": "tr",
-      "status": "partial",
+      "status": "published",
       "tags": [
         "kolezyum",
         "roma",
@@ -286,7 +286,8 @@
         "reels"
       ],
       "youtubeUrl": "https://youtube.com/shorts/4dzaJrnStWM",
-      "lastAttemptAt": "2026-12-03T17:28:16.297Z"
+      "instagramId": "17942283606123985",
+      "publishedAt": "2026-12-03T20:14:22.853Z"
     },
     {
       "slug": "edirne-2000",
@@ -295,6 +296,20 @@
       "generatedAt": "2026-12-03T07:53:16.934Z",
       "tags": [
         "edirne",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "venedik-1600",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-03T20:16:35.287Z",
+      "tags": [
+        "venedik",
         "tarih",
         "katmantarih",
         "3ddiorama",
