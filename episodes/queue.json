@@ -258,7 +258,7 @@
     {
       "slug": "piramitler-4500",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "tags": [
         "piramitler",
         "misir",
@@ -267,7 +267,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/2d9d6hIczS0",
+      "instagramId": "17881025514637150",
+      "publishedAt": "2026-12-03T07:46:51.997Z"
     },
     {
       "slug": "kolezyum-2000",
@@ -276,6 +279,20 @@
       "tags": [
         "kolezyum",
         "roma",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "edirne-2000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-03T07:53:16.934Z",
+      "tags": [
+        "edirne",
         "tarih",
         "katmantarih",
         "3ddiorama",
