@@ -292,7 +292,7 @@
     {
       "slug": "edirne-2000",
       "lang": "tr",
-      "status": "pending",
+      "status": "partial",
       "generatedAt": "2026-12-03T07:53:16.934Z",
       "tags": [
         "edirne",
@@ -301,7 +301,9 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/Oyn6V_MvJd8",
+      "lastAttemptAt": "2026-12-04T06:35:36.177Z"
     },
     {
       "slug": "venedik-1600",
