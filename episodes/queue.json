@@ -309,7 +309,7 @@
     {
       "slug": "venedik-1600",
       "lang": "tr",
-      "status": "pending",
+      "status": "partial",
       "generatedAt": "2026-12-03T20:16:35.287Z",
       "tags": [
         "venedik",
@@ -318,7 +318,9 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/2VW5eqOdC_c",
+      "lastAttemptAt": "2026-12-05T16:11:04.921Z"
     },
     {
       "slug": "atina-3500",
