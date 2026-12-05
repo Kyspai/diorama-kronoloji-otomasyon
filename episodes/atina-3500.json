@@ -1,0 +1,552 @@
+{
+  "slug": "atina-3500",
+  "seed": 44781,
+  "cityName": {
+    "tr": "ATİNA",
+    "en": "ATHENS"
+  },
+  "spanLabel": {
+    "tr": "3.500 YIL",
+    "en": "3,500 YEARS"
+  },
+  "title": {
+    "tr": "Demokrasinin Doğduğu Tepe: Parthenon'un 3.500 Yıllık Sırrı",
+    "en": "Cradle of Democracy: The 3,500-Year Secret of the Parthenon"
+  },
+  "openingHook": {
+    "tr": "Parthenon aslında bembeyaz mermer değildi, rengarenkti!",
+    "en": "The Parthenon was never plain white marble; it was vivid!"
+  },
+  "commentPoll": {
+    "tr": "Sence Atina'nın en büyüleyici çağı hangisiydi? Yorumda belirt 👇",
+    "en": "Which Athenian era was the most glorious? Comment below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Tarih tutkunu arkadaşına hemen gönder",
+    "en": "Send this to a history lover right now"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm: Roma Kolezyumu Çok Yakında →",
+    "en": "Next Episode: Rome Colosseum Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Akdeniz'in beyaz metropolü ışıldarken, 3.500 yıl önce dikilen o ilk taş hâlâ tüm şehri tepeden izliyor.",
+    "en": "As the white Mediterranean metropolis sparkles, that very first stone raised 3,500 years ago still watches from above."
+  },
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.016,
+    "riverWidth": 0,
+    "coastOffset": 78,
+    "citadelHill": {
+      "x": -18,
+      "z": -14
+    }
+  },
+  "structures": [
+    {
+      "id": "acropolis-citadel",
+      "type": "ancient-citadel",
+      "x": -18,
+      "z": -14,
+      "bornAtNode": 0
+    },
+    {
+      "id": "mycenaean-wall",
+      "type": "city-walls",
+      "x": -32,
+      "z": -12,
+      "bornAtNode": 0
+    },
+    {
+      "id": "parthenon-temple",
+      "type": "classical-temple",
+      "x": -14,
+      "z": -16,
+      "bornAtNode": 1
+    },
+    {
+      "id": "erechtheion",
+      "type": "classical-temple",
+      "x": -24,
+      "z": -22,
+      "bornAtNode": 1
+    },
+    {
+      "id": "dionysus-theater",
+      "type": "amphitheater",
+      "x": -4,
+      "z": 2,
+      "bornAtNode": 1
+    },
+    {
+      "id": "agora-district",
+      "type": "sandstone-cluster",
+      "x": -52,
+      "z": -4,
+      "bornAtNode": 1
+    },
+    {
+      "id": "hephaistos-temple",
+      "type": "classical-temple",
+      "x": -64,
+      "z": -12,
+      "bornAtNode": 1
+    },
+    {
+      "id": "hadrian-aqueduct",
+      "type": "aqueduct",
+      "x": 28,
+      "z": -48,
+      "bornAtNode": 2
+    },
+    {
+      "id": "roman-agora",
+      "type": "sandstone-cluster",
+      "x": -38,
+      "z": 8,
+      "bornAtNode": 2
+    },
+    {
+      "id": "byzantine-church",
+      "type": "dome-monument",
+      "x": -42,
+      "z": 26,
+      "bornAtNode": 3
+    },
+    {
+      "id": "fethiye-mosque",
+      "type": "dome-monument",
+      "x": -28,
+      "z": 18,
+      "bornAtNode": 4
+    },
+    {
+      "id": "acropolis-minaret",
+      "type": "minaret-spire",
+      "x": -12,
+      "z": -10,
+      "bornAtNode": 4
+    },
+    {
+      "id": "plaka-quarter",
+      "type": "grid-quarter",
+      "x": -6,
+      "z": 24,
+      "bornAtNode": 4
+    },
+    {
+      "id": "syntagma-station",
+      "type": "train-station",
+      "x": 62,
+      "z": 14,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-neoclassical",
+      "type": "grid-quarter",
+      "x": 54,
+      "z": -20,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-athens-sprawl",
+      "type": "modern-district",
+      "x": 82,
+      "z": 28,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Akropolis Tepesi",
+        "en": "Acropolis Hill"
+      },
+      "x": -18,
+      "z": -14,
+      "yOffset": 22,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Antik Agora",
+        "en": "Ancient Agora"
+      },
+      "x": -54,
+      "z": -4,
+      "yOffset": 12,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Dionysos Tiyatrosu",
+        "en": "Theater of Dionysus"
+      },
+      "x": -4,
+      "z": 2,
+      "yOffset": 10,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Plaka Mahallesi",
+        "en": "Plaka District"
+      },
+      "x": -10,
+      "z": 22,
+      "yOffset": 10,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Sintagma Meydanı",
+        "en": "Syntagma Square"
+      },
+      "x": 58,
+      "z": 10,
+      "yOffset": 14,
+      "bornAtNode": 6
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Miken Çağı",
+        "en": "Mycenaean Bronze Age"
+      },
+      "flagColor": "#8C6239",
+      "year": {
+        "tr": "MÖ 1400",
+        "en": "1400 BC"
+      },
+      "title": {
+        "tr": "KAYALIKTAKİ İLK KALE",
+        "en": "THE CITADEL ON THE ROCK"
+      },
+      "subtitle": {
+        "tr": "Kiklop Duvarları · Bronz Çağı Sığınağı",
+        "en": "Cyclopean Walls · Bronze Age Redoubt"
+      },
+      "narration": {
+        "tr": "Sarp kireçtaşı tepeye devasa Kiklop surları ören Miken kralları, Atina'nın kesintisiz 3.500 yıllık efsanesini başlattı.",
+        "en": "Mycenaean rulers raised massive Cyclopean walls atop the limestone bluff, igniting 3,500 years of unbroken Athenian history."
+      },
+      "population": 3500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 38,
+        "lookAt": [
+          -20,
+          10,
+          -12
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Klasik Çağ",
+        "en": "Classical Golden Age"
+      },
+      "flagColor": "#2C5282",
+      "year": {
+        "tr": "MÖ 438",
+        "en": "438 BC"
+      },
+      "title": {
+        "tr": "PARTHENON VE DEMOKRASİ",
+        "en": "THE PARTHENON & DEMOCRACY"
+      },
+      "subtitle": {
+        "tr": "Perikles Çağı · Felsefenin Beşiği",
+        "en": "Golden Age of Pericles · Birthplace of Reason"
+      },
+      "narration": {
+        "tr": "Perikles'in altın çağında Akropolis mermer bir taca kavuşurken, Agora'da tarihin ilk halk demokrasisi yankılanıyordu.",
+        "en": "Under Pericles, the Acropolis was crowned in pristine marble while the Agora echoed with history's first democracy."
+      },
+      "population": 120000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Parthenon sütunlarında hiçbir düz çizgi yoktur; optik yanılsamayı engellemek için tüm hatlar dışa doğru kavislenmiştir.",
+        "en": "The Parthenon contains zero straight lines; columns curve gently outward to counteract optical distortion."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 32,
+        "lookAt": [
+          -22,
+          12,
+          -8
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Empire"
+      },
+      "flagColor": "#8B1E1E",
+      "year": {
+        "tr": "MS 132",
+        "en": "132 AD"
+      },
+      "title": {
+        "tr": "İMPARATOR HADRİAN'IN HEDİYESİ",
+        "en": "EMPEROR HADRIAN'S EXPANSION"
+      },
+      "subtitle": {
+        "tr": "Yeni Kütüphaneler · Roma Su Kemerleri",
+        "en": "Imperial Libraries · Mountain Aqueducts"
+      },
+      "narration": {
+        "tr": "Yunan kültürüne hayran Roma İmparatoru Hadrianus, kente dev su kemerleri ve anıtsal kapılar inşa ederek Atina'yı büyüttü.",
+        "en": "Captivated by Hellenic culture, Emperor Hadrian expanded Athens with monumental arches, aqueducts, and vast libraries."
+      },
+      "population": 85000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 36,
+        "lookAt": [
+          -10,
+          8,
+          -6
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Era"
+      },
+      "flagColor": "#7B1FA2",
+      "year": {
+        "tr": "MS 1050",
+        "en": "1050 AD"
+      },
+      "title": {
+        "tr": "KUBBELİ KİLİSELER ÇAĞI",
+        "en": "AGE OF CROSS-IN-SQUARE CHURCHES"
+      },
+      "subtitle": {
+        "tr": "Hristiyan Akropolis · Taş Kiliseler",
+        "en": "Christianized Acropolis · Stonework Shrines"
+      },
+      "narration": {
+        "tr": "Pagan tapınakları Meryem Ana bazilikalarına dönüşürken, kış ayazında dar sokaklar kiremit kubbeli küçük kiliselerle bezendi.",
+        "en": "Pagan sanctuaries were consecrated into cathedrals as tiled Byzantine churches dotted the frosty labyrinthine alleys."
+      },
+      "population": 25000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 40,
+        "lookAt": [
+          -24,
+          6,
+          8
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Era"
+      },
+      "flagColor": "#1E6B3A",
+      "year": {
+        "tr": "1687",
+        "en": "1687 AD"
+      },
+      "title": {
+        "tr": "VENEDİK TOPLARI VE BÜYÜK PATLAMA",
+        "en": "THE 1687 PARTHENON BLAST"
+      },
+      "subtitle": {
+        "tr": "Morosini Kuşatması · Barut Faciası",
+        "en": "Morosini's Siege · Ceilings Shattered"
+      },
+      "narration": {
+        "tr": "Venedik havan topunun barut deposuna isabet etmesiyle iki bin yıllık Parthenon infilak etti ve şehir alevlere teslim oldu.",
+        "en": "A Venetian mortar shell ignited the gunpowder magazine inside, blowing off the Parthenon's roof in a massive inferno."
+      },
+      "population": 9000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Parthenon 2.100 yıl boyunca çatısı sapasağlam durdu; yıkımı sadece tek bir havan mermisiyle 1687 gecesinde gerçekleşti.",
+        "en": "The Parthenon survived fully intact for over 2,100 years until a single mortar strike shattered it in 1687."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 26,
+        "pitchDeg": 30,
+        "lookAt": [
+          -16,
+          10,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bağımsızlık & Sanayi",
+        "en": "Kingdom of Greece"
+      },
+      "flagColor": "#0D47A1",
+      "year": {
+        "tr": "1896",
+        "en": "1896 AD"
+      },
+      "title": {
+        "tr": "İLK MODERN OLİMPİYATLAR",
+        "en": "THE FIRST MODERN OLYMPICS"
+      },
+      "subtitle": {
+        "tr": "Neoklasik Başkent · Buhar & Raylar",
+        "en": "Neoclassical Capital · Steam Engine Dawn"
+      },
+      "narration": {
+        "tr": "Buharlı tren düdükleri limandan merkeze yankılanırken Atina, ilk modern Olimpiyat Oyunları'yla dünyaya yeniden merhaba dedi.",
+        "en": "As steam locomotives linked the port to the capital, Athens welcomed the globe for the inaugural modern Olympic Games."
+      },
+      "population": 130000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 44,
+        "pitchDeg": 34,
+        "lookAt": [
+          12,
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "20. Yüzyıl Metropolü",
+        "en": "Mid-Century Boom"
+      },
+      "flagColor": "#37474F",
+      "year": {
+        "tr": "1965",
+        "en": "1965 AD"
+      },
+      "title": {
+        "tr": "BEYAZ POLİKATOİKİA DENİZİ",
+        "en": "THE SEA OF WHITE CONCRETE"
+      },
+      "subtitle": {
+        "tr": "Hızlı Şehirleşme · Attika Havzası",
+        "en": "Postwar Expansion · Attica Basin Sprawl"
+      },
+      "narration": {
+        "tr": "Savaş sonrası başlayan dev inşaat dalgasıyla Atina, Akropolis etrafında sonsuzluğa uzanan beyaz balkonlar denizine dönüştü.",
+        "en": "A postwar construction surge transformed the historic basin into an endless expanse of sun-bleached concrete balconies."
+      },
+      "population": 1850000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "modern",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 36,
+        "pitchDeg": 36,
+        "lookAt": [
+          24,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Günümüz",
+        "en": "Modern Era"
+      },
+      "flagColor": "#0288D1",
+      "year": {
+        "tr": "2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "3.500 YILLIK IŞIK",
+        "en": "THE 3,500-YEAR BEACON"
+      },
+      "subtitle": {
+        "tr": "Kadim Miras · Işıldayan Akdeniz Metropolü",
+        "en": "Timeless Heritage · Luminous Mediterranean Hub"
+      },
+      "narration": {
+        "tr": "Dört milyonluk modern metropolün kalbinde altın rengi yanan Akropolis, kadim felsefenin sönmeyen meşalesi olarak yükseliyor.",
+        "en": "Illuminated at the heart of a four-million metropolis, the Acropolis stands tall as civilization's eternal beacon."
+      },
+      "population": 3800000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

@@ -292,7 +292,7 @@
     {
       "slug": "edirne-2000",
       "lang": "tr",
-      "status": "partial",
+      "status": "published",
       "generatedAt": "2026-12-03T07:53:16.934Z",
       "tags": [
         "edirne",
@@ -303,7 +303,8 @@
         "reels"
       ],
       "youtubeUrl": "https://youtube.com/shorts/Oyn6V_MvJd8",
-      "lastAttemptAt": "2026-12-04T19:45:58.718Z"
+      "instagramId": "18066490502717311",
+      "publishedAt": "2026-12-05T06:17:35.721Z"
     },
     {
       "slug": "venedik-1600",
@@ -312,6 +313,20 @@
       "generatedAt": "2026-12-03T20:16:35.287Z",
       "tags": [
         "venedik",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "atina-3500",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-05T06:18:23.370Z",
+      "tags": [
+        "atina",
         "tarih",
         "katmantarih",
         "3ddiorama",
