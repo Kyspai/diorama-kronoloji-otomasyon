@@ -1,0 +1,60 @@
+{
+  "slug": "fetih-1453",
+  "seed": 14530529,
+  "cityName": { "tr": "1453 · İSTANBUL KUŞATMASI", "en": "1453 · SIEGE OF CONSTANTINOPLE" },
+  "spanLabel": { "tr": "53 GÜN", "en": "53 DAYS" },
+  "title": { "tr": "Gemiler Karadan Nasıl Yürütüldü? 1453 Kuşatması 3D", "en": "How Ships Crossed Land: The 53-Day Siege of 1453 in 3D" },
+  "openingHook": {
+    "tr": "Yetmiş iki gemi, tek gece, sıfır deniz: 1453 kuşatması!",
+    "en": "Seventy-two ships, one night, zero sea: the siege of 1453!"
+  },
+  "outroHeadline": { "tr": "Tarih tutkunu arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "Sence 1453'ün en kritik hamlesi hangisiydi: Şahi topları mı, gemilerin karadan yürütülmesi mi? 👇",
+    "en": "What was the decisive move of 1453: giant cannons or ships crossing land? 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Sular Altındaki Hasankeyf →", "en": "Next: Submerged Hasankeyf →" },
+  "rewindHookSec": 2.2,
+  "finaleNarration": {
+    "tr": "Ve elli üç günün sonunda Orta Çağ kapandı; geriye sadece tek bir soru kaldı...",
+    "en": "And after fifty-three days, the Middle Ages ended — leaving one question..."
+  },
+  "splitWipeDurationSec": 3.5,
+  "outroDurationSec": 3.4,
+  "terrain": {
+    "preset": "istanbul-bosphorus",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 180,
+    "citadelHill": { "x": -62, "z": 24 },
+    "siegeOrigin": { "x": -104, "z": 32 }
+  },
+  "structures": [
+    { "id": "theodosian-citadel", "type": "ancient-citadel", "x": -62, "z": 24, "bornAtNode": 0 },
+    { "id": "theodosian-walls", "type": "city-walls", "x": -62, "z": 24, "radius": 26, "segments": 20, "breachAtNode": 4, "bornAtNode": 0 },
+    { "id": "hagia-sophia-1453", "type": "dome-monument", "x": -16, "z": 36, "minarets": 0, "color": "#E6C7A8", "domeColor": "#A4624B", "bornAtNode": 0 },
+    { "id": "galata-tower-1453", "type": "galata-tower", "x": -22, "z": -34, "bornAtNode": 0 },
+    { "id": "byzantine-quarter", "type": "sandstone-cluster", "x": -34, "z": 62, "count": 30, "radius": 18, "bornAtNode": 0 },
+    { "id": "rumeli-fort", "type": "ancient-citadel", "x": -24, "z": -84, "bornAtNode": 0 },
+    { "id": "minaret-1", "type": "minaret-spire", "x": -8, "z": 30, "bornAtNode": 6 },
+    { "id": "minaret-2", "type": "minaret-spire", "x": -24, "z": 42, "bornAtNode": 6 },
+    { "id": "ottoman-bazaar", "type": "sandstone-cluster", "x": -34, "z": 12, "count": 24, "radius": 15, "bornAtNode": 7 },
+    { "id": "fatih-mosque", "type": "dome-monument", "x": -84, "z": -16, "minarets": 2, "color": "#EFE8D8", "domeColor": "#4D6270", "bornAtNode": 7 }
+  ],
+  "labels": [
+    { "name": { "tr": "Topkapı Surları", "en": "Theodosian Walls" }, "x": -62, "z": 24, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Ayasofya", "en": "Hagia Sophia" }, "x": -16, "z": 36, "yOffset": 18, "bornAtNode": 0 },
+    { "name": { "tr": "Galata & Haliç", "en": "Galata & Golden Horn" }, "x": -22, "z": -34, "yOffset": 16, "bornAtNode": 0 }
+  ],
+  "nodes": [
+    { "durationSec": 4.2, "era": { "tr": "Bizans · Kuşatma Öncesi", "en": "Byzantine Empire" }, "flagColor": "#6B4E9B", "year": { "tr": "6 NİSAN 1453", "en": "APR 6, 1453" }, "title": { "tr": "AŞILAMAZ DENİLEN SURLAR", "en": "THE UNBREAKABLE WALLS" }, "subtitle": { "tr": "Üç katlı dev taş surlar · Haliç ağzında kalın zincir", "en": "Triple stone walls and the great Golden Horn chain" }, "narration": { "tr": "Altı Nisan'da seksen bin kişilik Osmanlı ordusu aşılamaz denilen surlara dayanır.", "en": "On April sixth, eighty thousand Ottoman troops face the legendary triple walls." }, "population": 50000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 24, "pitchDeg": 35, "lookAt": [-66, 7, 26] } },
+    { "durationSec": 4.3, "era": { "tr": "Şahi Topları & Mancınıklar", "en": "Great Cannons" }, "flagColor": "#6B4E9B", "year": { "tr": "12 NİSAN 1453", "en": "APR 12, 1453" }, "title": { "tr": "DEV ŞAHİ TOPLARI ATEŞLENİYOR", "en": "THE GREAT BOMBARD FIRES" }, "subtitle": { "tr": "Altı yüz kiloluk taş gülleler surları dövüyor", "en": "Six-hundred-kilo stone balls pound the walls" }, "narration": { "tr": "On iki Nisan'da altı yüz kiloluk gülleler atan dev toplar ve mancınıklar ateşlenir.", "en": "Giant cannons and catapults unleash six-hundred-kilo boulders on the walls." }, "population": 48000, "scaleMeters": 100, "secretFact": { "tr": "Şahi topunun namlusu 8 metre uzunluğundaydı ve her atıştan sonra soğuması saatler sürüyordu.", "en": "The Great Bombard stretched eight meters long and took hours to cool between shots." }, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 22, "pitchDeg": 32, "lookAt": [-104, 7, 32] } },
+    { "durationSec": 4.3, "era": { "tr": "22 Nisan Mucizesi", "en": "April 22 Miracle" }, "flagColor": "#6B4E9B", "year": { "tr": "22 NİSAN 1453", "en": "APR 22, 1453" }, "title": { "tr": "GEMİLER KARADAN YÜRÜTÜLÜYOR", "en": "SHIPS CROSSING LAND" }, "subtitle": { "tr": "Yetmiş iki kadırga bir gecede Haliç'e indirildi", "en": "Seventy-two galleys hauled overland overnight" }, "narration": { "tr": "Yirmi iki Nisan gecesi yetmiş iki gemi yağlı kızaklarla Galata sırtlarından Haliç'e iner.", "en": "Overnight, seventy-two ships glide over greased logs into the Golden Horn." }, "population": 46000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "river-ships", "waving-era-flags"], "camera": { "yawDeg": 36, "pitchDeg": 34, "lookAt": [-58, 7, 10] } },
+    { "durationSec": 4.4, "era": { "tr": "Büyük Taarruz", "en": "The Great Assault" }, "flagColor": "#6B4E9B", "year": { "tr": "18 MAYIS 1453", "en": "MAY 18, 1453" }, "title": { "tr": "ORDULAR SURLARA YÜRÜYOR", "en": "ARMIES ADVANCE ON THE WALLS" }, "subtitle": { "tr": "Meşaleler, kalkanlar ve mancınıklar tek cephede", "en": "Torches, shields, and siege engines closing in" }, "narration": { "tr": "Mayıs ortasında kuşatma taburları meşaleler ve mancınıklarla sur diplerine dayanır.", "en": "By mid-May, armored battalions march with torches right up to the breaches." }, "population": 42000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": -10, "pitchDeg": 31, "lookAt": [-86, 6, 29] } },
+    { "durationSec": 4.4, "era": { "tr": "Son Gece", "en": "Final Night" }, "flagColor": "#6B4E9B", "year": { "tr": "29 MAYIS · 01:30", "en": "MAY 29 · 1:30 AM" }, "title": { "tr": "SON HÜCUM BAŞLIYOR", "en": "THE FINAL ASSAULT" }, "subtitle": { "tr": "Yeniçeriler Topkapı gediğine doğru ilerliyor", "en": "Janissaries charge the Topkapı breach" }, "narration": { "tr": "Yirmi dokuz Mayıs gecesi son dalgada yeniçeriler Topkapı surlarındaki gediğe yüklenir.", "en": "In the pre-dawn wave of May 29, the elite Janissaries storm the breach." }, "population": 38000, "scaleMeters": 100, "secretFact": { "tr": "Ulubatlı Hasan surlara ilk Osmanlı sancağını diktiğinde kuşatmanın 53. günü dolmuştu.", "en": "When the first Ottoman banner rose on the walls, 53 days of siege ended." }, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["siege-cannon-sparks", "waving-era-flags"], "camera": { "yawDeg": 28, "pitchDeg": 31, "lookAt": [-78, 7, 27] } },
+    { "durationSec": 4.3, "era": { "tr": "Osmanlı İmparatorluğu", "en": "Ottoman Empire" }, "flagColor": "#C82828", "year": { "tr": "29 MAYIS · ŞAFAK", "en": "MAY 29 · DAWN" }, "title": { "tr": "SANCAK DEĞİŞİYOR", "en": "THE BANNER RISES" }, "subtitle": { "tr": "Bin yıllık Bizans kapandı · yeni bir çağ açıldı", "en": "A thousand-year empire falls · a new era dawns" }, "narration": { "tr": "Şafak sökerken surlarda kızıl Osmanlı sancağı dalgalanır; Orta Çağ resmen kapanır.", "en": "At dawn, the crimson Ottoman banner flies over the walls — ending the Middle Ages." }, "population": 60000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "medieval", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 272, "pitchDeg": 35, "lookAt": [-60, 8, 26] } },
+    { "durationSec": 4.2, "era": { "tr": "Fatih'in Başkenti", "en": "Capital of Mehmed II" }, "flagColor": "#C82828", "year": { "tr": "1460", "en": "1460" }, "title": { "tr": "AYASOFYA VE YENİ İSTANBUL", "en": "HAGIA SOPHIA & NEW CAPITAL" }, "subtitle": { "tr": "Minareler, Kapalıçarşı ve yeniden doğan şehir", "en": "Minarets, Grand Bazaar, and a reborn metropolis" }, "narration": { "tr": "Fatih şehri baştan imar eder; Ayasofya'nın çevresinde minareler ve çarşılar yükselir.", "en": "Mehmed rebuilds the city with grand bazaars and soaring minarets." }, "population": 120000, "scaleMeters": 200, "weather": "bright-noon", "sfx": "medieval", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 318, "pitchDeg": 36, "lookAt": [-36, 8, 30] } },
+    { "durationSec": 4.5, "era": { "tr": "Dünya Başkenti", "en": "Imperial Legacy" }, "flagColor": "#C82828", "year": { "tr": "1550", "en": "1550" }, "title": { "tr": "YEDİ TEPELİ İMPARATORLUK", "en": "CITY OF SEVEN HILLS" }, "subtitle": { "tr": "Yarım milyon nüfus · dünyanın kalbindeki başkent", "en": "Half a million strong at the crossroads of the world" }, "narration": { "tr": "Yüz yıl içinde İstanbul yarım milyon nüfusuyla dünyanın en görkemli başkenti olur.", "en": "Within a century, Istanbul reigns as the world's grandest capital." }, "population": 500000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 360, "pitchDeg": 38, "lookAt": [-34, 8, 22] } }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "pompeii-79",
+  "seed": 790824,
+  "cityName": { "tr": "POMPEİİ", "en": "POMPEII" },
+  "spanLabel": { "tr": "MS 79 · 24 SAAT", "en": "79 CE · 24 HOURS" },
+  "title": { "tr": "24 Saatte Haritadan Silinen Roma Şehri: Pompeii'nin Son Günü", "en": "The Roman City Erased in 24 Hours: Pompeii's Final Day" },
+  "openingHook": {
+    "tr": "Yirmi bin kişilik bu şehir sadece 24 saatte taş kesildi!",
+    "en": "This city of twenty thousand turned to stone in 24 hours!"
+  },
+  "outroHeadline": { "tr": "Tarih meraklısı arkadaşına gönder", "en": "Send to a history-loving friend" },
+  "commentPoll": {
+    "tr": "MS 79'da Pompeii'de olsaydın sarsıntıları ciddiye alıp kaçar mıydın, yoksa kalır mıydın? 👇",
+    "en": "If you lived in Pompeii in 79 CE, would you flee the tremors or stay? 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm: Sular Altındaki Hasankeyf →", "en": "Next: Submerged Hasankeyf →" },
+  "rewindHookSec": 2.2,
+  "finaleNarration": {
+    "tr": "Ve bugün Vezüv'ün gölgesindeki taşlaşmış sokaklar hâlâ o tek günü anlatıyor...",
+    "en": "And today the stone-frozen streets beneath Vesuvius still tell of that single day..."
+  },
+  "splitWipeDurationSec": 3.5,
+  "outroDurationSec": 3.4,
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "coastOffset": 86,
+    "size": 640,
+    "segments": 180,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": { "x": -62, "z": -56 },
+    "volcanoPos": { "x": -62, "z": -56 }
+  },
+  "structures": [
+    { "id": "pompeii-forum-temple", "type": "classical-temple", "x": -6, "z": 6, "color": "#F0E7D5", "bornAtNode": 0, "destroyedAtNode": 4, "destructionType": "dust" },
+    { "id": "pompeii-amphitheater", "type": "amphitheater", "x": 42, "z": 18, "scale": 1.15, "color": "#E6D9BE", "bornAtNode": 1 },
+    { "id": "pompeii-aqueduct", "type": "aqueduct", "x": -44, "z": 24, "length": 44, "rotationY": 0.3, "bornAtNode": 1, "destroyedAtNode": 4, "destructionType": "dust" },
+    { "id": "roman-villas-1", "type": "sandstone-cluster", "x": 14, "z": -16, "count": 42, "radius": 24, "bornAtNode": 0, "destroyedAtNode": 4, "destructionType": "dust" },
+    { "id": "roman-villas-2", "type": "sandstone-cluster", "x": -34, "z": 42, "count": 36, "radius": 22, "bornAtNode": 1, "destroyedAtNode": 4, "destructionType": "dust" },
+    { "id": "pompeii-walls", "type": "city-walls", "x": 8, "z": 12, "radius": 52, "segments": 22, "bornAtNode": 0 },
+    { "id": "bay-lighthouse", "type": "lighthouse", "x": 28, "z": 66, "bornAtNode": 1 },
+    { "id": "excavated-ruins", "type": "sandstone-cluster", "x": 10, "z": -10, "count": 28, "radius": 24, "bornAtNode": 6 },
+    { "id": "modern-naples-edge", "type": "modern-district", "x": 96, "z": -48, "count": 24, "radius": 30, "bornAtNode": 7 }
+  ],
+  "labels": [
+    { "name": { "tr": "Vezüv Yanardağı", "en": "Mount Vesuvius" }, "x": -62, "z": -56, "yOffset": 18, "bornAtNode": 0 },
+    { "name": { "tr": "Pompeii Forumu", "en": "Pompeii Forum" }, "x": -6, "z": 6, "yOffset": 14, "bornAtNode": 0 },
+    { "name": { "tr": "Büyük Amfitiyatro", "en": "Great Amphitheater" }, "x": 42, "z": 18, "yOffset": 15, "bornAtNode": 1 }
+  ],
+  "nodes": [
+    { "durationSec": 4.2, "era": { "tr": "Roma'nın Gözdesi", "en": "Jewel of Rome" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 50", "en": "50 CE" }, "title": { "tr": "VEZÜV'ÜN GÖLGESİNDE CENNET", "en": "PARADISE UNDER VESUVIUS" }, "subtitle": { "tr": "Verimli bağlar · Roma soylularının tatil kenti", "en": "Fertile slopes · luxury resort of Roman elites" }, "narration": { "tr": "Birinci yüzyılda Pompeii, Vezüv Dağı'nın eteğinde Roma'nın en zengin tatil şehridir.", "en": "In the first century, Pompeii thrives as Rome's wealthiest coastal resort." }, "population": 16000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 28, "pitchDeg": 36, "lookAt": [-8, 6, 4] } },
+    { "durationSec": 4.2, "era": { "tr": "Altın Çağ", "en": "Golden Era" }, "flagColor": "#9C2F2F", "year": { "tr": "MS 75", "en": "75 CE" }, "title": { "tr": "AMFİTİYATRO VE SU KEMERİ", "en": "ARENA & AQUEDUCT" }, "subtitle": { "tr": "Yirmi bin nüfus · hiç kimse dağın yanardağ olduğunu bilmiyor", "en": "Twenty thousand residents unaware the mountain sleeps" }, "narration": { "tr": "Amfitiyatro ve su kemerleriyle büyüyen halk, tepedeki dağın bir yanardağ olduğunu bilmez.", "en": "Citizens fill the arena, never knowing the green mountain is a volcano." }, "population": 20000, "scaleMeters": 100, "secretFact": { "tr": "Antik Latincede 'yanardağ' kelimesi bile yoktu; halk Vezüv'ü sıradan yeşil bir dağ sanıyordu.", "en": "Ancient Romans had no word for volcano and thought Vesuvius was a peaceful hill." }, "weather": "bright-noon", "sfx": "ancient", "simulations": ["river-ships", "trade-caravan-lights", "waving-era-flags"], "camera": { "yawDeg": 76, "pitchDeg": 34, "lookAt": [36, 6, 16] } },
+    { "durationSec": 4.3, "era": { "tr": "İlk Uyarı", "en": "First Warning" }, "flagColor": "#B84A39", "year": { "tr": "MS 79 · 13:00", "en": "79 CE · 1 PM" }, "title": { "tr": "VEZÜV UYANIYOR", "en": "VESUVIUS ERUPTS" }, "subtitle": { "tr": "Gökyüzüne otuz kilometre yükselen dev kül sütunu", "en": "A thirty-kilometer ash column blots out the sun" }, "narration": { "tr": "Öğle saatinde korkunç bir patlamayla Vezüv uyanır ve güneşi dakikalar içinde karartır.", "en": "At midday, Vesuvius explodes and turns afternoon into pitch night." }, "population": 19500, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["volcano-eruption", "waving-era-flags"], "camera": { "yawDeg": 124, "pitchDeg": 35, "lookAt": [-42, 12, -32] } },
+    { "durationSec": 4.4, "era": { "tr": "Kül Yağmuru", "en": "Rain of Ash" }, "flagColor": "#B84A39", "year": { "tr": "MS 79 · 21:00", "en": "79 CE · 9 PM" }, "title": { "tr": "GÖKTEN YAĞAN TAŞ VE KOR", "en": "RAIN OF FIRE & PUMICE" }, "subtitle": { "tr": "Çatılar çöküyor · sokaklar iki metre külle doluyor", "en": "Roofs collapse beneath two meters of volcanic ash" }, "narration": { "tr": "Saatlerce süren kor ve ponza yağmuru çatıları çökertir; limandan kaçamayanlar mahsur kalır.", "en": "Hours of falling pumice crush rooftops and trap those left behind." }, "population": 8000, "scaleMeters": 200, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["volcano-eruption", "waving-era-flags"], "camera": { "yawDeg": 172, "pitchDeg": 35, "lookAt": [-12, 8, -4] } },
+    { "durationSec": 4.5, "era": { "tr": "Son Gece", "en": "The Final Surge" }, "flagColor": "#5C2C2A", "year": { "tr": "MS 79 · 07:00", "en": "79 CE · 7 AM" }, "title": { "tr": "ALTI METRE KÜLÜN ALTINDA", "en": "BURIED BENEATH SIX METERS" }, "subtitle": { "tr": "Beş yüz derecelik piroklastik dalga · şehir haritadan silindi", "en": "A 500°C pyroclastic surge erases the city forever" }, "narration": { "tr": "Sabaha karşı beş yüz derecelik kül dalgası şehri altı metre toprağın altına gömer.", "en": "Before dawn, a searing ash wave buries Pompeii under six meters of earth." }, "population": 0, "scaleMeters": 100, "secretFact": { "tr": "Pompeii tam 1.669 yıl boyunca toprağın altında unutulup haritalardan tamamen silindi.", "en": "Pompeii remained completely lost and forgotten underground for 1,669 years." }, "weather": "crimson-siege-dusk", "sfx": "siege", "simulations": ["volcano-eruption"], "camera": { "yawDeg": 220, "pitchDeg": 34, "lookAt": [-6, 6, 4] } },
+    { "durationSec": 4.2, "era": { "tr": "Kayıp Yüzyıllar", "en": "Lost Centuries" }, "flagColor": "#4A667A", "year": { "tr": "1200", "en": "1200" }, "title": { "tr": "BİN YEDİ YÜZ YILLIK SESSİZLİK", "en": "SILENCE FOR CENTURIES" }, "subtitle": { "tr": "Üzerinde yeniden bağlar ve köyler yükseliyor", "en": "Vineyards grow over the forgotten Roman city" }, "narration": { "tr": "Yüzyıllar boyunca kimse ayaklarının altında koca bir Roma şehri uyuduğunu bilmez.", "en": "For centuries, nobody knows an entire Roman city sleeps beneath the soil." }, "population": 200, "scaleMeters": 200, "weather": "winter-snow", "sfx": "medieval", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 268, "pitchDeg": 36, "lookAt": [10, 6, 10] } },
+    { "durationSec": 4.2, "era": { "tr": "Büyük Keşif", "en": "Rediscovery" }, "flagColor": "#2D7A6E", "year": { "tr": "1748", "en": "1748" }, "title": { "tr": "ZAMANDA DONMUŞ ŞEHİR", "en": "FROZEN IN TIME" }, "subtitle": { "tr": "Kazılarla fırınlardaki ekmeklere kadar her şey çıkıyor", "en": "Excavations uncover intact streets and bakeries" }, "narration": { "tr": "1748'de başlayan kazılar, fırınlarında ekmeğiyle donmuş bir antik dünyayı ortaya çıkarır.", "en": "Excavations in 1748 uncover a Roman world frozen mid-moment." }, "population": 5000, "scaleMeters": 200, "weather": "golden-dawn", "sfx": "industrial", "simulations": ["waving-era-flags"], "camera": { "yawDeg": 316, "pitchDeg": 37, "lookAt": [12, 6, -4] } },
+    { "durationSec": 4.5, "era": { "tr": "Bugün", "en": "Present Day" }, "flagColor": "#2D7A6E", "year": { "tr": "2026", "en": "2026" }, "title": { "tr": "AÇIK HAVA ZAMAN KAPSÜLÜ", "en": "LIVING TIME CAPSULE" }, "subtitle": { "tr": "Yılda dört milyon ziyaretçi · hâlâ aktif Vezüv", "en": "Four million visitors a year under active Vesuvius" }, "narration": { "tr": "Bugün dört milyon kişi her yıl zamanda donmuş bu sokaklarda yürümeye geliyor.", "en": "Today four million visitors walk these frozen streets each year." }, "population": 25000, "scaleMeters": 500, "weather": "modern-twilight-city-lights", "sfx": "modern", "simulations": ["river-ships", "waving-era-flags"], "camera": { "yawDeg": 360, "pitchDeg": 39, "lookAt": [0, 8, 6] } }
+  ]
+}

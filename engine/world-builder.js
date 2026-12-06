@@ -835,10 +835,21 @@ function createArchetypeMesh(item, terrainCfg, nightLightMaterials, rand, occupi
     const wallMat = makeMat(item.color ?? '#C2AB8B');
     const towerMat = makeMat('#AD9575');
     const capMat = makeMat('#8E5A42');
+    const rubbleMat = makeMat('#8F7D66');
+
+    // Compute real 3D wall breach direction facing siegeOrigin when breachAtNode is set
+    const hasBreach = typeof item.breachAtNode === 'number';
+    const siegeOrg = terrainCfg.siegeOrigin;
+    const breachAng = hasBreach
+      ? Math.atan2((siegeOrg?.z ?? (item.z + 12)) - item.z, (siegeOrg?.x ?? (item.x - 44)) - item.x)
+      : null;
+    const breachParts = [];
+    const rubbleMeshes = [];
 
     for (let i = 0; i < segs; i++) {
       const a1 = (i / segs) * Math.PI * 2;
       const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const aMid = (a1 + a2) * 0.5;
       const x1 = Math.cos(a1) * r;
       const z1 = Math.sin(a1) * r;
       const x2 = Math.cos(a2) * r;
@@ -851,6 +862,12 @@ function createArchetypeMesh(item, terrainCfg, nightLightMaterials, rand, occupi
       const hm = getTerrainHeight(item.x + mx, item.z + mz, terrainCfg);
       if (h1 < 0.9 || h2 < 0.9 || hm < 0.9) continue;
       if (!isSpotClear(item.x + mx, item.z + mz, 3.0, occupiedZones)) continue;
+
+      let isBreachSeg = false;
+      if (hasBreach && breachAng !== null) {
+        let diff = Math.abs(Math.atan2(Math.sin(aMid - breachAng), Math.cos(aMid - breachAng)));
+        if (diff < 0.44) isBreachSeg = true;
+      }
 
       const localY = hm - baseY;
       const wall = new THREE.Mesh(new THREE.BoxGeometry(segLen + 0.6, 6.4, 1.65), wallMat);
@@ -871,6 +888,33 @@ function createArchetypeMesh(item, terrainCfg, nightLightMaterials, rand, occupi
       roof.position.set(x1, ty + 6.4, z1);
       roof.rotation.y = a1 + Math.PI / 4;
       group.add(roof);
+
+      if (isBreachSeg) {
+        breachParts.push({ mesh: wall, baseY: localY + 0.4 });
+        breachParts.push({ mesh: bastion, baseY: ty + 1.3 });
+        breachParts.push({ mesh: roof, baseY: ty + 6.4 });
+        // Stone rubble pile revealed when the wall collapses!
+        const rubble = new THREE.Group();
+        for (let k = 0; k < 5; k++) {
+          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95 + (k % 3) * 0.45, 0), rubbleMat);
+          rock.position.set((k - 2) * 1.3, 0.35 + (k % 2) * 0.35, ((k % 3) - 1) * 0.9);
+          rock.scale.set(1.2, 0.55, 1.0);
+          rock.castShadow = true;
+          rubble.add(rock);
+        }
+        rubble.position.set(mx, localY - 0.1, mz);
+        rubble.visible = false;
+        group.add(rubble);
+        rubbleMeshes.push(rubble);
+      }
+    }
+
+    if (hasBreach && breachParts.length > 0) {
+      group.userData.wallBreach = {
+        breachAtNode: item.breachAtNode,
+        parts: breachParts,
+        rubbleMeshes,
+      };
     }
   } else if (type === 'stone-bridge') {
     const length = item.length ?? 28;
@@ -2060,6 +2104,31 @@ export function updateWorldForNodeProgress(world, nodeProgress, nightIntensity) 
 
     s.group.scale.set(s.baseScale, s.baseScale * yScale, s.baseScale);
     s.group.position.y = s.baseY + yOffset;
+
+    // Real 3D Wall Breach collapse animation (opens physical gap + reveals stone rubble!)
+    const wb = s.group.userData?.wallBreach;
+    if (wb) {
+      const bd = nodeProgress - wb.breachAtNode;
+      if (bd < 0) {
+        for (const p of wb.parts) {
+          p.mesh.visible = true;
+          p.mesh.position.y = p.baseY;
+          p.mesh.scale.y = 1;
+        }
+        for (const rm of wb.rubbleMeshes) rm.visible = false;
+      } else {
+        const ct = Math.min(1, bd / 0.35);
+        for (const p of wb.parts) {
+          p.mesh.visible = ct < 0.96;
+          p.mesh.scale.y = Math.max(0.05, 1 - ct);
+          p.mesh.position.y = p.baseY - ct * 4.2;
+        }
+        for (const rm of wb.rubbleMeshes) {
+          rm.visible = ct > 0.25;
+          rm.scale.setScalar(0.5 + ct * 0.65);
+        }
+      }
+    }
   }
 
   for (const b of world.dustBursts) {

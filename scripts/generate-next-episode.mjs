@@ -191,10 +191,11 @@ ZORUNLU KURALLAR:
 7. En az 1 düğümde "weather": "winter-snow", 1 düğümde "sfx": "industrial" + "simulations": ["steam-train", "waving-era-flags"], son düğümde (2026) "weather": "modern-twilight-city-lights" ve "scaleMeters": 500 olsun.
 8. "structures" dizisinde en az 14 yapı olsun; SENARYODAKİ GERÇEK ANITLARA BİREBİR UYGUN tipleri seç: pyramid (piramitler), megalith-ring (Göbeklitepe/dikilitaş çemberi), classical-temple (Parthenon/Artemis/Roma tapınağı), obelisk-monument (Nemrut/dikilitaş anıt), clock-tower (saat kulesi), amphitheater (Kolezyum/antik tiyatro), aqueduct (su kemeri), dome-monument (cami/bazilika), minaret-spire, lighthouse, fairy-chimneys, ancient-citadel, city-walls, sandstone-cluster, grid-quarter, stone-bridge, train-station, modern-bridge, modern-district, forest-grove.
 9. "labels" dizisinde 4-6 önemli yer etiketi olsun.
-10. VİRAL BAŞLIK & KUSURSUZ DÖNGÜ KURALLARI:
-   - "title": Düz "X'in Y Yılı" yerine merak/şok uyandıran viral başlık yaz (örn: "Piramitler Aslında Bembeyazdı: 4.500 Yıllık Gerçek" veya "1915'te 18 Gemiyi Durduran Boğazın Sırrı").
-   - "openingHook": İlk 2 saniyede kaydırmayı durduran şok/gizem cümlesi (maks 8-10 kelime).
-   - "commentPoll": Tartışma veya memleket gururu tetikleyen soru (örn: "Bu şehri tek kelimeyle anlat — memleketliler yorumda 👇" veya "Sence Anadolu'nun en köklü şehri hangisi? 👇").
+10. VİRAL BAŞLIK, HOOK KÜTÜPHANESİ & KUSURSUZ DÖNGÜ KURALLARI (ZORUNLU):
+   - "title": Düz "X'in Y Yılı" YASAK! YouTube Başlık 7 Ailesi'nden ("Gizli Gerçek" veya "Büyük Kırılma") somut, merak uyandıran başlık yaz (örn: "[Olayın] Asıl Nedeni", "[Konu] Hakkında Kimsenin Söylemediği", "24 Saatte Haritadan Silinen Şehir").
+   - "openingHook": İlk 2 saniyede kaydırmayı durduran tokat gibi tek kısa cümle (maks 8-10 kelime). Şu 4 kalıptan birini seç: (1) Sayı ile başla ("72 gemi, tek gece, sıfır deniz."), (2) Ters hüküm ("Piramitler aslında çöl rengi değildi."), (3) Sahne girişi ("Öğle vakti güneş üç dakikada kapandı."), (4) Kıyas ("12.000 yıl ayakta kaldı, tek kararla sulara gömüldü.").
+   - "AI YAZMIŞ" İŞARETLERİ YASAK: Uzun tire (—), boş "efsanevi/büyüleyici/tarihe tanıklık" dolgu kelimeleri, yapay karşıtlıklar ve vaaz tonu KULLANMA! Somut sayı, net vaat ve doğal Türkçe kullan.
+   - "commentPoll": Tartışma veya memleket gururu tetikleyen soru (örn: "Bu şehri tek kelimeyle anlat — memleketliler yorumda 👇" veya "Sence asıl dönüm noktası hangisiydi: A mı, B mi? 👇").
    - "finaleNarration": Son cümlesi izleyiciyi tekrar başa/kancaya bağlayan vurucu kapanış (seamless loop hissi).
    - "outroHeadline": { "tr": "{Şehir}lı arkadaşına gönder", "en": "Send this to a friend from {City}" }, "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm Çok Yakında →", "en": "Next Episode Coming Soon →" }.
 

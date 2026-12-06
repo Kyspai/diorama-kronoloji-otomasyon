@@ -230,10 +230,10 @@ async function init() {
   // Snap any coastal structures onto safe dry land & register flat monument plateaus FIRST
   prepareTerrainAndSnapStructures(episode);
 
-  // Build World, Architecture & Living Simulations
+  // Build World, Architecture & Living Simulations (await Kenney CC0 GLB siege models!)
   const { waterMesh } = buildTerrainAndWater(scene, episode.terrain);
   const world = buildArchitectureAndEffects(scene, episode);
-  const sims = buildLivingSimulations(scene, episode, world);
+  const sims = await buildLivingSimulations(scene, episode, world);
   const hud = new HudController(episode, brand, lang, timing);
 
   // Reusable colors for smooth lighting interpolation
@@ -414,8 +414,11 @@ async function init() {
     camera.lookAt(lookX, lookY, lookZ);
     camera.updateMatrixWorld();
 
-    // Subtle water shimmer
-    waterMesh.position.y = -0.35 + Math.sin(timeSec * 1.6) * 0.07;
+    // Dynamic water level (supports rising dam/flood disasters like Hasankeyf / Atlantis) + subtle shimmer
+    const wLevelA = curNode.waterLevel ?? -0.35;
+    const wLevelB = nextNode.waterLevel ?? wLevelA;
+    const baseWaterY = lerp(wLevelA, wLevelB, camEase);
+    waterMesh.position.y = baseWaterY + Math.sin(timeSec * 1.6) * 0.07;
 
     // Split-wipe finale (v2 #4) and Outro CTA (v2 #9)
     const inSplitWipe = timeSec >= splitStartSec && timeSec < splitEndSec;
@@ -458,7 +461,7 @@ async function init() {
         atmBlend
       );
       updateWorldForNodeProgress(world, nodeProgress, atm.night);
-      updateLivingSimulations(sims, timeSec, curNode, atm.snow);
+      updateLivingSimulations(sims, timeSec, curNode, atm.snow, nodeProgress);
       renderer.render(scene, camera);
     }
 

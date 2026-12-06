@@ -1,5 +1,21 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { getTerrainHeight, getBosphorusCenterX, terrainHasWater } from './world-builder.js';
+
+async function loadGlbSafe(loader, url) {
+  try {
+    const gltf = await loader.loadAsync(url);
+    gltf.scene.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+    return gltf.scene;
+  } catch {
+    return null;
+  }
+}
 
 function createAncientGalley() {
   const g = new THREE.Group();
@@ -105,7 +121,7 @@ function createModernCargoShip() {
   return g;
 }
 
-export function buildLivingSimulations(scene, episode, world = null) {
+export async function buildLivingSimulations(scene, episode, world = null) {
   const terrainCfg = episode.terrain ?? {};
   const riverAmp = terrainCfg.riverAmplitude ?? 14;
   const riverFreq = terrainCfg.riverFrequency ?? 0.032;
@@ -237,129 +253,218 @@ export function buildLivingSimulations(scene, episode, world = null) {
   }
   simRoot.add(trafficGroup);
 
-  // 5. Realistic Siege Battle: Working Wooden Catapults + Fireball Arcs + Marching Armies & War Banners!
+  // 5. Realistic Siege Battlefield: Kenney CC0 GLB Trebuchets/Catapults/Siege Tower + Wall-Aimed Fireballs + Attackers vs Defenders + Real Breach Charge!
   const siegeGroup = new THREE.Group();
   const sparks = [];
   const catapults = [];
   const battalions = [];
+  const defenderBattalions = [];
   const siegeSmokePuffs = [];
 
-  const targetX = terrainCfg.citadelHill?.x ?? -24;
-  const targetZ = terrainCfg.citadelHill?.z ?? -12;
-  const targetY = Math.max(2.0, getTerrainHeight(targetX, targetZ, terrainCfg));
+  const wallStruct = (episode.structures ?? []).find((s) => s.type === 'city-walls');
+  const wallRadius = wallStruct?.radius ?? 26;
+  const breachAtNode = typeof wallStruct?.breachAtNode === 'number' ? wallStruct.breachAtNode : 99;
+  const targetX = wallStruct?.x ?? (terrainCfg.citadelHill?.x ?? -24);
+  const targetZ = wallStruct?.z ?? (terrainCfg.citadelHill?.z ?? -12);
+
+  // Load real CC0 Kenney 3D Siege Engine GLB models cleanly in parallel
+  const gltfLoader = new GLTFLoader();
+  const [glbTreb, glbCat, glbTower, glbRam] = await Promise.all([
+    loadGlbSafe(gltfLoader, '/engine/assets/kenney/siege-trebuchet.glb'),
+    loadGlbSafe(gltfLoader, '/engine/assets/kenney/siege-catapult.glb'),
+    loadGlbSafe(gltfLoader, '/engine/assets/kenney/siege-tower.glb'),
+    loadGlbSafe(gltfLoader, '/engine/assets/kenney/siege-ram.glb'),
+  ]);
+
+  // Choose guaranteed open dry-land siege camp origin (explicit terrainCfg.siegeOrigin or safe dry offset)
+  let originX = terrainCfg.siegeOrigin?.x ?? (targetX - 46);
+  let originZ = terrainCfg.siegeOrigin?.z ?? (targetZ + 14);
+  if (getTerrainHeight(originX, originZ, terrainCfg) < 1.2) {
+    originX = targetX + 46;
+    originZ = targetZ - 14;
+  }
+  const battleDirX = targetX - originX;
+  const battleDirZ = targetZ - originZ;
+  const battleDist = Math.max(20, Math.hypot(battleDirX, battleDirZ));
+  const dirX = battleDirX / battleDist;
+  const dirZ = battleDirZ / battleDist;
+  const perpX = -dirZ;
+  const perpZ = dirX;
+  const faceAng = Math.atan2(dirX, dirZ);
+
+  // Exact point on the OUTER CITY WALL face (so catapults hit the WALLS, NEVER the inner palace!)
+  const wallHitX = targetX - dirX * wallRadius;
+  const wallHitZ = targetZ - dirZ * wallRadius;
+  const wallHitY = Math.max(2.0, getTerrainHeight(wallHitX, wallHitZ, terrainCfg));
 
   const sparkMat = new THREE.MeshStandardMaterial({
-    color: '#FF9838',
-    emissive: '#FF451A',
-    emissiveIntensity: 3.0,
+    color: '#FFAA33',
+    emissive: '#FF4500',
+    emissiveIntensity: 3.8,
   });
-  const woodMat = new THREE.MeshStandardMaterial({ color: '#6E4A2E', flatShading: true, roughness: 0.9 });
-  const ironMat = new THREE.MeshStandardMaterial({ color: '#3B3F46', flatShading: true, metalness: 0.5, roughness: 0.5 });
-  const armorMat = new THREE.MeshStandardMaterial({ color: '#4A525E', flatShading: true, metalness: 0.45 });
-  const shieldMat = new THREE.MeshStandardMaterial({ color: '#B5382B', flatShading: true });
-  const torchMat = new THREE.MeshStandardMaterial({ color: '#FFD875', emissive: '#FF7722', emissiveIntensity: 2.6 });
-  const attackerBannerMat = new THREE.MeshStandardMaterial({ color: '#C82828', side: THREE.DoubleSide, roughness: 0.65 });
+  const woodMat = new THREE.MeshStandardMaterial({ color: '#7D5332', flatShading: true, roughness: 0.88 });
+  const darkWoodMat = new THREE.MeshStandardMaterial({ color: '#4E331D', flatShading: true, roughness: 0.9 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: '#383D45', flatShading: true, metalness: 0.55, roughness: 0.45 });
+  const tunicMat = new THREE.MeshStandardMaterial({ color: '#B82929', flatShading: true, roughness: 0.72 });
+  const defTunicMat = new THREE.MeshStandardMaterial({ color: '#4B3A8C', flatShading: true, roughness: 0.72 });
+  const defShieldMat = new THREE.MeshStandardMaterial({ color: '#C8D4E2', flatShading: true, metalness: 0.55 });
+  const defBannerMat = new THREE.MeshStandardMaterial({ color: '#6B4E9B', side: THREE.DoubleSide, roughness: 0.6 });
+  const goldTrimMat = new THREE.MeshStandardMaterial({ color: '#E8BC4E', flatShading: true, metalness: 0.55, roughness: 0.35 });
+  const helmMat = new THREE.MeshStandardMaterial({ color: '#F0ECE1', flatShading: true, roughness: 0.65 });
+  const shieldMat = new THREE.MeshStandardMaterial({ color: '#D4A843', flatShading: true, metalness: 0.45 });
+  const torchMat = new THREE.MeshStandardMaterial({ color: '#FFE082', emissive: '#FF7711', emissiveIntensity: 3.2 });
+  const attackerBannerMat = new THREE.MeshStandardMaterial({ color: '#D62828', side: THREE.DoubleSide, roughness: 0.6 });
+  const tentCrimsonMat = new THREE.MeshStandardMaterial({ color: '#9E2626', flatShading: true, roughness: 0.78 });
+  const tentIvoryMat = new THREE.MeshStandardMaterial({ color: '#EFE6D5', flatShading: true, roughness: 0.82 });
 
-  // Place 3 working wooden catapults + 3 marching infantry battalions on dry ground facing the citadel
-  const siegeAngles = [0.25, 0.95, -0.45];
+  // 5a. Imperial Siege Camp Tents (Otağ çadırları) behind the artillery line
+  for (let t = 0; t < 4; t++) {
+    const lat = (t - 1.5) * 11.5;
+    const tx = originX - dirX * 14 + perpX * lat;
+    const tz = originZ - dirZ * 14 + perpZ * lat;
+    const ty = getTerrainHeight(tx, tz, terrainCfg);
+    if (ty < 1.2) continue;
+    const tent = new THREE.Group();
+    const isImperial = t === 1 || t === 2;
+    const r = isImperial ? 3.4 : 2.5;
+    const h = isImperial ? 4.4 : 3.2;
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r, h * 0.48, 8), tentIvoryMat);
+    wall.position.y = h * 0.24;
+    wall.castShadow = true;
+    tent.add(wall);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(r * 1.04, h * 0.68, 8), isImperial ? tentCrimsonMat : tentIvoryMat);
+    roof.position.y = h * 0.48 + h * 0.34;
+    roof.castShadow = true;
+    tent.add(roof);
+    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.42, 6, 6), goldTrimMat);
+    finial.position.y = h * 1.18;
+    tent.add(finial);
+    tent.position.set(tx, ty - 0.15, tz);
+    siegeGroup.add(tent);
+  }
+
+  // 5b. 3 Real Kenney CC0 3D Siege Engines (Trebuchets & Catapults) + Siege Tower + Battering Ram!
   for (let cIdx = 0; cIdx < 3; cIdx++) {
-    const ang = siegeAngles[cIdx];
-    let dist = 48 + cIdx * 7;
-    let cx = targetX + Math.cos(ang) * dist;
-    let cz = targetZ + Math.sin(ang) * dist;
-    // Ensure catapult sits on dry land (flip angle if it hits water)
-    if (getTerrainHeight(cx, cz, terrainCfg) < 1.2) {
-      cx = targetX - Math.cos(ang) * dist;
-      cz = targetZ - Math.sin(ang) * dist;
-    }
+    const lat = (cIdx - 1) * 12.5;
+    const cx = originX + perpX * lat;
+    const cz = originZ + perpZ * lat;
     const cy = Math.max(1.5, getTerrainHeight(cx, cz, terrainCfg));
-    const faceAng = Math.atan2(targetX - cx, targetZ - cz);
 
-    // Build miniature 3D Wooden Catapult (Mancınık)
     const cat = new THREE.Group();
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 3.6), woodMat);
-    frame.position.y = 0.65;
-    frame.castShadow = true;
-    cat.add(frame);
-    for (const wx of [-1.25, 1.25]) {
-      for (const wz of [-1.2, 1.2]) {
-        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.25, 7), ironMat);
-        wheel.rotation.z = Math.PI * 0.5;
-        wheel.position.set(wx, 0.45, wz);
-        cat.add(wheel);
-      }
-    }
-    const crossBar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.45), woodMat);
-    crossBar.position.set(0, 1.4, 0.6);
-    cat.add(crossBar);
+    const srcGlb = cIdx === 1 ? (glbTreb || glbCat) : (glbCat || glbTreb);
+    let armPivot = null;
 
-    const armPivot = new THREE.Group();
-    armPivot.position.set(0, 1.1, -0.2);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 3.8), woodMat);
-    arm.position.set(0, 0.6, -1.5);
-    armPivot.add(arm);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.32, 0.4, 7), ironMat);
-    cup.position.set(0, 0.85, -3.2);
-    armPivot.add(cup);
-    cat.add(armPivot);
+    if (srcGlb) {
+      const model = srcGlb.clone(true);
+      model.scale.setScalar(cIdx === 1 ? 4.2 : 4.6);
+      cat.add(model);
+    } else {
+      const baseFrame = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.1, 7.2), darkWoodMat);
+      baseFrame.position.y = 0.75;
+      cat.add(baseFrame);
+      armPivot = new THREE.Group();
+      armPivot.position.set(0, 4.5, 0);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 9.0), woodMat);
+      armPivot.add(arm);
+      cat.add(armPivot);
+    }
 
     cat.position.set(cx, cy, cz);
     cat.rotation.y = faceAng;
     siegeGroup.add(cat);
     catapults.push({ group: cat, armPivot, phase: cIdx * 0.33, x: cx, y: cy, z: cz });
 
-    // 2 Fireballs per catapult arcing cleanly into the besieged walls
+    // 2 Bright Glowing Fireballs per siege engine aimed STRICTLY AT THE OUTER WALL BREACH!
     for (let f = 0; f < 2; f++) {
-      const spark = new THREE.Mesh(new THREE.SphereGeometry(0.62, 7, 7), sparkMat);
+      const spark = new THREE.Mesh(new THREE.SphereGeometry(1.05, 8, 8), sparkMat);
       siegeGroup.add(spark);
       sparks.push({
         mesh: spark,
         phase: (cIdx * 0.33 + f * 0.5) % 1,
         sx: cx,
-        sy: cy + 3.2,
+        sy: cy + 6.5,
         sz: cz,
-        ex: targetX + (f - 0.5) * 8,
-        ey: targetY + 4.5,
-        ez: targetZ + (cIdx - 1) * 5,
+        ex: wallHitX + perpX * ((cIdx - 1) * 4.5 + (f - 0.5) * 2.5),
+        ey: wallHitY + 3.2,
+        ez: wallHitZ + perpZ * ((cIdx - 1) * 4.5 + (f - 0.5) * 2.5),
       });
     }
+  }
 
-    // Marching Besieging Army Battalion (8 armored soldiers + shields + spears + torches + crimson war banner)
+  // Place a real Kenney 3D Siege Tower & Battering Ram right outside the breach!
+  if (glbTower) {
+    const st = glbTower.clone(true);
+    st.scale.setScalar(4.0);
+    const tx = wallHitX - dirX * 9.5 + perpX * 11;
+    const tz = wallHitZ - dirZ * 9.5 + perpZ * 11;
+    st.position.set(tx, Math.max(1.4, getTerrainHeight(tx, tz, terrainCfg)), tz);
+    st.rotation.y = faceAng;
+    siegeGroup.add(st);
+  }
+  if (glbRam) {
+    const sr = glbRam.clone(true);
+    sr.scale.setScalar(4.2);
+    const rx = wallHitX - dirX * 7.5 - perpX * 9.5;
+    const rz = wallHitZ - dirZ * 7.5 - perpZ * 9.5;
+    sr.position.set(rx, Math.max(1.4, getTerrainHeight(rx, rz, terrainCfg)), rz);
+    sr.rotation.y = faceAng;
+    siegeGroup.add(sr);
+  }
+
+  // Helper to build a crisp heroic-scale soldier (Attacker = Crimson/Gold/White, Defender = Royal Purple/Silver)
+  function buildHeroicSoldier(isDefender) {
+    const soldier = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.85, 7), isDefender ? defTunicMat : tunicMat);
+    body.position.y = 0.95;
+    body.castShadow = true;
+    soldier.add(body);
+    const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.5, 0.32, 7), isDefender ? defShieldMat : goldTrimMat);
+    sash.position.y = 1.05;
+    soldier.add(sash);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 7, 7), isDefender ? ironMat : helmMat);
+    head.position.y = 2.15;
+    head.castShadow = true;
+    soldier.add(head);
+    if (!isDefender) {
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.72, 6), helmMat);
+      cap.position.set(0, 2.55, -0.08);
+      cap.rotation.x = -0.3;
+      soldier.add(cap);
+    }
+    const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 8), isDefender ? defShieldMat : shieldMat);
+    shield.rotation.x = Math.PI * 0.5;
+    shield.position.set(0.42, 1.2, 0.45);
+    soldier.add(shield);
+    const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.8, 5), woodMat);
+    spear.position.set(-0.42, 1.9, 0.25);
+    spear.rotation.x = 0.28;
+    soldier.add(spear);
+    return soldier;
+  }
+
+  // 5c. 4 Attacking Battalions — STOP OUTSIDE INTACT WALLS, CHARGE THROUGH THE BREACH ONCE IT OPENS!
+  for (let bIdx = 0; bIdx < 4; bIdx++) {
+    const lat = (bIdx - 1.5) * 8.2;
     const batGroup = new THREE.Group();
     const soldiers = [];
     for (let s = 0; s < 8; s++) {
       const row = Math.floor(s / 4);
       const col = s % 4;
-      const soldier = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 1.05, 6), armorMat);
-      body.position.y = 0.55;
-      body.castShadow = true;
-      soldier.add(body);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 6), ironMat);
-      head.position.y = 1.25;
-      soldier.add(head);
-      const shield = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.65, 0.12), shieldMat);
-      shield.position.set(0.22, 0.68, 0.28);
-      soldier.add(shield);
-      const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 5), woodMat);
-      spear.position.set(-0.22, 1.15, 0.15);
-      spear.rotation.x = 0.25;
-      soldier.add(spear);
+      const soldier = buildHeroicSoldier(false);
       if (s === 0 || s === 3) {
-        const torch = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), torchMat);
-        torch.position.set(-0.22, 2.2, 0.4);
+        const torch = new THREE.Mesh(new THREE.SphereGeometry(0.28, 6, 6), torchMat);
+        torch.position.set(-0.42, 3.6, 0.72);
         soldier.add(torch);
       }
-      soldier.position.set((col - 1.5) * 1.45, 0, -row * 1.65);
+      soldier.position.set((col - 1.5) * 1.85, 0, -row * 2.1);
       batGroup.add(soldier);
-      soldiers.push({ mesh: soldier, stepPhase: s * 0.8 });
+      soldiers.push({ mesh: soldier, stepPhase: s * 0.85 + bIdx });
     }
-    // Attacking army war banner
-    const bPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 5), woodMat);
-    bPole.position.set(0, 1.8, -0.8);
+    const bPole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 6.2, 6), goldTrimMat);
+    bPole.position.set(0, 3.1, -1.0);
     batGroup.add(bPole);
-    const bCloth = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.1, 4, 2), attackerBannerMat);
-    bCloth.position.set(0.9, 3.1, -0.8);
+    const bCloth = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.0, 5, 2), attackerBannerMat);
+    bCloth.position.set(1.7, 5.1, -1.0);
     batGroup.add(bCloth);
 
     batGroup.rotation.y = faceAng;
@@ -367,29 +472,62 @@ export function buildLivingSimulations(scene, episode, world = null) {
     battalions.push({
       group: batGroup,
       soldiers,
-      startX: cx + Math.cos(ang) * 10,
-      startZ: cz + Math.sin(ang) * 10,
-      endX: targetX + (cx - targetX) * 0.42,
-      endZ: targetZ + (cz - targetZ) * 0.42,
-      phase: cIdx * 0.28,
+      startX: originX + dirX * 7 + perpX * lat,
+      startZ: originZ + dirZ * 7 + perpZ * lat,
+      // Stop safely OUTSIDE intact wall face (zero wall clipping!)
+      wallStopX: wallHitX - dirX * 5.8 + perpX * (lat * 0.65),
+      wallStopZ: wallHitZ - dirZ * 5.8 + perpZ * (lat * 0.65),
+      // Charge STRAIGHT THROUGH the breached gap once wall collapses!
+      breachInX: wallHitX + dirX * 6.5 + perpX * (lat * 0.32),
+      breachInZ: wallHitZ + dirZ * 6.5 + perpZ * (lat * 0.32),
+      phase: bIdx * 0.22,
     });
   }
 
-  // Rising dark battle smoke plumes around besieged citadel
+  // 5d. 3 Defending Enemy Battalions (Royal Purple/Blue Byzantine Defenders holding the breach!)
+  for (let dIdx = 0; dIdx < 3; dIdx++) {
+    const lat = (dIdx - 1) * 7.2;
+    const defGroup = new THREE.Group();
+    const dSoldiers = [];
+    for (let s = 0; s < 6; s++) {
+      const row = Math.floor(s / 3);
+      const col = s % 3;
+      const soldier = buildHeroicSoldier(true);
+      soldier.position.set((col - 1) * 1.85, 0, -row * 2.0);
+      defGroup.add(soldier);
+      dSoldiers.push({ mesh: soldier, stepPhase: s * 0.9 + dIdx });
+    }
+    const dPole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 5.8, 6), defShieldMat);
+    dPole.position.set(0, 2.9, -0.8);
+    defGroup.add(dPole);
+    const dCloth = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.8, 4, 2), defBannerMat);
+    dCloth.position.set(1.5, 4.8, -0.8);
+    defGroup.add(dCloth);
+
+    const dx = wallHitX + dirX * 4.5 + perpX * lat;
+    const dz = wallHitZ + dirZ * 4.5 + perpZ * lat;
+    const dy = Math.max(1.5, getTerrainHeight(dx, dz, terrainCfg));
+    defGroup.position.set(dx, dy, dz);
+    defGroup.rotation.y = faceAng + Math.PI; // Facing OUTWARD against the attackers!
+    siegeGroup.add(defGroup);
+    defenderBattalions.push({ group: defGroup, soldiers: dSoldiers, baseX: dx, baseY: dy, baseZ: dz });
+  }
+
+  // Rising dark battle smoke plumes right at the breached outer wall!
   for (let i = 0; i < 6; i++) {
     const sMat = new THREE.MeshStandardMaterial({
       color: '#3A2C28',
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.48,
       flatShading: true,
     });
-    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 0), sMat);
+    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(1.9, 0), sMat);
     siegeGroup.add(puff);
     siegeSmokePuffs.push({
       mesh: puff,
       mat: sMat,
-      ox: (i - 2.5) * 4.5,
-      oz: ((i % 3) - 1) * 4.5,
+      ox: perpX * ((i - 2.5) * 4.2),
+      oz: perpZ * ((i - 2.5) * 4.2),
       phase: i / 6,
     });
   }
@@ -505,7 +643,7 @@ export function buildLivingSimulations(scene, episode, world = null) {
   const cloudMat = new THREE.MeshStandardMaterial({
     color: '#F5F1E8',
     transparent: true,
-    opacity: 0.34,
+    opacity: 0.22,
     depthWrite: false,
     flatShading: true,
     roughness: 1.0,
@@ -521,13 +659,65 @@ export function buildLivingSimulations(scene, episode, world = null) {
       cluster.add(puff);
     }
     const baseAng = (c / 10) * Math.PI * 2;
-    const radius = 115 + (c % 3) * 26;
-    const alt = 48 + (c % 3) * 6;
+    const radius = 140 + (c % 3) * 28;
+    const alt = 68 + (c % 3) * 7;
     cluster.position.set(Math.cos(baseAng) * radius, alt, Math.sin(baseAng) * radius);
     cloudGroup.add(cluster);
     clouds.push({ mesh: cluster, baseAng, radius, alt, speed: 0.012 + (c % 3) * 0.004 });
   }
   simRoot.add(cloudGroup);
+
+  // 11. Volcanic Eruption Simulation (Vesuvius / Pompeii: glowing lava crater + towering ash column + falling lava bombs)
+  const volcanoGroup = new THREE.Group();
+  const volcanoPuffs = [];
+  const lavaBombs = [];
+  const vHillX = terrainCfg.volcanoPos?.x ?? (terrainCfg.citadelHill?.x ?? -68);
+  const vHillZ = terrainCfg.volcanoPos?.z ?? (terrainCfg.citadelHill?.z ?? -58);
+  const vHillY = Math.max(8.0, getTerrainHeight(vHillX, vHillZ, terrainCfg));
+
+  const lavaGlowMat = new THREE.MeshStandardMaterial({
+    color: '#FF5A1F',
+    emissive: '#FF3300',
+    emissiveIntensity: 3.4,
+    flatShading: true,
+  });
+  const craterGlow = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 8.2, 2.4, 10), lavaGlowMat);
+  craterGlow.position.set(vHillX, vHillY + 0.6, vHillZ);
+  volcanoGroup.add(craterGlow);
+
+  for (let i = 0; i < 14; i++) {
+    const ashMat = new THREE.MeshStandardMaterial({
+      color: i < 4 ? '#52342A' : '#2E2B2A',
+      emissive: i < 4 ? '#AA2E10' : '#000000',
+      emissiveIntensity: i < 4 ? 0.55 : 0,
+      transparent: true,
+      opacity: 0.72,
+      flatShading: true,
+    });
+    const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(3.0, 1), ashMat);
+    volcanoGroup.add(puff);
+    volcanoPuffs.push({
+      mesh: puff,
+      mat: ashMat,
+      phase: i / 14,
+      spreadAng: (i / 14) * Math.PI * 2,
+    });
+  }
+
+  for (let i = 0; i < 12; i++) {
+    const bomb = new THREE.Mesh(new THREE.SphereGeometry(0.68, 6, 6), lavaGlowMat);
+    volcanoGroup.add(bomb);
+    const a = (i / 12) * Math.PI * 2 + 0.3;
+    const dist = 28 + (i % 4) * 18;
+    lavaBombs.push({
+      mesh: bomb,
+      phase: (i * 0.23) % 1,
+      ex: vHillX + Math.cos(a) * dist,
+      ez: vHillZ + Math.sin(a) * dist,
+    });
+  }
+  volcanoGroup.visible = false;
+  simRoot.add(volcanoGroup);
 
   const roadPaths = world?.roadPaths || [];
 
@@ -554,10 +744,12 @@ export function buildLivingSimulations(scene, episode, world = null) {
     sparks,
     catapults,
     battalions,
+    defenderBattalions,
+    breachAtNode,
     siegeSmokePuffs,
-    siegeTargetX: targetX,
-    siegeTargetY: targetY,
-    siegeTargetZ: targetZ,
+    siegeTargetX: wallHitX,
+    siegeTargetY: wallHitY,
+    siegeTargetZ: wallHitZ,
     flagGroup,
     flagMesh,
     flagMat,
@@ -571,11 +763,17 @@ export function buildLivingSimulations(scene, episode, world = null) {
     smokePuffs,
     cloudGroup,
     clouds,
+    volcanoGroup,
+    volcanoPuffs,
+    lavaBombs,
+    vHillX,
+    vHillY,
+    vHillZ,
     roadPaths,
   };
 }
 
-export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount) {
+export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount, nodeProgress = 0) {
   const activeSet = new Set(activeNode?.simulations ?? []);
   const eraSfx = activeNode?.sfx ?? 'ancient';
 
@@ -698,55 +896,75 @@ export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount) {
     }
   }
 
-  // 5. Realistic Siege Battle: Working Catapults, Fireball Arcs, Marching Armies & Battle Smoke
+  // 5. Realistic Siege Battle: Kenney GLB Catapults/Trebuchets -> Outer Wall, Attackers vs Defenders & Real Breach Charge!
   const showSiege = activeSet.has('siege-cannon-sparks');
   sims.siegeGroup.visible = showSiege;
   if (showSiege) {
-    // Animate catapult swinging throwing arms
+    const isBreached = nodeProgress >= (sims.breachAtNode ?? 99);
+
+    // Subtle firing recoil on GLB siege engines (or swinging arm on fallback)
     for (const cat of sims.catapults || []) {
       const cycle = (timeSec * 0.58 + cat.phase) % 1;
-      // Pull back smoothly 0..0.75, then snap forward 0.75..0.88 to launch!
-      const armAngle = cycle < 0.75
-        ? -0.2 - (cycle / 0.75) * 0.65
-        : cycle < 0.88
-          ? -0.85 + ((cycle - 0.75) / 0.13) * 1.45
-          : 0.6 - ((cycle - 0.88) / 0.12) * 0.8;
-      cat.armPivot.rotation.x = armAngle;
+      if (cat.armPivot) {
+        const armAngle = cycle < 0.75
+          ? -0.2 - (cycle / 0.75) * 0.65
+          : cycle < 0.88
+            ? -0.85 + ((cycle - 0.75) / 0.13) * 1.45
+            : 0.6 - ((cycle - 0.88) / 0.12) * 0.8;
+        cat.armPivot.rotation.x = armAngle;
+      } else {
+        const recoil = cycle > 0.78 && cycle < 0.92 ? Math.sin(((cycle - 0.78) / 0.14) * Math.PI) * 0.12 : 0;
+        cat.group.rotation.x = -recoil;
+      }
     }
 
-    // Parabolic fireball arcs from catapults to citadel walls
+    // Parabolic fireball arcs aimed STRICTLY AT THE OUTER WALL!
     for (const sp of sims.sparks) {
       const u = (timeSec * 0.58 + sp.phase) % 1;
       const x = sp.sx + (sp.ex - sp.sx) * u;
       const z = sp.sz + (sp.ez - sp.sz) * u;
       const baseH = sp.sy + (sp.ey - sp.sy) * u;
-      const y = baseH + Math.sin(u * Math.PI) * 20;
+      const y = baseH + Math.sin(u * Math.PI) * 18;
       sp.mesh.position.set(x, y, z);
       sp.mesh.scale.setScalar(0.75 + Math.sin(u * Math.PI) * 0.95);
     }
 
-    // Marching infantry battalions advancing steadily toward the walls
+    // Attacking battalions: STOP OUTSIDE intact walls (zero clipping!), CHARGE THROUGH THE BREACH once opened!
     for (const bat of sims.battalions || []) {
-      const adv = (timeSec * 0.09 + bat.phase) % 1;
-      const bx = bat.startX + (bat.endX - bat.startX) * adv;
-      const bz = bat.startZ + (bat.endZ - bat.startZ) * adv;
+      let bx, bz;
+      if (!isBreached) {
+        const adv = Math.min(1, ((timeSec * 0.11 + bat.phase) % 1) * 1.15);
+        bx = bat.startX + (bat.wallStopX - bat.startX) * adv;
+        bz = bat.startZ + (bat.wallStopZ - bat.startZ) * adv;
+      } else {
+        const chargeT = Math.min(1, (nodeProgress - (sims.breachAtNode ?? 4)) / 0.75);
+        bx = bat.wallStopX + (bat.breachInX - bat.wallStopX) * chargeT;
+        bz = bat.wallStopZ + (bat.breachInZ - bat.wallStopZ) * chargeT;
+      }
       const by = Math.max(1.2, getTerrainHeight(bx, bz, sims.terrainCfg));
       bat.group.position.set(bx, by, bz);
       for (const s of bat.soldiers) {
-        s.mesh.position.y = Math.abs(Math.sin(timeSec * 8.5 + s.stepPhase)) * 0.24;
+        s.mesh.position.y = Math.abs(Math.sin(timeSec * 9.0 + s.stepPhase)) * 0.28;
       }
     }
 
-    // Battle smoke plumes rising around besieged citadel
+    // Defending Byzantine battalions clashing inside/behind the breach
+    for (const def of sims.defenderBattalions || []) {
+      for (const s of def.soldiers) {
+        s.mesh.position.y = Math.abs(Math.sin(timeSec * 7.8 + s.stepPhase)) * 0.22;
+      }
+    }
+
+    // Battle smoke plumes rising directly from the breached outer wall!
     for (const p of sims.siegeSmokePuffs || []) {
       const life = (timeSec * 0.34 + p.phase) % 1;
       p.mesh.position.set(
-        sims.siegeTargetX + p.ox + Math.sin(life * 4 + p.phase * 6) * 2.2,
-        sims.siegeTargetY + 3.5 + life * 16.0,
-        sims.siegeTargetZ + p.oz + life * 3.0
+        sims.siegeTargetX + p.ox + Math.sin(life * 4 + p.phase * 6) * 2.0,
+        sims.siegeTargetY + 3.2 + life * 16.0,
+        sims.siegeTargetZ + p.oz + life * 2.5
       );
-      p.mesh.scale.setScalar(0.8 + life * 2.4);
-      p.mat.opacity = Math.sin(life * Math.PI) * 0.44;
+      p.mesh.scale.setScalar(0.85 + life * 2.5);
+      p.mat.opacity = Math.sin(life * Math.PI) * 0.48;
     }
   }
 
@@ -815,6 +1033,33 @@ export function updateLivingSimulations(sims, timeSec, activeNode, snowAmount) {
       for (const c of sims.clouds || []) {
         const a = c.baseAng + timeSec * c.speed;
         c.mesh.position.set(Math.cos(a) * c.radius, c.alt + Math.sin(timeSec * 0.4 + c.baseAng) * 0.8, Math.sin(a) * c.radius);
+      }
+    }
+  }
+
+  // 11. Volcanic Eruption (Vesuvius / Pompeii: rising Plinian ash column + glowing lava bombs)
+  const showVolcano = activeSet.has('volcano-eruption');
+  if (sims.volcanoGroup) {
+    sims.volcanoGroup.visible = showVolcano;
+    if (showVolcano) {
+      for (const p of sims.volcanoPuffs || []) {
+        const life = (timeSec * 0.28 + p.phase) % 1;
+        const spread = life * life * 26;
+        p.mesh.position.set(
+          sims.vHillX + Math.cos(p.spreadAng + timeSec * 0.2) * spread + life * 10,
+          sims.vHillY + 2 + life * 48,
+          sims.vHillZ + Math.sin(p.spreadAng + timeSec * 0.2) * spread + life * 8
+        );
+        p.mesh.scale.setScalar(0.9 + life * 3.8);
+        p.mat.opacity = Math.sin(life * Math.PI) * 0.78;
+      }
+      for (const b of sims.lavaBombs || []) {
+        const u = (timeSec * 0.65 + b.phase) % 1;
+        const x = sims.vHillX + (b.ex - sims.vHillX) * u;
+        const z = sims.vHillZ + (b.ez - sims.vHillZ) * u;
+        const y = sims.vHillY + 3 + Math.sin(u * Math.PI) * 28 - u * 16;
+        b.mesh.position.set(x, Math.max(1.5, y), z);
+        b.mesh.scale.setScalar(0.65 + Math.sin(u * Math.PI) * 0.9);
       }
     }
   }
