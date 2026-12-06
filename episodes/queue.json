@@ -335,6 +335,37 @@
         "shorts",
         "reels"
       ]
+    },
+    {
+      "slug": "pompeii-79",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "pompeii",
+        "vezuv",
+        "roma",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "fetih-1453",
+      "lang": "tr",
+      "status": "pending",
+      "tags": [
+        "istanbul",
+        "1453",
+        "fatihsultanmehmet",
+        "osmanli",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
     }
   ]
 }
