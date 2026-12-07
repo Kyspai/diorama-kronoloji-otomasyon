@@ -1,0 +1,526 @@
+{
+  "slug": "safranbolu-3000",
+  "seed": 3000,
+  "cityName": {
+    "tr": "SAFRANBOLU",
+    "en": "SAFRANBOLU"
+  },
+  "spanLabel": {
+    "tr": "3.000 YIL",
+    "en": "3,000 YEARS"
+  },
+  "title": {
+    "tr": "Zamanın Dokunmaya Kıyamadığı Taş Şehir",
+    "en": "The Stone City Time Refused to Touch"
+  },
+  "openingHook": {
+    "tr": "Tek çivi çakılmadan ayakta kalan bin yıllık konaklar.",
+    "en": "A thousand-year-old mansions standing without a single nail."
+  },
+  "commentPoll": {
+    "tr": "Sence Safranbolu'nun en büyüleyici yapısı hangisi: Kaya mezarları mı, konaklar mı? 👇",
+    "en": "Which structure in Safranbolu mesmerizes you most: Rock tombs or mansions? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Safranbolulu arkadaşına gönder",
+    "en": "Send this to a friend from Safranbolu"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Binlerce yıldır kervanların uğrak yeri olan bu vadi, ilk günkü ihtişamıyla dönmeye devam ediyor.",
+    "en": "This valley, a caravan hub for millennia, continues to spin with its original splendor."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "blacksea-lush",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -20,
+      "z": -30
+    }
+  },
+  "structures": [
+    {
+      "id": "tomb_1",
+      "type": "ancient-citadel",
+      "x": -80,
+      "z": -70,
+      "bornAtNode": 0
+    },
+    {
+      "id": "tomb_2",
+      "type": "sandstone-cluster",
+      "x": -60,
+      "z": -80,
+      "bornAtNode": 0
+    },
+    {
+      "id": "caravanserai_1",
+      "type": "stone-bridge",
+      "x": -10,
+      "z": 10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "caravanserai_2",
+      "type": "ancient-citadel",
+      "x": 20,
+      "z": 20,
+      "bornAtNode": 2
+    },
+    {
+      "id": "mosque_historic",
+      "type": "dome-monument",
+      "x": 0,
+      "z": -10,
+      "bornAtNode": 3
+    },
+    {
+      "id": "minaret_1",
+      "type": "minaret-spire",
+      "x": 10,
+      "z": -15,
+      "bornAtNode": 3
+    },
+    {
+      "id": "mansion_1",
+      "type": "grid-quarter",
+      "x": -40,
+      "z": 40,
+      "bornAtNode": 4
+    },
+    {
+      "id": "mansion_2",
+      "type": "grid-quarter",
+      "x": -30,
+      "z": 60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "mansion_3",
+      "type": "grid-quarter",
+      "x": 40,
+      "z": 50,
+      "bornAtNode": 5
+    },
+    {
+      "id": "mansion_4",
+      "type": "grid-quarter",
+      "x": 50,
+      "z": 70,
+      "bornAtNode": 5
+    },
+    {
+      "id": "clock_tower",
+      "type": "clock-tower",
+      "x": -20,
+      "z": -30,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern_hub",
+      "type": "modern-district",
+      "x": 90,
+      "z": -90,
+      "bornAtNode": 7
+    },
+    {
+      "id": "nature_grove1",
+      "type": "forest-grove",
+      "x": -100,
+      "z": 90,
+      "bornAtNode": 0
+    },
+    {
+      "id": "nature_grove2",
+      "type": "forest-grove",
+      "x": 100,
+      "z": 100,
+      "bornAtNode": 0
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Kaya Mezarları",
+        "en": "Rock Tombs"
+      },
+      "x": -70,
+      "z": -75,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Cinci Hanı",
+        "en": "Cinci Caravanserai"
+      },
+      "x": 15,
+      "z": 15,
+      "yOffset": 18,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Tarihi Çarşı",
+        "en": "Historic Bazaar"
+      },
+      "x": 0,
+      "z": -5,
+      "yOffset": 15,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Safranbolu Konakları",
+        "en": "Safranbolu Mansions"
+      },
+      "x": -35,
+      "z": 50,
+      "yOffset": 20,
+      "bornAtNode": 4
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÖ 1000",
+        "en": "1000 BC"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MÖ 1000",
+        "en": "1000 BC"
+      },
+      "title": {
+        "tr": "PAFLAGONYA KAYA MEZARLARI",
+        "en": "PAPHLAGONIAN ROCK TOMBS"
+      },
+      "subtitle": {
+        "tr": "Dağların Kalbine Oyulan İlk Medeniyetler",
+        "en": "First Civilizations Carved into Mountains"
+      },
+      "narration": {
+        "tr": "Paflagonya döneminde sarp kayalıklara oyulan anıtsal mezarlar vadinin kaderini mühürledi.",
+        "en": "Monumental tombs carved into steep cliffs during the Paphlagonian era sealed the valley's destiny."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Bu kaya mezarlarının bazıları Hellenistik döneme kadar gizli sığınak olarak kullanıldı.",
+        "en": "Some of these rock tombs were used as secret shelters until the Hellenistic period."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          -70,
+          6,
+          -75
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 395",
+        "en": "395 AD"
+      },
+      "flagColor": "#4A6B82",
+      "year": {
+        "tr": "MS 395",
+        "en": "395 AD"
+      },
+      "title": {
+        "tr": "BİZANS DÖNEMİ",
+        "en": "BYZANTINE ERA"
+      },
+      "subtitle": {
+        "tr": "Doğu Roma'nın Güvenli Geçiş Noktası",
+        "en": "Eastern Rome's Secure Transit Point"
+      },
+      "narration": {
+        "tr": "Bizans idaresinde dağ yollarının kesiştiği bu stratejik nokta askeri bir karakola dönüştü.",
+        "en": "Under Byzantine rule, this strategic intersection of mountain roads turned into a military outpost."
+      },
+      "population": 900,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          8,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "13. YÜZYIL",
+        "en": "13TH CENTURY"
+      },
+      "flagColor": "#A15C3C",
+      "year": {
+        "tr": "1220",
+        "en": "1220"
+      },
+      "title": {
+        "tr": "İPEK YOLU'NUN KAVŞAĞI",
+        "en": "SILK ROAD CROSSROADS"
+      },
+      "subtitle": {
+        "tr": "Tüccarların ve Kervanların Yeni Durağı",
+        "en": "New Stop for Merchants and Caravans"
+      },
+      "narration": {
+        "tr": "Selçuklu akınlarıyla Türk yurduna dönüşen vadi, İpek Yolu kervanlarıyla canlandı.",
+        "en": "Turning into Turkish territory with Seljuk raids, the valley thrived with Silk Road caravans."
+      },
+      "population": 2500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 40,
+        "lookAt": [
+          15,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "14. YÜZYIL",
+        "en": "14TH CENTURY"
+      },
+      "flagColor": "#3C7852",
+      "year": {
+        "tr": "1390",
+        "en": "1390"
+      },
+      "title": {
+        "tr": "OSMANLI'YA GEÇİŞ",
+        "en": "TRANSITION TO OTTOMANS"
+      },
+      "subtitle": {
+        "tr": "Yıldırım Bayezid İle Gelen Birlik",
+        "en": "Unity Brought by Bayezid I"
+      },
+      "narration": {
+        "tr": "Osmanlı topraklarına katılan şehir, kısa sürede önemli bir idari ve ticaret merkezine evrildi.",
+        "en": "Incorporated into Ottoman lands, the city quickly evolved into a major administrative and trade hub."
+      },
+      "population": 5000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 75,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          12,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "17. YÜZYIL",
+        "en": "17TH CENTURY"
+      },
+      "flagColor": "#8C6239",
+      "year": {
+        "tr": "1645",
+        "en": "1645"
+      },
+      "title": {
+        "tr": "CİNCİ HANI İLE ALTIN ÇAĞ",
+        "en": "GOLDEN AGE WITH CINCI HAN"
+      },
+      "subtitle": {
+        "tr": "Dev Kervansaraylar ve Ticaretin Kalbi",
+        "en": "Giant Caravanserais and the Heart of Trade"
+      },
+      "narration": {
+        "tr": "Kazasker Cinci Hoca'nın yaptırdığı dev kervansaray, şehre büyük bir ekonomik refah getirdi.",
+        "en": "The giant caravanserai built by Cinci Hoca brought immense economic prosperity to the city."
+      },
+      "population": 12000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Cinci Hanı'nın 300'den fazla odası, dönemin en büyük otel kompleksiydi.",
+        "en": "Cinci Caravanserai's over 300 rooms made it the largest hotel complex of its era."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 90,
+        "pitchDeg": 35,
+        "lookAt": [
+          15,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "18. - 19. YÜZYIL",
+        "en": "18TH - 19TH CENTURY"
+      },
+      "flagColor": "#D4AF37",
+      "year": {
+        "tr": "1850",
+        "en": "1850"
+      },
+      "title": {
+        "tr": "BEYAZ CUMBALI KONAKLAR",
+        "en": "WHITE BAY MANSIONS"
+      },
+      "subtitle": {
+        "tr": "Hiçbir Konağın Diğerinin Gölgesini Kesmediği Mimari",
+        "en": "Architecture Where No Mansion Blocks Another's Shadow"
+      },
+      "narration": {
+        "tr": "Güneşi ve manzarayı paylaşan efsanevi ahşap konaklar, Türk mimarisinin başyapıtı oldu.",
+        "en": "Legendary wooden mansions sharing the sun and view became the masterpiece of Turkish architecture."
+      },
+      "population": 20000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 42,
+        "lookAt": [
+          -35,
+          15,
+          50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "20. YÜZYIL",
+        "en": "20TH CENTURY"
+      },
+      "flagColor": "#B22222",
+      "year": {
+        "tr": "1901",
+        "en": "1901"
+      },
+      "title": {
+        "tr": "TARİHİ SAAT KULESİ",
+        "en": "HISTORIC CLOCK TOWER"
+      },
+      "subtitle": {
+        "tr": "Anadolu'nun Ayakta Kalan Nadir Saatleri",
+        "en": "One of Anatolia's Few Surviving Clocks"
+      },
+      "narration": {
+        "tr": "Tepe üzerine kurulan saat kulesi, tüm vadiye zamanı ve değişimi hatırlatmaya başladı.",
+        "en": "Built atop the hill, the clock tower began reminding the entire valley of time and change."
+      },
+      "population": 15000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 150,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          18,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "flagColor": "#1E3F66",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "UNESCO DÜNYA MİRASI",
+        "en": "UNESCO WORLD HERITAGE"
+      },
+      "subtitle": {
+        "tr": "Zamanı Durduran Açık Hava Müzesi",
+        "en": "Open-Air Museum Stopping Time"
+      },
+      "narration": {
+        "tr": "Dünyanın koruma altına aldığı bu eşsiz açık hava müzesi, bin yıllık ruhunu bugüne taşıyor.",
+        "en": "This unique open-air museum protected by the world carries its thousand-year spirit to today."
+      },
+      "population": 25000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 200,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          25,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

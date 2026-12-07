@@ -357,12 +357,29 @@
     {
       "slug": "fetih-1453",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "tags": [
         "istanbul",
         "1453",
         "fatihsultanmehmet",
         "osmanli",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/wCHgZVG2CuI",
+      "instagramId": "17991661599088128",
+      "publishedAt": "2026-12-07T09:09:58.285Z"
+    },
+    {
+      "slug": "safranbolu-3000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-07T09:15:31.316Z",
+      "tags": [
+        "safranbolu",
         "tarih",
         "katmantarih",
         "3ddiorama",
