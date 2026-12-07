@@ -1,0 +1,49 @@
+name: Katman Tarih — Autonomous Healthcheck & Self-Healing Hotfix Guard
+
+on:
+  schedule:
+    # Her 6 saatte bir canlı YouTube + Instagram kontrolü yapar; eksik/partial/gecikmiş yayın varsa otomatik kurtarır.
+    - cron: '30 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  healthcheck-and-auto-heal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install npm dependencies
+        run: npm install --ignore-scripts
+
+      - name: Run Live YouTube + Instagram Audit & Auto-Hotfix Guard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node publish/healthcheck-and-heal.mjs
+
+      - name: Commit any reconciled queue or auto-refilled episodes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet episodes/ || [ -n "$(git ls-files --others --exclude-standard episodes/)" ]; then
+            git add episodes/
+            git commit -m "chore(healthcheck): reconciled publish queue & auto-healed state [skip ci]"
+            git push
+          fi

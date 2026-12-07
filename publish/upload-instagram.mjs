@@ -127,7 +127,90 @@ async function tryDirectResumableUpload({ igUserId, igToken, igVideoPath, captio
   }
 }
 
+async function resolveGitHubToken() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN.trim();
+  if (process.env.GH_TOKEN) return process.env.GH_TOKEN.trim();
+  try {
+    const r = spawnSync('gh', ['auth', 'token'], { encoding: 'utf-8' });
+    if (r.status === 0 && r.stdout?.trim()) return r.stdout.trim();
+  } catch {}
+  return null;
+}
+
+async function uploadToGitHubReleaseCdn(igVideoPath) {
+  const ghToken = await resolveGitHubToken();
+  if (!ghToken) {
+    return { ok: false, reason: 'GITHUB_TOKEN bulunamadı' };
+  }
+  const repo = process.env.GITHUB_REPOSITORY || 'Kyspai/diorama-kronoloji-otomasyon';
+  const headers = {
+    Authorization: `Bearer ${ghToken}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  try {
+    // Ensure rolling 'ig-staging' release exists on our Public repo
+    let relRes = await fetchRetry(`https://api.github.com/repos/${repo}/releases/tags/ig-staging`, { headers });
+    let release;
+    if (relRes.status === 404) {
+      const cr = await fetchRetry(`https://api.github.com/repos/${repo}/releases`, {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tag_name: 'ig-staging',
+          name: 'Instagram Reels Staging CDN',
+          body: 'Ephemeral staging release for Meta Reels ingestion (assets auto-deleted after publish).',
+          prerelease: true,
+        }),
+      });
+      release = await cr.json();
+      if (!cr.ok || !release.id) {
+        return { ok: false, reason: `GitHub release oluşturulamadı (${cr.status}): ${JSON.stringify(release).slice(0, 180)}` };
+      }
+    } else {
+      release = await relRes.json();
+      if (!relRes.ok || !release.id) {
+        return { ok: false, reason: `GitHub release okunamadı (${relRes.status})` };
+      }
+    }
+
+    const bytes = fs.readFileSync(igVideoPath);
+    const safeName = `ig-${Date.now()}-${path.basename(igVideoPath).replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+    const upUrl = `https://uploads.github.com/repos/${repo}/releases/${release.id}/assets?name=${encodeURIComponent(safeName)}`;
+    const upRes = await fetchRetry(upUrl, {
+      method: 'POST',
+      headers: {
+        ...headers,
+        'Content-Type': 'video/mp4',
+        'Content-Length': String(bytes.length),
+      },
+      body: bytes,
+    });
+    const asset = await upRes.json();
+    if (!upRes.ok || !asset.browser_download_url) {
+      return { ok: false, reason: `GitHub asset yükleme hatası (${upRes.status}): ${JSON.stringify(asset).slice(0, 180)}` };
+    }
+
+    const cleanup = async () => {
+      try {
+        await fetch(`https://api.github.com/repos/${repo}/releases/assets/${asset.id}`, {
+          method: 'DELETE',
+          headers,
+        });
+      } catch {}
+    };
+
+    return { ok: true, url: asset.browser_download_url, cleanup };
+  } catch (err) {
+    return { ok: false, reason: `GitHub CDN hatası: ${err.message}` };
+  }
+}
+
 async function uploadToHostProvider(igVideoPath, provider) {
+  if (provider === 'github-cdn') {
+    return uploadToGitHubReleaseCdn(igVideoPath);
+  }
   const bytes = fs.readFileSync(igVideoPath);
   const filename = path.basename(igVideoPath);
 
@@ -217,7 +300,7 @@ async function tryHostedVideoUrlUpload({ igUserId, igToken, igVideoPath, caption
       return { ok: false, reason: `Instagram video_url container hatası (${hostRes.url}): ${JSON.stringify(createData)}` };
     }
 
-    return { ok: true, creationId: createData.id, mediaUrl: hostRes.url };
+    return { ok: true, creationId: createData.id, mediaUrl: hostRes.url, cleanup: hostRes.cleanup };
   } catch (err) {
     return { ok: false, reason: `Instagram video_url ağ hatası: ${err.cause?.code || err.message}` };
   }
@@ -273,13 +356,18 @@ export async function uploadToInstagramReels({ videoPath, caption, firstComment 
 
     const strategies = [
       {
-        name: 'video_url (uguu.se)',
+        name: 'video_url (GitHub Release CDN)',
         maxWaitSec: 210,
+        run: () => tryHostedVideoUrlUpload({ igUserId, igToken, igVideoPath, caption, provider: 'github-cdn', thumbOffsetMs }),
+      },
+      {
+        name: 'video_url (uguu.se)',
+        maxWaitSec: 180,
         run: () => tryHostedVideoUrlUpload({ igUserId, igToken, igVideoPath, caption, provider: 'uguu', thumbOffsetMs }),
       },
       {
         name: 'video_url (litterbox)',
-        maxWaitSec: 210,
+        maxWaitSec: 180,
         run: () => tryHostedVideoUrlUpload({ igUserId, igToken, igVideoPath, caption, provider: 'litterbox', thumbOffsetMs }),
       },
       {
@@ -295,71 +383,77 @@ export async function uploadToInstagramReels({ videoPath, caption, firstComment 
     ];
 
     let readyCreation = null;
+    const cleanups = [];
     let lastError = 'Instagram yükleme stratejisi başarısız';
 
-    for (const strat of strategies) {
-      const upRes = await strat.run();
-      if (!upRes.ok) {
-        lastError = `${strat.name}: ${upRes.reason}`;
-        console.warn(`[Instagram] ${lastError} -> sonraki yöntem deneniyor...`);
-        continue;
-      }
-
-      console.log(`[Instagram] ${strat.name} container (${upRes.creationId}) işleniyor...`);
-      const waitRes = await waitForContainerReady({
-        creationId: upRes.creationId,
-        igToken,
-        maxWaitSec: strat.maxWaitSec,
-      });
-      if (waitRes.ok) {
-        readyCreation = upRes;
-        break;
-      }
-      lastError = `${strat.name}: ${waitRes.reason}`;
-      console.warn(`[Instagram] ${lastError} -> sonraki yöntem deneniyor...`);
-    }
-
-    if (!readyCreation) {
-      return { ok: false, reason: lastError };
-    }
-
-    const pubRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media_publish`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        creation_id: readyCreation.creationId,
-        access_token: igToken,
-      }),
-    });
-    const pubData = await pubRes.json();
-    if (!pubData.id) {
-      return { ok: false, reason: `Instagram yayınlama hatası: ${JSON.stringify(pubData)}` };
-    }
-
-    // Automatically post engaging binary-choice first comment to kickstart comments
-    if (firstComment && firstComment.trim()) {
-      try {
-        await new Promise((r) => setTimeout(r, 3000));
-        const cRes = await fetchRetry(`https://graph.facebook.com/v21.0/${pubData.id}/comments`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: firstComment.trim(),
-            access_token: igToken,
-          }),
-        });
-        const cData = await cRes.json();
-        if (cData.id) {
-          console.log(`[Instagram] ✓ Otomatik ilk yorum atıldı (id=${cData.id})`);
-        } else {
-          console.warn(`[Instagram] İlk yorum atlanıyor: ${JSON.stringify(cData).slice(0, 140)}`);
+    try {
+      for (const strat of strategies) {
+        const upRes = await strat.run();
+        if (upRes.cleanup) cleanups.push(upRes.cleanup);
+        if (!upRes.ok) {
+          lastError = `${strat.name}: ${upRes.reason}`;
+          console.warn(`[Instagram] ${lastError} -> sonraki yöntem deneniyor...`);
+          continue;
         }
-      } catch (err) {
-        console.warn(`[Instagram] İlk yorum hatası (yayın etkilenmedi): ${err.message}`);
-      }
-    }
 
-    return { ok: true, id: pubData.id, ...(readyCreation.mediaUrl ? { mediaUrl: readyCreation.mediaUrl } : {}) };
+        console.log(`[Instagram] ${strat.name} container (${upRes.creationId}) işleniyor...`);
+        const waitRes = await waitForContainerReady({
+          creationId: upRes.creationId,
+          igToken,
+          maxWaitSec: strat.maxWaitSec,
+        });
+        if (waitRes.ok) {
+          readyCreation = upRes;
+          break;
+        }
+        lastError = `${strat.name}: ${waitRes.reason}`;
+        console.warn(`[Instagram] ${lastError} -> sonraki yöntem deneniyor...`);
+      }
+
+      if (!readyCreation) {
+        return { ok: false, reason: lastError };
+      }
+
+      const pubRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media_publish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          creation_id: readyCreation.creationId,
+          access_token: igToken,
+        }),
+      });
+      const pubData = await pubRes.json();
+      if (!pubData.id) {
+        return { ok: false, reason: `Instagram yayınlama hatası: ${JSON.stringify(pubData)}` };
+      }
+
+      // Automatically post engaging binary-choice first comment to kickstart comments
+      if (firstComment && firstComment.trim()) {
+        try {
+          await new Promise((r) => setTimeout(r, 3000));
+          const cRes = await fetchRetry(`https://graph.facebook.com/v21.0/${pubData.id}/comments`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: firstComment.trim(),
+              access_token: igToken,
+            }),
+          });
+          const cData = await cRes.json();
+          if (cData.id) {
+            console.log(`[Instagram] ✓ Otomatik ilk yorum atıldı (id=${cData.id})`);
+          } else {
+            console.warn(`[Instagram] İlk yorum atlanıyor: ${JSON.stringify(cData).slice(0, 140)}`);
+          }
+        } catch (err) {
+          console.warn(`[Instagram] İlk yorum hatası (yayın etkilenmedi): ${err.message}`);
+        }
+      }
+
+      return { ok: true, id: pubData.id, ...(readyCreation.mediaUrl ? { mediaUrl: readyCreation.mediaUrl } : {}) };
+    } finally {
+      for (const fn of cleanups) await fn();
+    }
   } finally {
     if (fs.existsSync(igVideoPath)) {
       fs.unlinkSync(igVideoPath);
