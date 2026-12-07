@@ -410,7 +410,7 @@
     {
       "slug": "hattusa-3700",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-07T13:57:45.741Z",
       "tags": [
         "hattusa",
@@ -419,7 +419,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/PlXakvFCKIo",
+      "instagramId": "17906351232371601",
+      "publishedAt": "2026-12-07T20:05:37.749Z"
     },
     {
       "slug": "pamukkale-2200",
@@ -428,6 +431,20 @@
       "generatedAt": "2026-12-07T16:15:59.616Z",
       "tags": [
         "pamukkale",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "sumela-1600",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-07T20:09:31.728Z",
+      "tags": [
+        "sumela",
         "tarih",
         "katmantarih",
         "3ddiorama",

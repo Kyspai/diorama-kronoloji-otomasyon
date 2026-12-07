@@ -1,0 +1,533 @@
+{
+  "slug": "sumela-1600",
+  "seed": 84619,
+  "cityName": {
+    "tr": "SÜMELA",
+    "en": "SUMELA MONASTERY"
+  },
+  "spanLabel": {
+    "tr": "1.600 YIL",
+    "en": "1,600 YEARS"
+  },
+  "title": {
+    "tr": "300 Metrelik Uçuruma Asılı Kalan Sır: Sümela Gerçeği",
+    "en": "Suspended Over an Abyss: The Secret of Sumela"
+  },
+  "openingHook": {
+    "tr": "300 metre havada, tek bir kayaya asılı kaldı.",
+    "en": "Hanging 300 meters above, carved into raw stone."
+  },
+  "commentPoll": {
+    "tr": "Sümela'yı sis çöktüğünde mi yoksa karlar altındayken mi görmek isterdin? Yorumda buluşalım 👇",
+    "en": "Would you visit Sumela in deep fog or under winter snow? Vote below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Trabzonlu arkadaşına gönder",
+    "en": "Send this to a friend from Trabzon"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Uçurumun koynundaki bu taş anıt, Karadağ'ın sisleri arasından ilk keşfedildiği günkü sessizliğe geri dönüyor.",
+    "en": "This stone wonder on the cliff face returns into the silent mist where it first began."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "blacksea-lush",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -25,
+      "z": -15
+    }
+  },
+  "structures": [
+    {
+      "id": "sumela-rock-church",
+      "type": "ancient-citadel",
+      "x": -25,
+      "z": -15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "monk-cells-west",
+      "type": "sandstone-cluster",
+      "x": -48,
+      "z": -5,
+      "bornAtNode": 0
+    },
+    {
+      "id": "cliff-aqueduct",
+      "type": "aqueduct",
+      "x": 30,
+      "z": -20,
+      "bornAtNode": 1
+    },
+    {
+      "id": "outer-defensive-wall",
+      "type": "city-walls",
+      "x": 10,
+      "z": 35,
+      "bornAtNode": 1
+    },
+    {
+      "id": "st-barbara-chapel",
+      "type": "dome-monument",
+      "x": -15,
+      "z": 22,
+      "bornAtNode": 2
+    },
+    {
+      "id": "imperial-library-wing",
+      "type": "sandstone-cluster",
+      "x": -60,
+      "z": 15,
+      "bornAtNode": 2
+    },
+    {
+      "id": "monastery-courtyard-hall",
+      "type": "grid-quarter",
+      "x": -5,
+      "z": -40,
+      "bornAtNode": 2
+    },
+    {
+      "id": "sacred-spring-cistern",
+      "type": "sandstone-cluster",
+      "x": -35,
+      "z": -60,
+      "bornAtNode": 3
+    },
+    {
+      "id": "valley-valley-forest-north",
+      "type": "forest-grove",
+      "x": -110,
+      "z": -85,
+      "bornAtNode": 0
+    },
+    {
+      "id": "valley-forest-east",
+      "type": "forest-grove",
+      "x": 95,
+      "z": -65,
+      "bornAtNode": 0
+    },
+    {
+      "id": "altindere-gorge-woods",
+      "type": "forest-grove",
+      "x": 80,
+      "z": 80,
+      "bornAtNode": 0
+    },
+    {
+      "id": "lower-gatehouse",
+      "type": "sandstone-cluster",
+      "x": 20,
+      "z": 70,
+      "bornAtNode": 4
+    },
+    {
+      "id": "access-footbridge",
+      "type": "stone-bridge",
+      "x": 60,
+      "z": 45,
+      "bornAtNode": 4
+    },
+    {
+      "id": "modern-terrace-viewpoint",
+      "type": "modern-district",
+      "x": 45,
+      "z": 105,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Ana Kaya Kilisesi",
+        "en": "Core Rock Church"
+      },
+      "x": -25,
+      "z": -15,
+      "yOffset": 18,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Tarihi Su Kemeri",
+        "en": "Cliffside Aqueduct"
+      },
+      "x": 30,
+      "z": -20,
+      "yOffset": 15,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Aziz Barbara Şapeli",
+        "en": "St. Barbara Chapel"
+      },
+      "x": -15,
+      "z": 22,
+      "yOffset": 12,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Büyük Keşiş Avlusu",
+        "en": "Monastic Courtyard"
+      },
+      "x": -5,
+      "z": -40,
+      "yOffset": 10,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Altındere Vadisi",
+        "en": "Altindere Valley"
+      },
+      "x": 75,
+      "z": 85,
+      "yOffset": 8,
+      "bornAtNode": 0
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Era"
+      },
+      "flagColor": "#8B263E",
+      "year": {
+        "tr": "MS 386",
+        "en": "386 AD"
+      },
+      "title": {
+        "tr": "UÇURUMDA İLK KIVILCIM",
+        "en": "SPARK ON THE PRECIPICE"
+      },
+      "subtitle": {
+        "tr": "Karadağ Sarp Kayalığı · İki Atinalı Keşiş",
+        "en": "Karadag Cliffs · Two Athenian Monks"
+      },
+      "narration": {
+        "tr": "Atinalı Barnabas ve Sophronios, sarp kaya kovuğuna Meryem Ana ikonunu yerleştirerek manastırın temelini attı.",
+        "en": "Barnabas and Sophronios placed the sacred icon inside a sheer rock hollow, founding the sanctuary."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 38,
+        "lookAt": [
+          -22,
+          10,
+          -12
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Erken Bizans",
+        "en": "Early Byzantine"
+      },
+      "flagColor": "#4A1525",
+      "year": {
+        "tr": "MS 644",
+        "en": "644 AD"
+      },
+      "title": {
+        "tr": "KUŞATMA VE TAŞ KEMERLER",
+        "en": "SIEGE AND CLIFF AQUEDUCTS"
+      },
+      "subtitle": {
+        "tr": "Doğu Seferleri Baskısı · Gizli Su Yolları",
+        "en": "Eastern Invasions · Hidden Aqueducts"
+      },
+      "narration": {
+        "tr": "Arap akınlarından kaçan topluluk sarp uçuruma sığınırken dağ suyunu metrelerce yükseklikten taşıyan kemerler örüldü.",
+        "en": "Refugees fortified the sheer ledge, building stone arches to channel mountain springs across the abyss."
+      },
+      "population": 500,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Uçurum kemerleri suyu kayadaki damlama noktalarından toplayan doğal sarnıç sistemine bağlıydı.",
+        "en": "The cliff aqueducts fed an ancient cistern fed purely by moisture filtering through basalt rock."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 34,
+        "lookAt": [
+          5,
+          14,
+          5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Trabzon İmparatorluğu",
+        "en": "Empire of Trebizond"
+      },
+      "flagColor": "#C49A45",
+      "year": {
+        "tr": "1360",
+        "en": "1360 AD"
+      },
+      "title": {
+        "tr": "ALTIN ÇAĞ VE FRESKLER",
+        "en": "GOLDEN AGE OF FRESCOES"
+      },
+      "subtitle": {
+        "tr": "III. Alexios Himayesi · 72 Odalı Kaya Kartalı",
+        "en": "Patronage of Alexios III · 72 Rock Chambers"
+      },
+      "narration": {
+        "tr": "İmparatorluk desteğiyle kaya kilisesi üç katlı hücrelerle sarıldı ve duvarlar canlı İncil sahneleriyle boyandı.",
+        "en": "Imperial patronage expanded the core rock church into a layered complex covered with vivid biblical frescoes."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 36,
+        "lookAt": [
+          -20,
+          18,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Klasik Osmanlı",
+        "en": "Classical Ottoman"
+      },
+      "flagColor": "#1D5936",
+      "year": {
+        "tr": "1461",
+        "en": "1461 AD"
+      },
+      "title": {
+        "tr": "PADİŞAH FERMANLARIYLA KORUMA",
+        "en": "ROYAL IMPERIAL DECREES"
+      },
+      "subtitle": {
+        "tr": "Trabzon'un Fethi · Dokunulmazlık Beratı",
+        "en": "Conquest of Trebizond · Monastic Immunity"
+      },
+      "narration": {
+        "tr": "Fatih Sultan Mehmed fetihten sonra manastır haklarını fermanla koruma altına alıp vergiden muaf tuttu.",
+        "en": "Sultan Mehmed II safeguarded the mountain sanctuary, granting imperial charters and tax exemptions."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 32,
+        "lookAt": [
+          -10,
+          15,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Geç Osmanlı",
+        "en": "Late Ottoman"
+      },
+      "flagColor": "#8B1E1E",
+      "year": {
+        "tr": "1860",
+        "en": "1860 AD"
+      },
+      "title": {
+        "tr": "BÜYÜK TAŞ KONAK DÖNEMİ",
+        "en": "THE GRAND STONE CONVENT"
+      },
+      "subtitle": {
+        "tr": "Balkan ve Kafkas Hacıları · Dört Katlı Cephe",
+        "en": "Pilgrims from the Caucasus · Four-Tier Facade"
+      },
+      "narration": {
+        "tr": "Uçurumun dış cephesine inşa edilen devasa misafirhane binasıyla manastır bugünkü anıtsal silüetine kavuştu.",
+        "en": "The massive four-story guesthouse was anchored to the cliff, shaping the monastery into its iconic silhouette."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 35,
+        "lookAt": [
+          -18,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Mübadele Dönemi",
+        "en": "Population Exchange"
+      },
+      "flagColor": "#444444",
+      "year": {
+        "tr": "1923",
+        "en": "1923 AD"
+      },
+      "title": {
+        "tr": "BÜYÜK SESSİZLİK VE GİZLENEN KUTSAL",
+        "en": "THE GREAT DESERTION"
+      },
+      "subtitle": {
+        "tr": "Lozan Antlaşması · Kutsal Eşyaların Gömülmesi",
+        "en": "Treaty of Lausanne · Buried Relics"
+      },
+      "narration": {
+        "tr": "Mübadele kararıyla keşişler ayrılırken paha biçilmez kutsal emanetleri manastır zeminine gömerek sırra emanet etti.",
+        "en": "As monks departed during the population exchange, sacred relics were buried secretly beneath chapel floors."
+      },
+      "population": 10000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Tarihi ikon 1930 yılında Aziz Barbara Şapeli zemininden gizlice çıkarılıp Atina'ya nakledildi.",
+        "en": "The sacred icon was excavated from St. Barbara chapel floor in 1930 and transported to Greece."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 30,
+        "lookAt": [
+          -15,
+          16,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Cumhuriyet Dönemi",
+        "en": "Republican Era"
+      },
+      "flagColor": "#A02C2C",
+      "year": {
+        "tr": "1972",
+        "en": "1972 AD"
+      },
+      "title": {
+        "tr": "YANGINLAR VE HARABEYE DÖNÜŞ",
+        "en": "FIRE AND FORGOTTEN RUINS"
+      },
+      "subtitle": {
+        "tr": "Çatı Çöküşleri · Milli Park İlanı",
+        "en": "Roof Collapses · National Park Status"
+      },
+      "narration": {
+        "tr": "Büyük ahşap yangını ve kaçak kazıcı tahribatı sonrası vadi milli park ilan edilerek ilk koruma hattı kuruldu.",
+        "en": "After devastating fires and looting, the wild gorge became a protected national park to save what remained."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [],
+      "camera": {
+        "yawDeg": 62,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          12,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Türkiye",
+        "en": "Modern Türkiye"
+      },
+      "flagColor": "#E30A17",
+      "year": {
+        "tr": "2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "KAYALARA KENETLENEN DİRİLİŞ",
+        "en": "RESURRECTION ON THE CLIFF"
+      },
+      "subtitle": {
+        "tr": "Çelik Ağ Tahkimi · UNESCO Adaylığı",
+        "en": "Steel Net Anchors · UNESCO World Heritage Tentative"
+      },
+      "narration": {
+        "tr": "Endüstriyel dağcılar dev kayaları çelik halatlarla sabitledi ve bin yıllık freskler gece ışıkları altında yeniden canlandı.",
+        "en": "Industrial climbers secured hanging boulders with steel barriers, revealing millennium-old frescoes under nocturnal lights."
+      },
+      "population": 500,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 36,
+        "pitchDeg": 34,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
