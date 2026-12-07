@@ -1,0 +1,525 @@
+{
+  "slug": "nemrut-2100",
+  "seed": 1453,
+  "cityName": {
+    "tr": "NEMRUT",
+    "en": "MOUNT NEMRUT"
+  },
+  "spanLabel": {
+    "tr": "2.100 YIL",
+    "en": "2,100 YEARS"
+  },
+  "title": {
+    "tr": "2150 Metreye O Dev Heykelleri Nasıl Çıkardılar?",
+    "en": "How Did They Haul Those Giant Statues Up 2,150 Meters?"
+  },
+  "openingHook": {
+    "tr": "Öğle vakti dağ başındaki devlerin kafaları aynı anda düştü.",
+    "en": "At noon, the heads of the giant statues fell at once."
+  },
+  "commentPoll": {
+    "tr": "Sence bu devasa heykelleri dağa taşımak kaç yıl sürmüştür? Yorumda buluşalım 👇",
+    "en": "How many years to haul these giants up the mountain? Let us know below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Adıyamanlı arkadaşına gönder",
+    "en": "Send this to a friend from Adiyaman"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "İki bin yıldır zirvede yükselen bu taşlar, dağın sükunetinde yeni bir şafağı bekliyor; çünkü antik kralların hikayesi tam da bu tepe noktada yeniden başlıyor.",
+    "en": "Rising at the summit for two thousand years, these stones await a new dawn in mountain silence; because the story of ancient kings begins right here all over again."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": 0,
+      "z": 0
+    }
+  },
+  "structures": [
+    {
+      "id": "antiochos-tomb",
+      "type": "pyramid",
+      "x": 0,
+      "z": 0,
+      "bornAtNode": 0
+    },
+    {
+      "id": "east-terrace-statues",
+      "type": "obelisk-monument",
+      "x": 20,
+      "z": -10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "west-terrace-statues",
+      "type": "obelisk-monument",
+      "x": -20,
+      "z": 10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "procession-road-east",
+      "type": "stone-bridge",
+      "x": 45,
+      "z": -25,
+      "bornAtNode": 0
+    },
+    {
+      "id": "procession-road-west",
+      "type": "stone-bridge",
+      "x": -45,
+      "z": 25,
+      "bornAtNode": 0
+    },
+    {
+      "id": "lower-temple-ruin",
+      "type": "classical-temple",
+      "x": 60,
+      "z": 40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "basalt-stle-cluster",
+      "type": "sandstone-cluster",
+      "x": -60,
+      "z": -40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "roman-watchtower",
+      "type": "ancient-citadel",
+      "x": 80,
+      "z": -60,
+      "bornAtNode": 3
+    },
+    {
+      "id": "byzantine-outpost",
+      "type": "city-walls",
+      "x": -80,
+      "z": 60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "seljuk-caravanserai",
+      "type": "dome-monument",
+      "x": 100,
+      "z": 80,
+      "bornAtNode": 5
+    },
+    {
+      "id": "ottoman-caravan-stop",
+      "type": "grid-quarter",
+      "x": -100,
+      "z": -80,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-observation-deck",
+      "type": "modern-district",
+      "x": 120,
+      "z": -100,
+      "bornAtNode": 7
+    },
+    {
+      "id": "unesco-visitor-center",
+      "type": "clock-tower",
+      "x": -120,
+      "z": 100,
+      "bornAtNode": 7
+    },
+    {
+      "id": "restored-monument-fragment",
+      "type": "megalith-ring",
+      "x": 0,
+      "z": -35,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Kral Mezar Tümülüsü",
+        "en": "Royal Tomb Tumulus"
+      },
+      "x": 0,
+      "z": 0,
+      "yOffset": 25,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Doğu Terası",
+        "en": "East Terrace"
+      },
+      "x": 25,
+      "z": -12,
+      "yOffset": 18,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Batı Terası",
+        "en": "West Terrace"
+      },
+      "x": -25,
+      "z": 12,
+      "yOffset": 18,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "UNESCO Alanı",
+        "en": "UNESCO Site"
+      },
+      "x": 100,
+      "z": -80,
+      "yOffset": 15,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "KOMMAGENE KRALLIĞI",
+        "en": "COMMAGENE KINGDOM"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "MÖ 62",
+        "en": "62 BC"
+      },
+      "title": {
+        "tr": "TANRILARIN DAĞI",
+        "en": "MOUNTAIN OF GODS"
+      },
+      "subtitle": {
+        "tr": "2150 Metre · Zirve İnşası · I. Antiochos",
+        "en": "2150 Meters · Summit Construction · Antiochus I"
+      },
+      "narration": {
+        "tr": "Kommagene Kralı I. Antiochos, iki bin yüz metre yüksekliğe tanrılarla kendisini buluşturan devasa taştan tahtlar diktirdi.",
+        "en": "King Antiochus I of Commagene had massive stone thrones erected at 2,200 meters to unite himself with the gods."
+      },
+      "population": 1200,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Tümülüsün içindeki kraliyet mezarı günümüze kadar hiç bulunamadı.",
+        "en": "The royal tomb hidden inside the tumulus has never been found."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "ROMA İMPARATORLUĞU",
+        "en": "ROMAN EMPIRE"
+      },
+      "flagColor": "#A12323",
+      "year": {
+        "tr": "MS 72",
+        "en": "72 AD"
+      },
+      "title": {
+        "tr": "ROMA İLHAKI",
+        "en": "ROMAN ANNEXATION"
+      },
+      "subtitle": {
+        "tr": "Lejyonlar · Sınır Eyaleti · Hakimiyet",
+        "en": "Legions · Frontier Province · Dominance"
+      },
+      "narration": {
+        "tr": "Roma ordularının bölgeyi ele geçirmesiyle Kommagene bağımsızlığını yitirdi ve imparatorluğun doğu sınırındaki bir üsse dönüştü.",
+        "en": "With Roman armies taking the region, Commagene lost its independence and turned into an outpost on the eastern frontier."
+      },
+      "population": 950,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 38,
+        "lookAt": [
+          20,
+          10,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "DOĞU ROMA DÖNEMİ",
+        "en": "EASTERN ROMAN ERA"
+      },
+      "flagColor": "#2A4B7C",
+      "year": {
+        "tr": "MS 395",
+        "en": "395 AD"
+      },
+      "title": {
+        "tr": "İNANÇ DEĞİŞİMİ",
+        "en": "SHIFT OF FAITH"
+      },
+      "subtitle": {
+        "tr": "Bizans Dönemi · Terkedilmiş Zirve · Sessizlik",
+        "en": "Byzantine Era · Abandoned Summit · Silence"
+      },
+      "narration": {
+        "tr": "İmparatorluk Hristiyanlığı seçince dağdaki pagan tapınakları tamamen terk edildi ve rüzgara teslim oldu.",
+        "en": "When the empire chose Christianity, the pagan temples on the mountain were completely abandoned and left to the wind."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 40,
+        "lookAt": [
+          -20,
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "BÜYÜK DEPREMLER",
+        "en": "GREAT EARTHQUAKES"
+      },
+      "flagColor": "#594033",
+      "year": {
+        "tr": "MS 500 - 1200",
+        "en": "500 - 1200 AD"
+      },
+      "title": {
+        "tr": "DEVLERİN DÜŞÜŞÜ",
+        "en": "FALL OF THE GIANTS"
+      },
+      "subtitle": {
+        "tr": "Şiddetli Sarsıntılar · Yıkılan Başlar · Moloz",
+        "en": "Severe Tremors · Toppled Heads · Rubble"
+      },
+      "narration": {
+        "tr": "Yüzyıllar boyunca yaşanan şiddetli depremler dev tanrı heykeli başlarının gövdelerinden koparak aşağı yuvarlanmasına yol açtı.",
+        "en": "Centuries of violent earthquakes caused the heads of the giant god statues to break off from their bodies and roll down."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 75,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "İSLAMİ DÖNEM VE GEÇİŞ",
+        "en": "ISLAMIC ERA AND TRANSITION"
+      },
+      "flagColor": "#1E6B3B",
+      "year": {
+        "tr": "MS 1300",
+        "en": "1300 AD"
+      },
+      "title": {
+        "tr": "KERVANSARAYLAR",
+        "en": "CARAVANSERAIS"
+      },
+      "subtitle": {
+        "tr": "İpek Yolu · Kervanlar · Yeni Rotalar",
+        "en": "Silk Road · Caravans · New Routes"
+      },
+      "narration": {
+        "tr": "Dağın eteklerindeki vadilerde ticaret yolları canlandı, kervanlar doğu ile batı arasında köprü kurdu.",
+        "en": "Trade routes revived in the valleys at the foothills, and caravans built bridges between the east and the west."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 90,
+        "pitchDeg": 42,
+        "lookAt": [
+          40,
+          10,
+          40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "OSMANLI İMPARATORLUĞU",
+        "en": "OTTOMAN EMPIRE"
+      },
+      "flagColor": "#9E1B1B",
+      "year": {
+        "tr": "MS 1881",
+        "en": "1881 AD"
+      },
+      "title": {
+        "tr": "YENİDEN KEŞİF",
+        "en": "REDISCOVERY"
+      },
+      "subtitle": {
+        "tr": "Karl Sester · Alman Mühendis · Gizemli Kalıntılar",
+        "en": "Karl Sester · German Engineer · Mysterious Ruins"
+      },
+      "narration": {
+        "tr": "Onaltıncı yüzyıldan sonra unutulan zirve, bir Alman mühendisin yollar yaparken kayıp heykelleri bulmasıyla yeniden dünya gündemine geldi.",
+        "en": "Forgotten after the sixteenth century, the summit came back to world attention when a German engineer found the lost statues while building roads."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Karl Sester heykelleri ilk gördüğünde antik Babil'e ait olduklarını sandı.",
+        "en": "When Karl Sester first saw the statues, he thought they belonged to ancient Babylon."
+      },
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 36,
+        "lookAt": [
+          -40,
+          10,
+          -40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "CUMHURİYET VE RESTORASYON",
+        "en": "REPUBLIC AND RESTORATION"
+      },
+      "flagColor": "#E31D1C",
+      "year": {
+        "tr": "MS 1987",
+        "en": "1987 AD"
+      },
+      "title": {
+        "tr": "UNESCO MİRASI",
+        "en": "UNESCO HERITAGE"
+      },
+      "subtitle": {
+        "tr": "Dünya Mirası · Koruma Altında · Kazılar",
+        "en": "World Heritage · Protected · Excavations"
+      },
+      "narration": {
+        "tr": "UNESCO Dünya Mirası listesine alınan Nemrut Dağı, uluslararası ekiplerin titiz çalışmalarıyla ayağa kaldırıldı.",
+        "en": "Listed as a UNESCO World Heritage site, Mount Nemrut was brought back to life through meticulous work by international teams."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 150,
+        "pitchDeg": 32,
+        "lookAt": [
+          0,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MODERN ÇAĞ",
+        "en": "MODERN ERA"
+      },
+      "flagColor": "#111111",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "GÜN DOĞUMU BÜYÜSÜ",
+        "en": "SUNRISE MAGIC"
+      },
+      "subtitle": {
+        "tr": "Milyonlarca Ziyaretçi · Ölümsüz Zirve · Sonsuz Döngü",
+        "en": "Millions of Visitors · Immortal Summit · Infinite Loop"
+      },
+      "narration": {
+        "tr": "Bugün her yıl binlerce insan, bulutların üzerindeki bu zirvede güneşin doğuşunu izlemek için yollara düşüyor.",
+        "en": "Today, thousands of people hit the road every year to watch the sunrise at this summit above the clouds."
+      },
+      "population": 2500,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 180,
+        "pitchDeg": 30,
+        "lookAt": [
+          0,
+          15,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

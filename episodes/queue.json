@@ -376,10 +376,27 @@
     {
       "slug": "safranbolu-3000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-07T09:15:31.316Z",
       "tags": [
         "safranbolu",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/OX1eRMgdsmc",
+      "instagramId": "17875678632648658",
+      "publishedAt": "2026-12-07T10:04:58.210Z"
+    },
+    {
+      "slug": "nemrut-2100",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-07T10:10:51.005Z",
+      "tags": [
+        "nemrut",
         "tarih",
         "katmantarih",
         "3ddiorama",
