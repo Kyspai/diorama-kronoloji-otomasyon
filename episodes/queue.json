@@ -393,7 +393,7 @@
     {
       "slug": "nemrut-2100",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-07T10:10:51.005Z",
       "tags": [
         "nemrut",
@@ -402,7 +402,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/4fbxzFRmuxQ",
+      "instagramId": "18125008297965314",
+      "publishedAt": "2026-12-07T16:13:00.898Z"
     },
     {
       "slug": "hattusa-3700",
@@ -411,6 +414,20 @@
       "generatedAt": "2026-12-07T13:57:45.741Z",
       "tags": [
         "hattusa",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "pamukkale-2200",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-07T16:15:59.616Z",
+      "tags": [
+        "pamukkale",
         "tarih",
         "katmantarih",
         "3ddiorama",
