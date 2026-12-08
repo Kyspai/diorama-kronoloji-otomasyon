@@ -1,0 +1,527 @@
+{
+  "slug": "aspendos-2000",
+  "seed": 98214,
+  "cityName": {
+    "tr": "ASPENDOS",
+    "en": "ASPENDOS"
+  },
+  "spanLabel": {
+    "tr": "2.000 YIL",
+    "en": "2,000 YEARS"
+  },
+  "title": {
+    "tr": "Mimar Zenon'un Dünyayı Şaşırtan Akustiği",
+    "en": "Architect Zenon's World-Stunning Acoustics"
+  },
+  "openingHook": {
+    "tr": "Fısıltıyı 20 bin kişi aynı anda duydu.",
+    "en": "Twenty thousand people heard the whisper at once."
+  },
+  "commentPoll": {
+    "tr": "Sence bu tiyatronun en büyük sırrı neydi: Akustik mi, mimari mi? 👇",
+    "en": "What was the theater's greatest secret: Acoustics or architecture? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Antalya'lı arkadaşına gönder",
+    "en": "Send this to a friend from Antalya"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Mimar Zenon'un fısıltısı hala bu taşlarda yankılanıyor ve döngü baştan başlıyor.",
+    "en": "Architect Zenon's whisper still echoes in these stones, and the loop begins anew."
+  },
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": 10,
+      "z": -20
+    }
+  },
+  "structures": [
+    {
+      "id": "theater_main",
+      "type": "amphitheater",
+      "x": 20,
+      "z": 10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "aqueduct_north",
+      "type": "aqueduct",
+      "x": -60,
+      "z": -40,
+      "bornAtNode": 2
+    },
+    {
+      "id": "aqueduct_south",
+      "type": "aqueduct",
+      "x": -60,
+      "z": 0,
+      "bornAtNode": 2
+    },
+    {
+      "id": "roman_temple",
+      "type": "classical-temple",
+      "x": 40,
+      "z": -30,
+      "bornAtNode": 1
+    },
+    {
+      "id": "city_wall_1",
+      "type": "city-walls",
+      "x": 0,
+      "z": 40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "city_wall_2",
+      "type": "city-walls",
+      "x": 60,
+      "z": -10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "agora_grid",
+      "type": "grid-quarter",
+      "x": 0,
+      "z": -20,
+      "bornAtNode": 1
+    },
+    {
+      "id": "seljuk_palace",
+      "type": "ancient-citadel",
+      "x": 10,
+      "z": -20,
+      "bornAtNode": 4
+    },
+    {
+      "id": "stone_bridge_ruin",
+      "type": "stone-bridge",
+      "x": -80,
+      "z": 60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "residential_cluster",
+      "type": "sandstone-cluster",
+      "x": -30,
+      "z": 30,
+      "bornAtNode": 3
+    },
+    {
+      "id": "ruin_monument",
+      "type": "obelisk-monument",
+      "x": 50,
+      "z": 40,
+      "bornAtNode": 3
+    },
+    {
+      "id": "modern_stage",
+      "type": "modern-district",
+      "x": 20,
+      "z": 10,
+      "bornAtNode": 6
+    },
+    {
+      "id": "forest_patch",
+      "type": "forest-grove",
+      "x": -100,
+      "z": -80,
+      "bornAtNode": 0
+    },
+    {
+      "id": "historic_arch",
+      "type": "dome-monument",
+      "x": -10,
+      "z": -60,
+      "bornAtNode": 2
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Roma Tiyatrosu",
+        "en": "Roman Theater"
+      },
+      "x": 20,
+      "z": 10,
+      "yOffset": 14,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Su Kemerleri",
+        "en": "Aqueducts"
+      },
+      "x": -60,
+      "z": -20,
+      "yOffset": 16,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Selçuklu Sarayı",
+        "en": "Seljuk Palace"
+      },
+      "x": 10,
+      "z": -20,
+      "yOffset": 15,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Akropol",
+        "en": "Acropolis"
+      },
+      "x": 0,
+      "z": -30,
+      "yOffset": 18,
+      "bornAtNode": 0
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Kuruluş Dönemi",
+        "en": "Foundation Era"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "MÖ 5. Yüzyıl",
+        "en": "5th Century BC"
+      },
+      "title": {
+        "tr": "İLK YERLEŞİM VE STRATEJİK TEPEDEKİ İLK ADIMLAR",
+        "en": "FIRST SETTLEMENT AND STEPS ON THE STRATEGIC HILL"
+      },
+      "subtitle": {
+        "tr": "Pamfilya Ovası · Ticaret Yolu",
+        "en": "Pamphylian Plain · Trade Route"
+      },
+      "narration": {
+        "tr": "Eurymedon Nehri kenarındaki bu tepe, tüccarların ve savaşçıların buluşma noktası oldu.",
+        "en": "This hill by the Eurymedon River became the meeting point for merchants and warriors."
+      },
+      "population": 3000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Altın Çağı",
+        "en": "Roman Golden Age"
+      },
+      "flagColor": "#8E1616",
+      "year": {
+        "tr": "MS 2. Yüzyıl",
+        "en": "2nd Century AD"
+      },
+      "title": {
+        "tr": "MİMAR ZENON'UN KUSURSUZ AKUSTİKLİ TİYATROSU",
+        "en": "ARCHITECT ZENON'S FLAWLESS ACOUSTIC THEATER"
+      },
+      "subtitle": {
+        "tr": "İmparatorluk Zirvesi · 20 Bin Kişi",
+        "en": "Imperial Peak · 20 Thousand People"
+      },
+      "narration": {
+        "tr": "Mimar Zenon, tek bir çivi kullanılmayan akustiğiyle antik dünyanın en büyük tiyatrosunu inşa etti.",
+        "en": "Architect Zenon built the ancient world's grandest theater with acoustics needing not a single nail."
+      },
+      "population": 25000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Tiyatronun üst galerisindeki sikke sesini sahneden net duymak mümkündür.",
+        "en": "The sound of a coin dropped in the upper gallery can be clearly heard on stage."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 40,
+        "lookAt": [
+          20,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Mühendisliği",
+        "en": "Roman Engineering"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MS 3. Yüzyıl",
+        "en": "3rd Century AD"
+      },
+      "title": {
+        "tr": "DAĞLARI AŞAN DEV SU KEMERİ SİSTEMİ",
+        "en": "GIANT AQUEDUCT SYSTEM CROSSING MOUNTAINS"
+      },
+      "subtitle": {
+        "tr": "Kilometrelerce Su · Dağ Boru Hatları",
+        "en": "Miles of Water · Mountain Pipelines"
+      },
+      "narration": {
+        "tr": "Kilometrelerce uzaktaki dağ kaynaklarından gelen sular, dev kemerlerle şehre ulaştırıldı.",
+        "en": "Water from mountain sources miles away was delivered to the city via giant aqueducts."
+      },
+      "population": 22000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -30,
+        "pitchDeg": 35,
+        "lookAt": [
+          -40,
+          5,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Era"
+      },
+      "flagColor": "#3B5323",
+      "year": {
+        "tr": "MS 7. Yüzyıl",
+        "en": "7th Century AD"
+      },
+      "title": {
+        "tr": "AKDENİZ KESİNTİSİ VE NÜFUS DALGALANMASI",
+        "en": "MEDITERRANEAN DISRUPTION AND POPULATION FLUCTUATION"
+      },
+      "subtitle": {
+        "tr": "Akdeniz Baskınları · Savunma Tedbirleri",
+        "en": "Mediterranean Raids · Defense Measures"
+      },
+      "narration": {
+        "tr": "Bölgesel çatışmalar ve depremler nüfusu azaltsa da Aspendos ayakta kalmayı başardı.",
+        "en": "Though regional conflicts and earthquakes reduced the population, Aspendos managed to survive."
+      },
+      "population": 8000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          0,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Selçuklu Dönemi",
+        "en": "Seljuk Period"
+      },
+      "flagColor": "#1C39BB",
+      "year": {
+        "tr": "MS 13. Yüzyıl",
+        "en": "13th Century AD"
+      },
+      "title": {
+        "tr": "SELÇUKLULARIN TİYATROYU SARAYA DÖNÜŞTÜRMESİ",
+        "en": "SELJUKS TRANSFORMING THE THEATER INTO A PALACE"
+      },
+      "subtitle": {
+        "tr": "Alaaddin Keykubat · Kervan Yolu",
+        "en": "Alaaddin Keykubat · Caravan Route"
+      },
+      "narration": {
+        "tr": "Selçuklu Sultanı Alaaddin Keykubat, antik tiyatroyu görkemli bir kervansaray saraya dönüştürdü.",
+        "en": "Seljuk Sultan Alaaddin Keykubat converted the ancient theater into a magnificent caravansaray palace."
+      },
+      "population": 12000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Selçuklu eklemeleri, antik yapının günümüze kadar sapasağlam kalmasını sağladı.",
+        "en": "Seljuk additions ensured the ancient structure survived intact to the present day."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 42,
+        "lookAt": [
+          10,
+          5,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Period"
+      },
+      "flagColor": "#B22222",
+      "year": {
+        "tr": "MS 17. Yüzyıl",
+        "en": "17th Century AD"
+      },
+      "title": {
+        "tr": "KERVANCILARIN VE GEZGİNLERİN DURAĞI",
+        "en": "STOPPING POINT FOR CARAVANEERS AND TRAVELERS"
+      },
+      "subtitle": {
+        "tr": "Uzak Seyyahlar · Sessiz Yıllar",
+        "en": "Distant Travelers · Quiet Years"
+      },
+      "narration": {
+        "tr": "Kervan yollarının değişmesiyle şehir sakinleşti, antik kalıntılar gezginlerin uğrak yeri oldu.",
+        "en": "With shifting trade routes the city quieted down, and ancient ruins became a travelers' haven."
+      },
+      "population": 4000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -45,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Cumhuriyet ve Restorasyon",
+        "en": "Republic and Restoration"
+      },
+      "flagColor": "#E31D1A",
+      "year": {
+        "tr": "MS 20. Yüzyıl",
+        "en": "20th Century AD"
+      },
+      "title": {
+        "tr": "ATATÜRK'ÜN 'ONARILMALI VE YENİDEN CANLANMALI' EMRİ",
+        "en": "ATATÜRK'S ORDER TO 'RESTORE AND REVIVE'"
+      },
+      "subtitle": {
+        "tr": "Milli Miras · Kazı Çalışmaları",
+        "en": "National Heritage · Excavation Works"
+      },
+      "narration": {
+        "tr": "Atatürk'ün ziyaretiyle yeniden keşfedilen Aspendos, modern Türkiye'nin gurur abidesi oldu.",
+        "en": "Rediscovered upon Atatürk's visit, Aspendos became a monument of pride for modern Turkey."
+      },
+      "population": 6000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          20,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#222222",
+      "year": {
+        "tr": "MS 2026",
+        "en": "AD 2026"
+      },
+      "title": {
+        "tr": "DÜNYANIN EN İYİ KORUNAN ANTİK SAHNESİ",
+        "en": "THE WORLD'S BEST PRESERVED ANCIENT STAGE"
+      },
+      "subtitle": {
+        "tr": "Uluslararası Festivaller · Binlerce Ziyaretçi",
+        "en": "International Festivals · Thousands of Visitors"
+      },
+      "narration": {
+        "tr": "İki bin yıldır ayakta kalan bu devasa sahne, bugün hala sanatla ve müzikle nefes alıyor.",
+        "en": "Standing tall for two thousand years, this massive stage still breathes with art and music today."
+      },
+      "population": 15000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 0,
+        "pitchDeg": 44,
+        "lookAt": [
+          20,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

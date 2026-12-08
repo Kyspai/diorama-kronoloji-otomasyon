@@ -427,7 +427,7 @@
     {
       "slug": "pamukkale-2200",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-07T16:15:59.616Z",
       "tags": [
         "pamukkale",
@@ -436,7 +436,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/h8Vmym0Vt3o",
+      "instagramId": "18116449177896453",
+      "publishedAt": "2026-12-08T02:06:15.212Z"
     },
     {
       "slug": "sumela-1600",
@@ -445,6 +448,20 @@
       "generatedAt": "2026-12-07T20:09:31.728Z",
       "tags": [
         "sumela",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "aspendos-2000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T02:08:08.574Z",
+      "tags": [
+        "aspendos",
         "tarih",
         "katmantarih",
         "3ddiorama",
