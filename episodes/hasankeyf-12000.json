@@ -1,0 +1,540 @@
+{
+  "slug": "hasankeyf-12000",
+  "seed": 98234,
+  "cityName": {
+    "tr": "HASANKEYF",
+    "en": "HASANKEYF"
+  },
+  "spanLabel": {
+    "tr": "12.000 YIL",
+    "en": "12,000 YEARS"
+  },
+  "title": {
+    "tr": "12.000 Yıllık Kaya Şehri Sulara Nasıl Gömüldü?",
+    "en": "How a 12,000-Year Canyon City Vanished Underwater"
+  },
+  "openingHook": {
+    "tr": "12.000 yıl ayakta kaldı, tek kararla sulara gömüldü.",
+    "en": "It survived 12,000 years, then vanished underwater by a single decree."
+  },
+  "commentPoll": {
+    "tr": "Sence baraj projeleri tarihi mirasların sonu mu? 👇",
+    "en": "Are dam projects the absolute end of ancient heritage? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Hasankeyfli arkadaşına gönder",
+    "en": "Send this to a friend from Hasankeyf"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Dicle'nin yuttuğu bu antik vadi, 12 bin yıllık sessizliğe gömülmeden önce işte böyle nefes alıyordu.",
+    "en": "This ancient valley swallowed by the Tigris was breathing just like this before plunging into a 12,000-year silence."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.012,
+    "riverWidth": 24,
+    "citadelHill": {
+      "x": -20,
+      "z": -10
+    }
+  },
+  "structures": [
+    {
+      "id": "cave_1",
+      "type": "sandstone-cluster",
+      "x": -60,
+      "z": -40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "cave_2",
+      "type": "sandstone-cluster",
+      "x": -50,
+      "z": -30,
+      "bornAtNode": 0
+    },
+    {
+      "id": "citadel_ruin",
+      "type": "ancient-citadel",
+      "x": -20,
+      "z": -10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "city_wall_1",
+      "type": "city-walls",
+      "x": -15,
+      "z": -15,
+      "bornAtNode": 1
+    },
+    {
+      "id": "roman_bridge",
+      "type": "stone-bridge",
+      "x": 0,
+      "z": 10,
+      "bornAtNode": 2
+    },
+    {
+      "id": "artuklu_palace",
+      "type": "dome-monument",
+      "x": 35,
+      "z": -25,
+      "bornAtNode": 3
+    },
+    {
+      "id": "minaret_1",
+      "type": "minaret-spire",
+      "x": 30,
+      "z": -20,
+      "bornAtNode": 3
+    },
+    {
+      "id": "zeynel_bey",
+      "type": "dome-monument",
+      "x": 70,
+      "z": 45,
+      "bornAtNode": 4
+    },
+    {
+      "id": "market_grid",
+      "type": "grid-quarter",
+      "x": 40,
+      "z": 20,
+      "bornAtNode": 5
+    },
+    {
+      "id": "old_houses",
+      "type": "sandstone-cluster",
+      "x": 20,
+      "z": 30,
+      "bornAtNode": 5
+    },
+    {
+      "id": "modern_bridge_structure",
+      "type": "modern-bridge",
+      "x": 5,
+      "z": 60,
+      "bornAtNode": 6
+    },
+    {
+      "id": "new_town",
+      "type": "modern-district",
+      "x": 80,
+      "z": -60,
+      "bornAtNode": 6
+    },
+    {
+      "id": "relocated_tomb",
+      "type": "dome-monument",
+      "x": 90,
+      "z": -40,
+      "bornAtNode": 7
+    },
+    {
+      "id": "submerged_ruins",
+      "type": "sandstone-cluster",
+      "x": 0,
+      "z": 0,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Dicle Kıyısı Mağaraları",
+        "en": "Tigris Cliff Caves"
+      },
+      "x": -55,
+      "z": -35,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Hasankeyf Kalesi",
+        "en": "Hasankeyf Citadel"
+      },
+      "x": -20,
+      "z": -10,
+      "yOffset": 18,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Artuklu Taş Köprüsü",
+        "en": "Artuqid Stone Bridge"
+      },
+      "x": 0,
+      "z": 10,
+      "yOffset": 16,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Zeynel Bey Türbesi",
+        "en": "Zeynel Bey Tomb"
+      },
+      "x": 70,
+      "z": 45,
+      "yOffset": 15,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Ilısu Baraj Gölü",
+        "en": "Ilısu Dam Reservoir"
+      },
+      "x": 0,
+      "z": 0,
+      "yOffset": 20,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "NEOLİTİK DÖNEM",
+        "en": "NEOLITHIC ERA"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MÖ 10.000",
+        "en": "10,000 BC"
+      },
+      "title": {
+        "tr": "İLK YERLEŞİM",
+        "en": "FIRST SETTLEMENT"
+      },
+      "subtitle": {
+        "tr": "Dicle Kenarı · Mağara Evleri",
+        "en": "Tigris Banks · Cave Dwellings"
+      },
+      "narration": {
+        "tr": "İnsanlar Dicle nehrinin sarp kayalıklarına oydukları binlerce mağarada ilk kalıcı köylerini kurdu.",
+        "en": "Humans established their first permanent villages in thousands of caves carved into the steep cliffs of the Tigris."
+      },
+      "population": 500,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Hasankeyf'te doğal kayalara oyulmuş 6.000'den fazla insan yapımı mağara bulunmaktadır.",
+        "en": "There are over 6,000 man-made caves carved directly into the natural rock faces of Hasankeyf."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          -40,
+          6,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "ROMA İMPARATORLUĞU",
+        "en": "ROMAN EMPIRE"
+      },
+      "flagColor": "#A4243B",
+      "year": {
+        "tr": "MS 363",
+        "en": "363 AD"
+      },
+      "title": {
+        "tr": "SINIR KARAKOLU",
+        "en": "BORDER OUTPOST"
+      },
+      "subtitle": {
+        "tr": "Kaya Kale · İmparatorluk Sınırı",
+        "en": "Rock Citadel · Imperial Border"
+      },
+      "narration": {
+        "tr": "Roma imparatorluğu doğu sınırını korumak için sarp tepeye devasa bir savunma kalesi inşa etti.",
+        "en": "The Roman Empire built a massive defensive fortress on the steep hill to protect its eastern frontier."
+      },
+      "population": 1500,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          10,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "ORTA ÇAĞ",
+        "en": "MIDDLE AGES"
+      },
+      "flagColor": "#2E5077",
+      "year": {
+        "tr": "MS 1102",
+        "en": "1102 AD"
+      },
+      "title": {
+        "tr": "ARTUKLU BAŞKENTİ",
+        "en": "ARTUQID CAPITAL"
+      },
+      "subtitle": {
+        "tr": "Kültür Merkezi · Ticaret Yolu",
+        "en": "Cultural Hub · Trade Route"
+      },
+      "narration": {
+        "tr": "Artuklu beyliğinin başkenti olan şehir, bilim ve mimaride altın çağını yaşamaya başladı.",
+        "en": "Becoming the capital of the Artuqid principality, the city entered its golden age in science and architecture."
+      },
+      "population": 10000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 40,
+        "lookAt": [
+          0,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "İSLAM MİMARİSİ",
+        "en": "ISLAMIC ARCHITECTURE"
+      },
+      "flagColor": "#114B5F",
+      "year": {
+        "tr": "MS 1232",
+        "en": "1232 AD"
+      },
+      "title": {
+        "tr": "TAŞ KÖPRÜ VE ANITLAR",
+        "en": "STONE BRIDGE & MONUMENTS"
+      },
+      "subtitle": {
+        "tr": "Dicle Üstü · Mimari Harikalar",
+        "en": "Over the Tigris · Architectural Wonders"
+      },
+      "narration": {
+        "tr": "Dicle nehrini birbirine bağlayan dönemin en büyük orta açıklıklı taş köprüsü ve saraylar inşa edildi.",
+        "en": "The largest mid-span stone bridge of its era and magnificent palaces connecting the Tigris banks were built."
+      },
+      "population": 15000,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Artuklu köprüsü, dönemin teknik sınırlarını zorlayan 40 metrelik devasa orta kemer açıklığına sahipti.",
+        "en": "The Artuqid Bridge featured a massive 40-meter central arch span that pushed the technical limits of its era."
+      },
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 38,
+        "lookAt": [
+          10,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "AKKOYUNLU DÖNEMİ",
+        "en": "AQ QOYUNLU ERA"
+      },
+      "flagColor": "#5448C8",
+      "year": {
+        "tr": "MS 1465",
+        "en": "1465 AD"
+      },
+      "title": {
+        "tr": "ZEYNEL BEY TÜRBESİ",
+        "en": "ZEYNEL BEY TOMB"
+      },
+      "subtitle": {
+        "tr": "Çinili Kubbe · İhtişam",
+        "en": "Tiled Dome · Grandeur"
+      },
+      "narration": {
+        "tr": "Akkoyunlu hükümdarı adına yapılan firuze çinili türbe, Mesopotamya'nın silüetini kalıcı olarak değiştirdi.",
+        "en": "The turquoise-tiled tomb built for the Aq Qoyunlu ruler permanently transformed the silhouette of Mesopotamia."
+      },
+      "population": 12000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 32,
+        "lookAt": [
+          50,
+          12,
+          30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "OSMANLI DÖNEMİ",
+        "en": "OTTOMAN ERA"
+      },
+      "flagColor": "#B22222",
+      "year": {
+        "tr": "MS 1850",
+        "en": "1850 AD"
+      },
+      "title": {
+        "tr": "ÇARŞILAR VE YERLEŞİM",
+        "en": "BAZAARS AND SETTLEMENT"
+      },
+      "subtitle": {
+        "tr": "Ticaret Kervanları · Kaya Evler",
+        "en": "Trading Caravans · Cliff Homes"
+      },
+      "narration": {
+        "tr": "Osmanlı döneminde hareketli pazarları ve kaya evleriyle bölgenin en önemli ticaret merkezi oldu.",
+        "en": "During the Ottoman era, it became the region's vital trade center with bustling bazaars and cave homes."
+      },
+      "population": 8000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 200,
+        "pitchDeg": 44,
+        "lookAt": [
+          30,
+          15,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "CUMHURİYET VE BARAJ PROJESİ",
+        "en": "REPUBLIC & DAM PROJECT"
+      },
+      "flagColor": "#D96B27",
+      "year": {
+        "tr": "MS 2017",
+        "en": "2017 AD"
+      },
+      "title": {
+        "tr": "ANITLARIN TAŞINMASI",
+        "en": "RELOCATION OF MONUMENTS"
+      },
+      "subtitle": {
+        "tr": "Zeynel Bey Türbesi · Yolculuk",
+        "en": "Zeynel Bey Tomb · Journey"
+      },
+      "narration": {
+        "tr": "Ilısu baraj suları altında kalacak 550 yıllık Zeynel Bey türbesi dev modüllerle yeni yerine taşındı.",
+        "en": "The 550-year-old Zeynel Bey Tomb, destined to be submerged by Ilısu Dam, was moved to its new site on giant modules."
+      },
+      "population": 3000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 240,
+        "pitchDeg": 30,
+        "lookAt": [
+          70,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "SULAR ALTINDAKİ TARİH",
+        "en": "HISTORY UNDERWATER"
+      },
+      "flagColor": "#1A2E40",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "BÜYÜK BATIŞ",
+        "en": "THE GREAT SUBMERSION"
+      },
+      "subtitle": {
+        "tr": "Baraj Suları · Sessiz Vadi",
+        "en": "Dam Waters · Silent Valley"
+      },
+      "narration": {
+        "tr": "2020'de yükselen baraj suları antik kanyonu tamamen yuttu ve 12 bin yıllık miras tarihe gömüldü.",
+        "en": "In 2020, rising dam waters completely swallowed the ancient canyon, burying 12,000 years of heritage."
+      },
+      "population": 10000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships"
+      ],
+      "camera": {
+        "yawDeg": 360,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          5,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

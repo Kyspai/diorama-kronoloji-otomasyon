@@ -444,7 +444,7 @@
     {
       "slug": "sumela-1600",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-07T20:09:31.728Z",
       "tags": [
         "sumela",
@@ -453,7 +453,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/aIc9tSuX2Cg",
+      "instagramId": "18223920382346247",
+      "publishedAt": "2026-12-08T06:07:47.371Z"
     },
     {
       "slug": "aspendos-2000",
@@ -462,6 +465,20 @@
       "generatedAt": "2026-12-08T02:08:08.574Z",
       "tags": [
         "aspendos",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "hasankeyf-12000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T06:09:51.233Z",
+      "tags": [
+        "hasankeyf",
         "tarih",
         "katmantarih",
         "3ddiorama",
