@@ -512,10 +512,27 @@
     {
       "slug": "kudus-3000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-08T09:47:14.269Z",
       "tags": [
         "kudus",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/a_Y9DaTaM9k",
+      "instagramId": "18104117846415159",
+      "publishedAt": "2026-12-08T16:00:05.860Z"
+    },
+    {
+      "slug": "ani-1500",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T16:03:03.985Z",
+      "tags": [
+        "ani",
         "tarih",
         "katmantarih",
         "3ddiorama",

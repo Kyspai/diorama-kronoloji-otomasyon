@@ -1,0 +1,537 @@
+{
+  "slug": "ani-1500",
+  "seed": 1453,
+  "cityName": {
+    "tr": "ANİ HARABELERİ",
+    "en": "LOST CITY OF ANI"
+  },
+  "spanLabel": {
+    "tr": "1.500 YIL",
+    "en": "1,500 YEARS"
+  },
+  "title": {
+    "tr": "100 Bin Nüfuslu İpek Yolu Başkenti Nasıl Bir Gecede Hayalet Şehre Döndü?",
+    "en": "How Did a Silk Road Capital of 100,000 People Become a Overnight Ghost Town?"
+  },
+  "openingHook": {
+    "tr": "100 bin insan yaşadı, tek depremle sessizliğe gömüldü.",
+    "en": "100,000 people lived here, silenced by a single quake."
+  },
+  "commentPoll": {
+    "tr": "Sence Ani'yi asıl bitiren hangisi: Savaşlar mı yoksa deprem mi? 👇",
+    "en": "What really destroyed Ani: Wars or the earthquake? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Karslı arkadaşına gönder",
+    "en": "Send this to a friend from Kars"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Arpaçay kanyonunda rüzgâr hâlâ o 100 bin kişinin kaybını fısıldıyor.",
+    "en": "In the Arpaçay canyon, the wind still whispers of a lost hundred thousand."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": 0,
+      "z": -20
+    }
+  },
+  "structures": [
+    {
+      "id": "citadel_palace",
+      "type": "ancient-citadel",
+      "x": 0,
+      "z": -20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "city_walls_main",
+      "type": "city-walls",
+      "x": -60,
+      "z": 40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "silk_road_bridge",
+      "type": "stone-bridge",
+      "x": 80,
+      "z": -80,
+      "bornAtNode": 1
+    },
+    {
+      "id": "cathedral_ani",
+      "type": "dome-monument",
+      "x": -25,
+      "z": -5,
+      "bornAtNode": 2
+    },
+    {
+      "id": "church_apostles",
+      "type": "dome-monument",
+      "x": 45,
+      "z": 20,
+      "bornAtNode": 2
+    },
+    {
+      "id": "seljuk_mosque",
+      "type": "minaret-spire",
+      "x": -30,
+      "z": -40,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caravanserai_1",
+      "type": "grid-quarter",
+      "x": 50,
+      "z": -30,
+      "bornAtNode": 3
+    },
+    {
+      "id": "ruined_district_1",
+      "type": "sandstone-cluster",
+      "x": -70,
+      "z": -30,
+      "bornAtNode": 4
+    },
+    {
+      "id": "ruined_district_2",
+      "type": "sandstone-cluster",
+      "x": 30,
+      "z": 60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "abandoned_quarter_1",
+      "type": "sandstone-cluster",
+      "x": -20,
+      "z": 70,
+      "bornAtNode": 5
+    },
+    {
+      "id": "cliff_dwelling_1",
+      "type": "sandstone-cluster",
+      "x": 90,
+      "z": 10,
+      "bornAtNode": 5
+    },
+    {
+      "id": "remnant_wall_east",
+      "type": "city-walls",
+      "x": 75,
+      "z": 50,
+      "bornAtNode": 6
+    },
+    {
+      "id": "forgotten_chapel",
+      "type": "classical-temple",
+      "x": -50,
+      "z": -70,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern_ruins_marker",
+      "type": "obelisk-monument",
+      "x": 0,
+      "z": 0,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "İçkale",
+        "en": "Citadel"
+      },
+      "x": 0,
+      "z": -20,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Ani Katedrali",
+        "en": "Ani Cathedral"
+      },
+      "x": -25,
+      "z": -5,
+      "yOffset": 16,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Arpaçay Kanyonu",
+        "en": "Arpaçay Canyon"
+      },
+      "x": 90,
+      "z": -40,
+      "yOffset": 12,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "İpek Yolu Köprüsü",
+        "en": "Silk Road Bridge"
+      },
+      "x": 80,
+      "z": -80,
+      "yOffset": 12,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Hayalet Şehir",
+        "en": "Ghost Town"
+      },
+      "x": 0,
+      "z": 0,
+      "yOffset": 20,
+      "bornAtNode": 6
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Kafkas İberya Dönemi",
+        "en": "Caucasian Iberian Era"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "M.S. 500",
+        "en": "500 AD"
+      },
+      "title": {
+        "tr": "İLK YERLEŞİM",
+        "en": "FIRST SETTLEMENT"
+      },
+      "subtitle": {
+        "tr": "Sarp Kayalık · Stratejik Kale",
+        "en": "Steep Cliffs · Strategic Fortress"
+      },
+      "narration": {
+        "tr": "Arpaçay kanyonunun kıyısındaki sarp kayalıklar üzerine kurulan Ani, ilk olarak küçük bir kale yerleşimiydi.",
+        "en": "Established on steep cliffs along the Arpaçay canyon, Ani started as a small fortress settlement."
+      },
+      "population": 1500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          6,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bagratuni Hanedanlığı",
+        "en": "Bagratuni Dynasty"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "M.S. 961",
+        "en": "961 AD"
+      },
+      "title": {
+        "tr": "ALTIN ÇAĞIN BAŞLANGICI",
+        "en": "DAWN OF THE GOLDEN AGE"
+      },
+      "subtitle": {
+        "tr": "Kraliyet Başkenti · İpek Yolu",
+        "en": "Royal Capital · Silk Road"
+      },
+      "narration": {
+        "tr": "Başkent buraya taşındı ve tüccarların akınıyla şehir hızla büyümeye başladı.",
+        "en": "The capital moved here, and with an influx of merchants, the city began to grow rapidly."
+      },
+      "population": 45000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Ani, o dönemde Bağdat ve Konstantinopolis ile rekabet edecek büyüklükteydi.",
+        "en": "Ani was large enough at the time to rival Baghdad and Constantinople."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 40,
+        "lookAt": [
+          -10,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "1001 Kilise Dönemi",
+        "en": "Era of 1001 Churches"
+      },
+      "flagColor": "#9A2A2A",
+      "year": {
+        "tr": "M.S. 1045",
+        "en": "1045 AD"
+      },
+      "title": {
+        "tr": "100 BİN NÜFUSLU DEV",
+        "en": "GIANT OF 100,000 SOULS"
+      },
+      "subtitle": {
+        "tr": "1001 Kilise · Zirve Noktası",
+        "en": "1001 Churches · Peak Point"
+      },
+      "narration": {
+        "tr": "Nüfusu 100 bine ulaşan Ani, devasa katedralleri ve surlarıyla dünyanın en zengin metropollerinden biriydi.",
+        "en": "Reaching a population of 100,000, Ani was one of the world's richest metropolises with massive cathedrals."
+      },
+      "population": 100000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Şehirde sadece büyük ibadethaneler değil, sayısız şapel ve saray hamamları bulunuyordu.",
+        "en": "The city contained not just major places of worship, but countless chapels and royal baths."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          10,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Selçuklu Fethi",
+        "en": "Seljuk Conquest"
+      },
+      "flagColor": "#2A52BE",
+      "year": {
+        "tr": "M.S. 1064",
+        "en": "1064 AD"
+      },
+      "title": {
+        "tr": "25 GÜNLÜK KUŞATMA",
+        "en": "25-DAY SIEGE"
+      },
+      "subtitle": {
+        "tr": "Alparslan'ın Fethi · Yeni Dönem",
+        "en": "Alparslan's Conquest · New Era"
+      },
+      "narration": {
+        "tr": "Sultan Alparslan'ın surları aşmasıyla şehir Türk hâkimiyetine girdi ve camiler inşa edildi.",
+        "en": "When Sultan Alparslan breached the walls, the city came under Turkish rule and mosques were built."
+      },
+      "population": 70000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 42,
+        "lookAt": [
+          -30,
+          8,
+          -40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Deprem",
+        "en": "The Great Earthquake"
+      },
+      "flagColor": "#4A4A4A",
+      "year": {
+        "tr": "M.S. 1319",
+        "en": "1319 AD"
+      },
+      "title": {
+        "tr": "YIKILAN DUVARLAR",
+        "en": "DESTROYED WALLS"
+      },
+      "subtitle": {
+        "tr": "1319 Depremi · İlk Büyük Darbe",
+        "en": "1319 Earthquake · First Major Blow"
+      },
+      "narration": {
+        "tr": "Tarihsel kayıtlara geçen yıkıcı deprem, görkemli sarayları ve binlerce konutu harabeye çevirdi.",
+        "en": "The devastating recorded earthquake turned glorious palaces and thousands of homes into ruins."
+      },
+      "population": 25000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 38,
+        "lookAt": [
+          -50,
+          6,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Moğol ve Timur Akınları",
+        "en": "Mongol & Timurid Raids"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "M.S. 1400",
+        "en": "1400 AD"
+      },
+      "title": {
+        "tr": "TİCARET YOLLARININ DEĞİŞİMİ",
+        "en": "SHIFTING TRADE ROUTES"
+      },
+      "subtitle": {
+        "tr": "Moğol Yağmaları · Göç Dalgası",
+        "en": "Mongol Plunders · Migration Wave"
+      },
+      "narration": {
+        "tr": "Güvenliğin kalmaması ve İpek Yolu'nun kuzeye kaymasıyla halk yavaşça şehri terk etmeye başladı.",
+        "en": "With a loss of security and trade routes shifting north, people slowly began abandoning the city."
+      },
+      "population": 8000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 200,
+        "pitchDeg": 30,
+        "lookAt": [
+          10,
+          5,
+          30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı ve Terk Ediliş",
+        "en": "Ottoman & Abandonment"
+      },
+      "flagColor": "#2F4F4F",
+      "year": {
+        "tr": "M.S. 1700",
+        "en": "1700 AD"
+      },
+      "title": {
+        "tr": "TAMAMEN TERK EDİLDİ",
+        "en": "TOTALLY ABANDONED"
+      },
+      "subtitle": {
+        "tr": "Son Sakinler · Sessiz Kalıntılar",
+        "en": "Last Residents · Silent Remnants"
+      },
+      "narration": {
+        "tr": "On sekizinci yüzyılın sonuna gelindiğinde Ani'de tek bir insan bile kalmamıştı.",
+        "en": "By the end of the eighteenth century, not a single human remained in Ani."
+      },
+      "population": 10000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 240,
+        "pitchDeg": 28,
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Günümüz Mirası",
+        "en": "Modern Heritage"
+      },
+      "flagColor": "#DAA520",
+      "year": {
+        "tr": "M.S. 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "DÜNYA MİRASI HAYALET ŞEHİR",
+        "en": "WORLD HERITAGE GHOST TOWN"
+      },
+      "subtitle": {
+        "tr": "UNESCO Koruması · Sessiz Tarih",
+        "en": "UNESCO Protection · Silent History"
+      },
+      "narration": {
+        "tr": "Yüzyıllar sonra UNESCO listesine giren bu devasa ören yeri, bugün tüm gizemiyle ziyaretçilerini bekliyor.",
+        "en": "Entering the UNESCO list centuries later, this massive archaeological site now awaits visitors with all its mystery."
+      },
+      "population": 10000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 310,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          15,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
