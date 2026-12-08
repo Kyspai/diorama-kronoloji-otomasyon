@@ -1,0 +1,530 @@
+{
+  "slug": "kudus-3000",
+  "seed": 4040,
+  "cityName": {
+    "tr": "KUDÜS",
+    "en": "JERUSALEM"
+  },
+  "spanLabel": {
+    "tr": "3.000 YIL",
+    "en": "3,000 YEARS"
+  },
+  "title": {
+    "tr": "40 Kez El Değiştiren Kudüs'ün Sırrı",
+    "en": "The Secret Behind Jerusalem's 40 Occupations"
+  },
+  "openingHook": {
+    "tr": "40 kez yıkıldı, her defasında küllerinden doğdu.",
+    "en": "Destroyed 40 times, it rose from the ashes every single time."
+  },
+  "commentPoll": {
+    "tr": "Sence bu şehrin gerçek sahibi kim? Yorumlarda buluşalım 👇",
+    "en": "Who do you think is the true owner of this city? Let us know 👇"
+  },
+  "outroHeadline": {
+    "tr": "Tarih meraklısı arkadaşına gönder",
+    "en": "Send this to a history lover friend"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Tarih boyunca kırk kez el değiştiren bu taşlar, aslında geleceğin de kimin olacağını fısıldıyor.",
+    "en": "These stones, changing hands forty times throughout history, actually whisper who the future belongs to."
+  },
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -10,
+      "z": -10
+    }
+  },
+  "structures": [
+    {
+      "id": "suleyman_mabedi",
+      "type": "classical-temple",
+      "x": 20,
+      "z": -20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "ancient_citadel_1",
+      "type": "ancient-citadel",
+      "x": -10,
+      "z": -10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "city_walls_east",
+      "type": "city-walls",
+      "x": 40,
+      "z": 0,
+      "bornAtNode": 1
+    },
+    {
+      "id": "city_walls_west",
+      "type": "city-walls",
+      "x": -40,
+      "z": 0,
+      "bornAtNode": 1
+    },
+    {
+      "id": "amphitheater_roman",
+      "type": "amphitheater",
+      "x": -30,
+      "z": 30,
+      "bornAtNode": 2
+    },
+    {
+      "id": "aqueduct_jerusalem",
+      "type": "aqueduct",
+      "x": 10,
+      "z": 50,
+      "bornAtNode": 2
+    },
+    {
+      "id": "kubbetus_sahra",
+      "type": "dome-monument",
+      "x": 15,
+      "z": -15,
+      "bornAtNode": 3
+    },
+    {
+      "id": "minaret_spire_1",
+      "type": "minaret-spire",
+      "x": 25,
+      "z": -5,
+      "bornAtNode": 3
+    },
+    {
+      "id": "crusader_castle",
+      "type": "ancient-citadel",
+      "x": -25,
+      "z": -25,
+      "bornAtNode": 4
+    },
+    {
+      "id": "saladin_walls",
+      "type": "city-walls",
+      "x": 0,
+      "z": -50,
+      "bornAtNode": 5
+    },
+    {
+      "id": "kanuni_walls",
+      "type": "city-walls",
+      "x": -50,
+      "z": -50,
+      "bornAtNode": 6
+    },
+    {
+      "id": "clock_tower_old",
+      "type": "clock-tower",
+      "x": -5,
+      "z": 5,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern_district_west",
+      "type": "modern-district",
+      "x": 70,
+      "z": 70,
+      "bornAtNode": 7
+    },
+    {
+      "id": "stone_bridge_modern",
+      "type": "stone-bridge",
+      "x": 40,
+      "z": 40,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Tapınak Dağı",
+        "en": "Temple Mount"
+      },
+      "x": 20,
+      "z": -20,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Eski Şehir",
+        "en": "Old City"
+      },
+      "x": 0,
+      "z": 0,
+      "yOffset": 12,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Kanuni Surları",
+        "en": "Walls of Suleiman"
+      },
+      "x": -50,
+      "z": -50,
+      "yOffset": 15,
+      "bornAtNode": 6
+    },
+    {
+      "name": {
+        "tr": "Modern Kudüs",
+        "en": "Modern Jerusalem"
+      },
+      "x": 70,
+      "z": 70,
+      "yOffset": 18,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÖ 1000",
+        "en": "1000 BC"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "MÖ 1000",
+        "en": "1000 BC"
+      },
+      "title": {
+        "tr": "KRAL DAVUT'UN ŞEHRİ",
+        "en": "CITY OF KING DAVID"
+      },
+      "subtitle": {
+        "tr": "Makedonya Tepeleri · İlk Yerleşim",
+        "en": "Macedonian Hills · First Settlement"
+      },
+      "narration": {
+        "tr": "Kral Davut'un Jebusitleri yenmesiyle Kudüs, İsrail Krallığı'nın başkenti ilan edildi.",
+        "en": "When King David defeated the Jebusites, Jerusalem was declared the capital of the Kingdom of Israel."
+      },
+      "population": 3000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÖ 586",
+        "en": "586 BC"
+      },
+      "flagColor": "#8E2800",
+      "year": {
+        "tr": "MÖ 586",
+        "en": "586 BC"
+      },
+      "title": {
+        "tr": "BÜYÜK Babil KUŞATMASI",
+        "en": "GREAT BABYLONIAN SIEGE"
+      },
+      "subtitle": {
+        "tr": "Nebukadnetzar · Sürgün Dönemi",
+        "en": "Nebuchadnezzar · Exile Era"
+      },
+      "narration": {
+        "tr": "Nebukadnetzar'ın orduları Süleyman Mabedi'ni yıkarak halkı Babil'e sürgün etti.",
+        "en": "Nebuchadnezzar's armies destroyed Solomon's Temple and exiled the people to Babylon."
+      },
+      "population": 1200,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Babilliler mabedi yıktıktan sonra şehir yaklaşık 50 yıl tamamen boş kaldı.",
+        "en": "After destroying the temple, the city remained completely empty for nearly 50 years."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 40,
+        "lookAt": [
+          10,
+          2,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 70",
+        "en": "70 AD"
+      },
+      "flagColor": "#7A0000",
+      "year": {
+        "tr": "MS 70",
+        "en": "70 AD"
+      },
+      "title": {
+        "tr": "ROMA YIKIMI",
+        "en": "THE ROMAN DESTRUCTION"
+      },
+      "subtitle": {
+        "tr": "Titus · İkinci Tapınak'ın Sonu",
+        "en": "Titus · Fall of the Second Temple"
+      },
+      "narration": {
+        "tr": "Roma İmparatoru Titus'un kuşatması sonucu İkinci Tapınak tamamen yakıldı.",
+        "en": "As a result of Roman Emperor Titus's siege, the Second Temple was completely burned down."
+      },
+      "population": 5000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 35,
+        "lookAt": [
+          -10,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 638",
+        "en": "638 AD"
+      },
+      "flagColor": "#0F52BA",
+      "year": {
+        "tr": "MS 638",
+        "en": "638 AD"
+      },
+      "title": {
+        "tr": "İSLAM MİMARİSİNİN DOĞUŞU",
+        "en": "RISE OF ISLAMIC ARCHITECTURE"
+      },
+      "subtitle": {
+        "tr": "Hz. Ömer · Barışçıl Giriş",
+        "en": "Caliph Umar · Peaceful Entry"
+      },
+      "narration": {
+        "tr": "Halife Ömer şehri kan dökmeden teslim aldı ve İslam'ın ilk büyük anıtları yükseldi.",
+        "en": "Caliph Umar took the city without bloodshed, and Islam's first great monuments rose."
+      },
+      "population": 15000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 30,
+        "lookAt": [
+          15,
+          4,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 1099",
+        "en": "1099 AD"
+      },
+      "flagColor": "#4B0082",
+      "year": {
+        "tr": "MS 1099",
+        "en": "1099 AD"
+      },
+      "title": {
+        "tr": "HAÇLI İŞGALİ",
+        "en": "THE CRUSADER INVASION"
+      },
+      "subtitle": {
+        "tr": "Kanlı Kuşatma · Latin Krallığı",
+        "en": "Bloody Siege · Latin Kingdom"
+      },
+      "narration": {
+        "tr": "Birinci Haçlı Seferi'nde Kudüs'ü ele geçiren Avrupalı şövalyeler büyük bir katliam yaptı.",
+        "en": "European knights who captured Jerusalem during the First Crusade committed a massive massacre."
+      },
+      "population": 8000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Haçlılar Kudüs'ü aldıklarında atların dizlerine kadar kan içinde sokaklarda yürüdüler.",
+        "en": "When the Crusaders took Jerusalem, they rode through streets knee-deep in blood."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 44,
+        "lookAt": [
+          -25,
+          3,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 1187",
+        "en": "1187 AD"
+      },
+      "flagColor": "#006400",
+      "year": {
+        "tr": "MS 1187",
+        "en": "1187 AD"
+      },
+      "title": {
+        "tr": "SELAHADDİN EYYÜBİ'NİN FETHİ",
+        "en": "CONQUEST BY SALADIN"
+      },
+      "subtitle": {
+        "tr": "Hıttin Zaferi · Hoşgörü Dönemi",
+        "en": "Battle of Hattin · Era of Tolerance"
+      },
+      "narration": {
+        "tr": "Selahaddin Eyyübi Hıttin'de Haçlıları bozguna uğratarak Kudüs'ü yeniden İslam topraklarına kattı.",
+        "en": "Saladin defeated the Crusaders at Hattin and brought Jerusalem back under Islamic rule."
+      },
+      "population": 20000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 32,
+        "lookAt": [
+          0,
+          0,
+          -50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MS 1538",
+        "en": "1538 AD"
+      },
+      "flagColor": "#D4AF37",
+      "year": {
+        "tr": "MS 1538",
+        "en": "1538 AD"
+      },
+      "title": {
+        "tr": "KANUNİ SURLARI",
+        "en": "WALLS OF SULEIMAN"
+      },
+      "subtitle": {
+        "tr": "Osmanlı Barışı · Bugüne Kalan Silüet",
+        "en": "Ottoman Peace · Silhouette Remaining Today"
+      },
+      "narration": {
+        "tr": "Kanuni Sultan Süleyman şehri surlarla çevirerek bugünkü ikonik Eski Şehir silüetini oluşturdu.",
+        "en": "Suleiman the Magnificent surrounded the city with walls, creating today's iconic Old City silhouette."
+      },
+      "population": 30000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 38,
+        "lookAt": [
+          -50,
+          6,
+          -50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "flagColor": "#2F4F4F",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "MODERN ÇAĞIN KAVŞAĞI",
+        "en": "CROSSROADS OF THE MODERN ERA"
+      },
+      "subtitle": {
+        "tr": "Milyonların Başkenti · Yaşayan Tarih",
+        "en": "Capital of Millions · Living History"
+      },
+      "narration": {
+        "tr": "Antik surların gölgesinde büyüyen modern metropol, üç büyük dinin kalbi olmaya devam ediyor.",
+        "en": "Growing in the shadow of ancient walls, the modern metropolis remains the heart of three major religions."
+      },
+      "population": 950000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 44,
+        "lookAt": [
+          70,
+          10,
+          70
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

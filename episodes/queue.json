@@ -478,7 +478,7 @@
     {
       "slug": "hasankeyf-12000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-08T06:09:51.233Z",
       "tags": [
         "hasankeyf",
@@ -487,7 +487,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/ffvDyizALVs",
+      "instagramId": "18041585471657925",
+      "publishedAt": "2026-12-08T09:41:34.220Z"
     },
     {
       "slug": "iskenderiye-feneri",
@@ -496,6 +499,20 @@
       "generatedAt": "2026-12-08T08:13:09.352Z",
       "tags": [
         "iskenderiye",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "kudus-3000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T09:47:14.269Z",
+      "tags": [
+        "kudus",
         "tarih",
         "katmantarih",
         "3ddiorama",
