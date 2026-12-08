@@ -495,7 +495,7 @@
     {
       "slug": "iskenderiye-feneri",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-08T08:13:09.352Z",
       "tags": [
         "iskenderiye",
@@ -504,7 +504,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/XVQlzQ-BqtQ",
+      "instagramId": "18175109998469107",
+      "publishedAt": "2026-12-08T14:06:02.352Z"
     },
     {
       "slug": "kudus-3000",
