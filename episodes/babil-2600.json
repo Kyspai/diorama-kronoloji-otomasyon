@@ -1,0 +1,546 @@
+{
+  "slug": "babil-2600",
+  "seed": 84920,
+  "cityName": {
+    "tr": "BABİL",
+    "en": "BABYLON"
+  },
+  "spanLabel": {
+    "tr": "2.600 YIL",
+    "en": "2,600 YEARS"
+  },
+  "title": {
+    "tr": "Babil Asma Bahçeleri Hakkında Saklanan Gerçek",
+    "en": "The Hidden Truth Behind the Hanging Gardens of Babylon"
+  },
+  "openingHook": {
+    "tr": "Günde yüz ton su, sıfır motor, tek bir bahçe.",
+    "en": "A hundred tons of water, zero motors, one garden."
+  },
+  "commentPoll": {
+    "tr": "Sence Asma Bahçeler gerçekten var mıydı yoksa bir antik mit miydi? Yorumlarda tartışalım 👇",
+    "en": "Do you think the Hanging Gardens truly existed or were they an ancient myth? Debate below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Babilli arkadaşına gönder",
+    "en": "Send this to a friend from Babylon"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Fırat'ın bereketiyle yükselen bu rüya, bugün bile çölün ortasında günde yüz ton suyu göğe taşıyan o dehanın izini fısıldar.",
+    "en": "Born from the Euphrates, this ancient vision still whispers the genius of lifting a hundred tons of water straight into the desert sky."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 18,
+    "riverFrequency": 0.015,
+    "riverWidth": 22,
+    "citadelHill": {
+      "x": -42,
+      "z": -22
+    }
+  },
+  "structures": [
+    {
+      "id": "ishtar-gate-citadel",
+      "type": "ancient-citadel",
+      "x": -42,
+      "z": -22,
+      "bornAtNode": 0
+    },
+    {
+      "id": "inner-city-walls",
+      "type": "city-walls",
+      "x": -30,
+      "z": -50,
+      "bornAtNode": 0
+    },
+    {
+      "id": "etemenanki-ziggurat",
+      "type": "pyramid",
+      "x": 48,
+      "z": -35,
+      "bornAtNode": 0
+    },
+    {
+      "id": "esagila-temple",
+      "type": "classical-temple",
+      "x": 35,
+      "z": 15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "euphrates-bridge",
+      "type": "stone-bridge",
+      "x": 2,
+      "z": -5,
+      "bornAtNode": 0
+    },
+    {
+      "id": "residential-brick-quarter",
+      "type": "sandstone-cluster",
+      "x": -85,
+      "z": 40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "hanging-gardens-terraces",
+      "type": "forest-grove",
+      "x": -22,
+      "z": -8,
+      "bornAtNode": 1
+    },
+    {
+      "id": "water-screw-aqueduct",
+      "type": "aqueduct",
+      "x": -10,
+      "z": -12,
+      "bornAtNode": 1
+    },
+    {
+      "id": "royal-palace-gardens",
+      "type": "forest-grove",
+      "x": -60,
+      "z": -30,
+      "bornAtNode": 1
+    },
+    {
+      "id": "lion-monument",
+      "type": "obelisk-monument",
+      "x": -25,
+      "z": -36,
+      "bornAtNode": 2
+    },
+    {
+      "id": "ancient-shrine-dome",
+      "type": "dome-monument",
+      "x": 80,
+      "z": 55,
+      "bornAtNode": 4
+    },
+    {
+      "id": "koldewey-expedition-station",
+      "type": "train-station",
+      "x": 105,
+      "z": -75,
+      "bornAtNode": 5
+    },
+    {
+      "id": "modern-reconstruction-palace",
+      "type": "grid-quarter",
+      "x": -95,
+      "z": -65,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-highway-bridge",
+      "type": "modern-bridge",
+      "x": 6,
+      "z": 95,
+      "bornAtNode": 7
+    },
+    {
+      "id": "visitor-center-district",
+      "type": "modern-district",
+      "x": -110,
+      "z": 80,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "İştar Kapısı",
+        "en": "Ishtar Gate"
+      },
+      "x": -42,
+      "z": -22,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Etemenanki (Babil Kulesi)",
+        "en": "Etemenanki (Tower of Babel)"
+      },
+      "x": 48,
+      "z": -35,
+      "yOffset": 24,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Asma Bahçeler",
+        "en": "Hanging Gardens"
+      },
+      "x": -22,
+      "z": -8,
+      "yOffset": 18,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Fırat Nehri",
+        "en": "Euphrates River"
+      },
+      "x": 2,
+      "z": -5,
+      "yOffset": 8,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Esagila Tapınağı",
+        "en": "Esagila Temple"
+      },
+      "x": 35,
+      "z": 15,
+      "yOffset": 14,
+      "bornAtNode": 0
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "YENİ BABİL KRALLIĞI",
+        "en": "NEO-BABYLONIAN EMPIRE"
+      },
+      "flagColor": "#244A7F",
+      "year": {
+        "tr": "MÖ 605",
+        "en": "605 BC"
+      },
+      "title": {
+        "tr": "DÜNYANIN MERKEZİ",
+        "en": "CENTER OF THE WORLD"
+      },
+      "subtitle": {
+        "tr": "Nebukadnezar Tahta Çıkıyor · Mavi Çinili Surlar",
+        "en": "Nebuchadnezzar Ascends · Glazed Blue Walls"
+      },
+      "narration": {
+        "tr": "Kral Nebukadnezar, parlak mavi sırlı tuğlalar ve aşılmaz surlarla dünyanın en zengin metropolünü baştan kurdu.",
+        "en": "King Nebuchadnezzar rebuilt the world's richest metropolis with gleaming blue glazed bricks and impenetrable walls."
+      },
+      "population": 150000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 38,
+        "pitchDeg": 34,
+        "lookAt": [
+          -15,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÜHENDİSLİK ZİRVESİ",
+        "en": "PEAK ENGINEERING"
+      },
+      "flagColor": "#2F6B38",
+      "year": {
+        "tr": "MÖ 580",
+        "en": "580 BC"
+      },
+      "title": {
+        "tr": "GÖĞE ASILAN ORMAN",
+        "en": "THE SUSPENDED FOREST"
+      },
+      "subtitle": {
+        "tr": "Fırat'tan Su Çeken Burgular · Kraliçeye Hediye",
+        "en": "Euphrates Screw Pumps · Gift to the Queen"
+      },
+      "narration": {
+        "tr": "Fırat nehrinden dev burgularla taşınan sular, çölün ortasında otuz metre yüksekliğindeki basamaklı terasları yeşertti.",
+        "en": "Giant screws lifted water straight from the Euphrates, turning thirty-meter tiered stone terraces into an oasis."
+      },
+      "population": 220000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Terasların alt katları zift ve kurşun plakalarla kaplanarak suyun saray odalarına sızması tamamen engellenmişti.",
+        "en": "The terraces were waterproofed with bitumen and lead sheets to stop irrigation leaks into royal chambers."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 44,
+        "pitchDeg": 28,
+        "lookAt": [
+          -22,
+          12,
+          -8
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "AKHAMENİŞ İSTİLASI",
+        "en": "ACHAEMENID INVASION"
+      },
+      "flagColor": "#8C1D1D",
+      "year": {
+        "tr": "MÖ 539",
+        "en": "539 BC"
+      },
+      "title": {
+        "tr": "NEHRİ ÇEVİREN KUŞATMA",
+        "en": "DIVERTING THE RIVER"
+      },
+      "subtitle": {
+        "tr": "Büyük Kiros'un Gece Baskını · Direnişsiz Düşüş",
+        "en": "Cyrus the Great's Night Raid · Fall Without Fight"
+      },
+      "narration": {
+        "tr": "Pers ordusu Fırat yatağını bir gecede yönlendirip sığlaşan nehir tabanından şehre girerek Babil egemenliğine son verdi.",
+        "en": "The Persian army diverted the Euphrates overnight and marched dryshod into the city, ending Babylonian rule."
+      },
+      "population": 85000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 25,
+        "pitchDeg": 38,
+        "lookAt": [
+          5,
+          6,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "HELENİSTİK DÖNEM",
+        "en": "HELLENISTIC PERIOD"
+      },
+      "flagColor": "#B48A2C",
+      "year": {
+        "tr": "MÖ 323",
+        "en": "323 BC"
+      },
+      "title": {
+        "tr": "İSKENDER'İN SON NEFESİ",
+        "en": "ALEXANDER'S LAST BREATH"
+      },
+      "subtitle": {
+        "tr": "Doğu Seferinin Sonu · Terk Edilen Başkent",
+        "en": "End of Eastern Conquest · Abandoned Capital"
+      },
+      "narration": {
+        "tr": "Büyük İskender imparatorluk başkenti yapmak istediği Nebukadnezar sarayında ansızın can verince şehir kaderine terk edildi.",
+        "en": "Alexander died suddenly inside Nebuchadnezzar's royal palace, leaving his planned imperial capital to wither."
+      },
+      "population": 60000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "İskender Etemenanki kulesini baştan yapmak için on bin askere enkazı temizletti ancak kuleyi bitiremeden öldü.",
+        "en": "Alexander used ten thousand troops to clear Etemenanki's rubble, but died before rebuilding could begin."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 30,
+        "lookAt": [
+          -38,
+          8,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "ORTA ÇAĞ TERK EDİLİŞİ",
+        "en": "MEDIEVAL DESOLATION"
+      },
+      "flagColor": "#545454",
+      "year": {
+        "tr": "1258",
+        "en": "1258 AD"
+      },
+      "title": {
+        "tr": "KUMLAR VE AYAZ",
+        "en": "SANDS AND FROST"
+      },
+      "subtitle": {
+        "tr": "Moğol Akınları Sonrası · Çölün Derin Sessizliği",
+        "en": "Post-Mongol Collapse · Desert Silence"
+      },
+      "narration": {
+        "tr": "Sulama kanalları çöken antik harika, kışın buz kesen çöl rüzgarları ve devasa kum tepeleri altında kayboldu.",
+        "en": "With irrigation canals ruined, the ancient wonder vanished beneath biting winter winds and desert sand dunes."
+      },
+      "population": 2500,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 32,
+        "pitchDeg": 42,
+        "lookAt": [
+          -10,
+          4,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "ARKEOLOJİ ÇAĞI",
+        "en": "AGE OF ARCHAEOLOGY"
+      },
+      "flagColor": "#1D3A5F",
+      "year": {
+        "tr": "1899",
+        "en": "1899 AD"
+      },
+      "title": {
+        "tr": "GÖMÜLÜ ŞEHRİN DİRİLİŞİ",
+        "en": "RESURRECTION OF THE RUINS"
+      },
+      "subtitle": {
+        "tr": "Robert Koldewey Kazıları · Berlin Tren Yolu",
+        "en": "Robert Koldewey Digs · Berlin-Baghdad Rails"
+      },
+      "narration": {
+        "tr": "Alman arkeolog Koldewey, buharlı tren hatlarının gölgesinde İştar Kapısı'nın binlerce parça çinisini gün ışığına çıkardı.",
+        "en": "Beside newly laid railway tracks, archaeologist Koldewey unearthed thousands of glazed fragments of the Ishtar Gate."
+      },
+      "population": 12000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 32,
+        "lookAt": [
+          -35,
+          10,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MODERN RESTORASYON",
+        "en": "MODERN RESTORATION"
+      },
+      "flagColor": "#8C6A30",
+      "year": {
+        "tr": "1988",
+        "en": "1988 AD"
+      },
+      "title": {
+        "tr": "TUĞLALARIN ÜZERİNE İSİM",
+        "en": "NAMES ETCHED IN BRICK"
+      },
+      "subtitle": {
+        "tr": "Saddam Hüseyin Sarayı · Arkeolojik Tartışma",
+        "en": "Saddam Hussein's Palace · Heritage Controversy"
+      },
+      "narration": {
+        "tr": "Orijinal Babil kalıntılarının üstüne dikilen devasa saray duvarlarına modern hükümdarın mühürleri kazındı.",
+        "en": "A modern fortress rose right atop Babylon's original foundations, stamped with the modern ruler's name."
+      },
+      "population": 45000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 36,
+        "lookAt": [
+          -60,
+          12,
+          -40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "DÜNYA MİRASI",
+        "en": "WORLD HERITAGE"
+      },
+      "flagColor": "#0F52BA",
+      "year": {
+        "tr": "2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "ÇÖLÜN SONSUZ GİZEMİ",
+        "en": "ETERNAL DESERT MYSTERY"
+      },
+      "subtitle": {
+        "tr": "UNESCO Koruması · Asılı Bahçelerin İzinde",
+        "en": "UNESCO Protection · Tracing Suspended Wonders"
+      },
+      "narration": {
+        "tr": "Hille kıyısında parıldayan bu kadim topraklar, gökyüzüne meydan okuyan o yeşil harikanın sırrını hala saklıyor.",
+        "en": "Glowing along modern Hillah, these ancient plains guard the timeless puzzle of a garden built against the sky."
+      },
+      "population": 98000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 28,
+        "lookAt": [
+          -15,
+          10,
+          -10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

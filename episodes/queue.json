@@ -529,10 +529,27 @@
     {
       "slug": "ani-1500",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-08T16:03:03.985Z",
       "tags": [
         "ani",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/fUFntAIyuwM",
+      "instagramId": "17970766887239464",
+      "publishedAt": "2026-12-08T19:36:52.682Z"
+    },
+    {
+      "slug": "babil-2600",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T19:39:06.020Z",
+      "tags": [
+        "babil",
         "tarih",
         "katmantarih",
         "3ddiorama",
