@@ -1,0 +1,528 @@
+{
+  "slug": "iskenderiye-feneri",
+  "seed": 98765,
+  "cityName": {
+    "tr": "İSKENDERİYE",
+    "en": "ALEXANDRIA"
+  },
+  "spanLabel": {
+    "tr": "1.600 YIL",
+    "en": "1,600 YEARS"
+  },
+  "title": {
+    "tr": "Dünyanın 7 Harikası Neden Bir Gecede Yok Oldu?",
+    "en": "Why Did a Wonder of the World Vanish Overnight?"
+  },
+  "openingHook": {
+    "tr": "130 metre yükseklik, tek depremle denize gömüldü.",
+    "en": "130 meters tall, swallowed by the sea in one quake."
+  },
+  "commentPoll": {
+    "tr": "Sence feneri en çok ne yıktı: Doğa mı insan mı? 👇",
+    "en": "What destroyed it more: Nature or humans? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Tarih meraklısı arkadaşına gönder",
+    "en": "Send this to a history enthusiast friend"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Dalgaların altındaki o devasa kalıntılar, işte bu yüzden hala çağları aşmaya devam ediyor.",
+    "en": "Those massive ruins beneath the waves are precisely why it continues to transcend ages."
+  },
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.016,
+    "riverWidth": 0,
+    "coastOffset": 78,
+    "citadelHill": {
+      "x": -20,
+      "z": 20
+    }
+  },
+  "structures": [
+    {
+      "id": "fener-ana",
+      "type": "lighthouse",
+      "x": -30,
+      "z": 10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "pharos-saray",
+      "type": "classical-temple",
+      "x": -50,
+      "z": 30,
+      "bornAtNode": 0
+    },
+    {
+      "id": "iskender-saray",
+      "type": "ancient-citadel",
+      "x": 20,
+      "z": 25,
+      "bornAtNode": 0
+    },
+    {
+      "id": "liman-duvari",
+      "type": "city-walls",
+      "x": 0,
+      "z": 45,
+      "bornAtNode": 1
+    },
+    {
+      "id": "bati-limani",
+      "type": "sandstone-cluster",
+      "x": -80,
+      "z": 40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "museion-kutup",
+      "type": "classical-temple",
+      "x": 40,
+      "z": 35,
+      "bornAtNode": 2
+    },
+    {
+      "id": "dogu-mahalle",
+      "type": "grid-quarter",
+      "x": 60,
+      "z": 20,
+      "bornAtNode": 2
+    },
+    {
+      "id": "seraion-tapinak",
+      "type": "dome-monument",
+      "x": 10,
+      "z": -20,
+      "bornAtNode": 3
+    },
+    {
+      "id": "su-kemeri",
+      "type": "aqueduct",
+      "x": -60,
+      "z": -10,
+      "bornAtNode": 4
+    },
+    {
+      "id": "bizans-kilise",
+      "type": "dome-monument",
+      "x": 30,
+      "z": -40,
+      "bornAtNode": 4
+    },
+    {
+      "id": "arap-surleri",
+      "type": "city-walls",
+      "x": -20,
+      "z": -30,
+      "bornAtNode": 5
+    },
+    {
+      "id": "kayitbay-temel",
+      "type": "ancient-citadel",
+      "x": -30,
+      "z": 10,
+      "bornAtNode": 6
+    },
+    {
+      "id": "osmanli-cami",
+      "type": "minaret-spire",
+      "x": -25,
+      "z": 15,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-iskenderiye",
+      "type": "modern-district",
+      "x": 50,
+      "z": -50,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Pharos Adası",
+        "en": "Pharos Island"
+      },
+      "x": -30,
+      "z": 10,
+      "yOffset": 20,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Büyük Liman",
+        "en": "Great Harbor"
+      },
+      "x": 10,
+      "z": 50,
+      "yOffset": 10,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Antik Kütüphane",
+        "en": "Ancient Library"
+      },
+      "x": 40,
+      "z": 35,
+      "yOffset": 15,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Kayitbay Kalesi",
+        "en": "Citadel of Qaitbay"
+      },
+      "x": -30,
+      "z": 10,
+      "yOffset": 16,
+      "bornAtNode": 6
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Antik Dönem",
+        "en": "Ancient Era"
+      },
+      "flagColor": "#C59B27",
+      "year": {
+        "tr": "MÖ 280",
+        "en": "280 BC"
+      },
+      "title": {
+        "tr": "PHAROS ADASI'NDA YÜKSELEN DEV",
+        "en": "THE GIANT RISING ON PHAROS"
+      },
+      "subtitle": {
+        "tr": "130 Metre · Bronz Heykel · Ateş Aynası",
+        "en": "130 Meters · Bronze Statue · Fire Mirror"
+      },
+      "narration": {
+        "tr": "Ptolemaios krallığı, elli kilometre öteden görünen devasa feneri Pharos adasına inşa etti.",
+        "en": "The Ptolemaic kingdom built the colossal lighthouse, visible from fifty kilometers away, on Pharos island."
+      },
+      "population": 120000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Fenerin tepesindeki bronz heykelin Zeus veya Poseidon olduğu hala tartışılıyor.",
+        "en": "Scholars still debate whether the bronze statue atop was Zeus or Poseidon."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 25,
+        "pitchDeg": 35,
+        "lookAt": [
+          -30,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Helenistik Zirve",
+        "en": "Hellenistic Peak"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MS 1. Yüzyıl",
+        "en": "1st Century AD"
+      },
+      "title": {
+        "tr": "AKDENİZ'İN TİCARET VE BİLİM MERKEZİ",
+        "en": "THE HUB OF TRADE AND SCIENCE"
+      },
+      "subtitle": {
+        "tr": "Kütüphane · Güvenli Liman · Yüz Binlerce Gemi",
+        "en": "Library · Safe Harbor · Hundreds of Thousands of Ships"
+      },
+      "narration": {
+        "tr": "Gündüzleri dev aynadan yansıyan güneş ışığı, geceleri ise yakılan ateş denizcilere yol gösterdi.",
+        "en": "Sunlight reflected from the giant mirror guided sailors by day, and blazing fires guided them by night."
+      },
+      "population": 300000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 40,
+        "lookAt": [
+          0,
+          5,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Period"
+      },
+      "flagColor": "#A33333",
+      "year": {
+        "tr": "MS 200",
+        "en": "200 AD"
+      },
+      "title": {
+        "tr": "İMPARATORLUĞUN GÖZ BEBEĞİ",
+        "en": "THE EMPIRE'S CROWN JEWEL"
+      },
+      "subtitle": {
+        "tr": "Roma Egemenliği · Ticaret Yolları · Kültür Başkenti",
+        "en": "Roman Rule · Trade Routes · Cultural Capital"
+      },
+      "narration": {
+        "tr": "Roma idaresinde fener bakımdan geçirildi ve şehrin etrafındaki surlar güçlendirildi.",
+        "en": "Under Roman administration, the lighthouse underwent maintenance and city walls were reinforced."
+      },
+      "population": 400000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 35,
+        "lookAt": [
+          20,
+          0,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Era"
+      },
+      "flagColor": "#2E5B88",
+      "year": {
+        "tr": "MS 600",
+        "en": "600 AD"
+      },
+      "title": {
+        "tr": "DİNİ DÖNÜŞÜM VE İLK HASARLAR",
+        "en": "RELIGIOUS SHIFT AND INITIAL DAMAGE"
+      },
+      "subtitle": {
+        "tr": "Hristiyanlaşma · Siyasi Çalkantılar · Fırtınalar",
+        "en": "Christianization · Political Turmoil · Storms"
+      },
+      "narration": {
+        "tr": "Şiddetli fırtınalar ve ilk büyük depremler fenerin üst katlarına ciddi zararlar vermeye başladı.",
+        "en": "Severe storms and the first major earthquakes began to inflict serious damage on the upper tiers."
+      },
+      "population": 250000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 44,
+        "lookAt": [
+          -30,
+          15,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "İslam Dönemi",
+        "en": "Islamic Period"
+      },
+      "flagColor": "#236B43",
+      "year": {
+        "tr": "MS 900",
+        "en": "900 AD"
+      },
+      "title": {
+        "tr": "MİNAREYE DÖNÜŞEN ANTİK YAPI",
+        "en": "THE ANCIENT STRUCTURE CONVERTED TO A MINARET"
+      },
+      "subtitle": {
+        "tr": "Abbasiler · Onarım Çalışmaları · Yeni Mimari",
+        "en": "Abbasids · Repair Works · New Architecture"
+      },
+      "narration": {
+        "tr": "Yıkılan üst kat sökülerek yerine cami minaresine benzer kare bir kat inşa edildi.",
+        "en": "The ruined upper tier was dismantled and replaced with a square level resembling a mosque minaret."
+      },
+      "population": 180000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -30,
+        "pitchDeg": 35,
+        "lookAt": [
+          -30,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Yıkım",
+        "en": "The Great Destruction"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "MS 1303",
+        "en": "1303 AD"
+      },
+      "title": {
+        "tr": "GİRİT DEPREMİ VE TARİHİN SİLİNİŞİ",
+        "en": "CRETE EARTHQUAKE AND THE ERASING OF HISTORY"
+      },
+      "subtitle": {
+        "tr": "Felaket · Enkaz · Denize Çöküş",
+        "en": "Catastrophe · Rubble · Collapse into the Sea"
+      },
+      "narration": {
+        "tr": "Girit'te meydana gelen dev deprem, bin yıllık antik feneri tamamen sarsarak sulara gömdü.",
+        "en": "A massive earthquake centered in Crete violently shook the millennia-old lighthouse, plunging it into the sea."
+      },
+      "population": 90000,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Depremin şiddeti o kadar büyüktü ki fenerin taşları limanı doldurmak için kullanıldı.",
+        "en": "The earthquake's magnitude was so great that the lighthouse stones were used to fill the harbor."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 44,
+        "lookAt": [
+          -30,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Era"
+      },
+      "flagColor": "#990000",
+      "year": {
+        "tr": "MS 1480",
+        "en": "1480 AD"
+      },
+      "title": {
+        "tr": "ENKAZ ÜZERİNDE YÜKSELEN KALE",
+        "en": "THE CITADEL RISING ON THE RUINS"
+      },
+      "subtitle": {
+        "tr": "Memlukler · Kayıtbay Kalesi · Stratejik Savunma",
+        "en": "Mamluks · Citadel of Qaitbay · Strategic Defense"
+      },
+      "narration": {
+        "tr": "Memluk Sultanı Kayıtbay, fenerin devasa kalıntılarını kullanarak kıyıya sağlam bir kale inşa etti.",
+        "en": "Mamluk Sultan Qaitbay used the massive ruins of the lighthouse to build a sturdy fortress on the coast."
+      },
+      "population": 110000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 30,
+        "lookAt": [
+          -30,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#111111",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "SUALTI ARKEOLOJİSİNİN HAZİNESİ",
+        "en": "THE TREASURE OF UNDERWATER ARCHAEOLOGY"
+      },
+      "subtitle": {
+        "tr": "Kayıp Sütunlar · Modern Sahil · Sualtı Kalıntıları",
+        "en": "Lost Pillars · Modern Coast · Submerged Ruins"
+      },
+      "narration": {
+        "tr": "Bugün Akdeniz'in serin sularında yatan o dev kalıntılar, geçmişin tüm görkemini saklamaya devam ediyor.",
+        "en": "Those giant ruins resting today in the cool waters of the Mediterranean continue to hide all the glory of the past."
+      },
+      "population": 5500000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 180,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          20,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

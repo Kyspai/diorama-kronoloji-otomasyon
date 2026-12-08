@@ -461,7 +461,7 @@
     {
       "slug": "aspendos-2000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-08T02:08:08.574Z",
       "tags": [
         "aspendos",
@@ -470,7 +470,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/IFqI-kb5uBw",
+      "instagramId": "18100486628665530",
+      "publishedAt": "2026-12-08T08:11:15.270Z"
     },
     {
       "slug": "hasankeyf-12000",
@@ -479,6 +482,20 @@
       "generatedAt": "2026-12-08T06:09:51.233Z",
       "tags": [
         "hasankeyf",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "iskenderiye-feneri",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-08T08:13:09.352Z",
+      "tags": [
+        "iskenderiye",
         "tarih",
         "katmantarih",
         "3ddiorama",
