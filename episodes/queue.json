@@ -580,7 +580,7 @@
     {
       "slug": "petra-2400",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T06:52:48.536Z",
       "tags": [
         "petra",
@@ -589,7 +589,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/LA7PFISgs08",
+      "instagramId": "18030713345947795",
+      "publishedAt": "2026-12-09T10:35:17.264Z"
     },
     {
       "slug": "semerkant-2700",
@@ -598,6 +601,20 @@
       "generatedAt": "2026-12-09T08:52:52.845Z",
       "tags": [
         "semerkant",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "bagdat-1250",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-09T10:38:36.208Z",
+      "tags": [
+        "bagdat",
         "tarih",
         "katmantarih",
         "3ddiorama",
