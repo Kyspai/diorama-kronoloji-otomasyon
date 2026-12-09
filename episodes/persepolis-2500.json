@@ -1,0 +1,538 @@
+{
+  "slug": "persepolis-2500",
+  "seed": 48291,
+  "cityName": {
+    "tr": "Persepolis",
+    "en": "Persepolis"
+  },
+  "spanLabel": {
+    "tr": "MÖ 518 - 2026",
+    "en": "518 BCE - 2026"
+  },
+  "title": {
+    "tr": "İmparatorluk Başkentinin Tek Gecede Kül Oluşunun Asıl Nedeni",
+    "en": "The Real Reason an Imperial Capital Burned to Ashes in One Night"
+  },
+  "openingHook": {
+    "tr": "Tek bir meşale üç kıtanın servetini kül etti.",
+    "en": "A single torch turned the wealth of three continents into ash."
+  },
+  "commentPoll": {
+    "tr": "Sence kentin yakılması bir intikam mıydı yoksa sarhoşluk hatası mı? 👇",
+    "en": "Do you think burning the city was planned revenge or drunken recklessness? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Tarih meraklısı arkadaşına gönder",
+    "en": "Send this to a history enthusiast friend"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Taş kabartmalarda donup kalan tören alayı, o gece yakılan meşalenin izini bugün bile fısıldıyor.",
+    "en": "The royal procession frozen in stone reliefs still whispers the spark of that fatal night."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -25,
+      "z": -15
+    }
+  },
+  "structures": [
+    {
+      "id": "citadel-terrace",
+      "type": "ancient-citadel",
+      "x": -25,
+      "z": -15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "gate-of-nations",
+      "type": "classical-temple",
+      "x": -75,
+      "z": -12,
+      "bornAtNode": 1
+    },
+    {
+      "id": "apadana-palace",
+      "type": "sandstone-cluster",
+      "x": -20,
+      "z": 18,
+      "bornAtNode": 1
+    },
+    {
+      "id": "hundred-columns-hall",
+      "type": "sandstone-cluster",
+      "x": 35,
+      "z": 22,
+      "bornAtNode": 2
+    },
+    {
+      "id": "royal-treasury",
+      "type": "grid-quarter",
+      "x": 58,
+      "z": -28,
+      "bornAtNode": 2
+    },
+    {
+      "id": "tomb-artaxerxes",
+      "type": "obelisk-monument",
+      "x": 82,
+      "z": -75,
+      "bornAtNode": 3
+    },
+    {
+      "id": "tomb-darius",
+      "type": "obelisk-monument",
+      "x": -92,
+      "z": -82,
+      "bornAtNode": 3
+    },
+    {
+      "id": "defense-fortress-north",
+      "type": "city-walls",
+      "x": 105,
+      "z": -35,
+      "bornAtNode": 2
+    },
+    {
+      "id": "defense-fortress-south",
+      "type": "city-walls",
+      "x": -110,
+      "z": 25,
+      "bornAtNode": 2
+    },
+    {
+      "id": "royal-grove",
+      "type": "forest-grove",
+      "x": -118,
+      "z": -40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "ruined-colonnade",
+      "type": "classical-temple",
+      "x": -15,
+      "z": 22,
+      "bornAtNode": 4
+    },
+    {
+      "id": "sasanian-rock-reliefs",
+      "type": "obelisk-monument",
+      "x": 115,
+      "z": 45,
+      "bornAtNode": 5
+    },
+    {
+      "id": "archaeology-camp",
+      "type": "grid-quarter",
+      "x": -70,
+      "z": 85,
+      "bornAtNode": 6
+    },
+    {
+      "id": "visitors-pavilion",
+      "type": "modern-district",
+      "x": 65,
+      "z": 92,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Tüm Milletler Kapısı",
+        "en": "Gate of All Nations"
+      },
+      "x": -75,
+      "z": -12,
+      "yOffset": 16,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Apadana Sarayı",
+        "en": "Apadana Palace"
+      },
+      "x": -20,
+      "z": 18,
+      "yOffset": 20,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Yüz Sütunlu Salon",
+        "en": "Throne Hall of 100 Columns"
+      },
+      "x": 35,
+      "z": 22,
+      "yOffset": 18,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "İmparatorluk Hazinesi",
+        "en": "Imperial Treasury"
+      },
+      "x": 58,
+      "z": -28,
+      "yOffset": 15,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Kuh-e Rahmat Kayalıkları",
+        "en": "Mount Rahmat Necropolis"
+      },
+      "x": 82,
+      "z": -75,
+      "yOffset": 24,
+      "bornAtNode": 3
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Akamenid Şafağı",
+        "en": "Achaemenid Dawn"
+      },
+      "flagColor": "#C49A45",
+      "year": {
+        "tr": "MÖ 518",
+        "en": "518 BCE"
+      },
+      "title": {
+        "tr": "DAĞI OYARAK KURULAN TAHT",
+        "en": "A THRONE CARVED INTO BEDROCK"
+      },
+      "subtitle": {
+        "tr": "Büyük Darius · 125 Bin Metrekarelik Teras",
+        "en": "Darius the Great · 125,000 Square Meter Terrace"
+      },
+      "narration": {
+        "tr": "Büyük Darius, Rahmat Dağı eteklerinde sert kayaları tıraşlatıp devasa taş terası kurdurdu.",
+        "en": "Darius the Great carved the raw cliffside of Mount Rahmat to anchor a gargantuan stone platform."
+      },
+      "population": 12000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 38,
+        "lookAt": [
+          -25,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Dünya Başkenti",
+        "en": "World Capital"
+      },
+      "flagColor": "#992D22",
+      "year": {
+        "tr": "MÖ 486",
+        "en": "486 BCE"
+      },
+      "title": {
+        "tr": "TÜM MİLLETLERİN KAPISI",
+        "en": "THE GATE OF ALL NATIONS"
+      },
+      "subtitle": {
+        "tr": "I. Serhas · 23 Farklı Halkın Saygı Geçidi",
+        "en": "Xerxes I · Tribute Procession of 23 Nations"
+      },
+      "narration": {
+        "tr": "Serhas devasa kanatlı boğa heykellerini kapıya dikti ve yirmi üç farklı eyaletin elçilerini burada topladı.",
+        "en": "Xerxes raised colossal winged bulls at the portal, receiving delegates from twenty-three imperial provinces."
+      },
+      "population": 43000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Terasın altında işçilerin yeraltı suyuyla serinlediği 2 kilometrelik kapalı kanalizasyon ağı vardı.",
+        "en": "Beneath the stone terrace lay a 2-kilometer drainage network that also supplied cool air to the palace."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 34,
+        "lookAt": [
+          -45,
+          10,
+          5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Zirve Çağı",
+        "en": "Imperial Zenith"
+      },
+      "flagColor": "#2980B9",
+      "year": {
+        "tr": "MÖ 424",
+        "en": "424 BCE"
+      },
+      "title": {
+        "tr": "YÜZ SÜTUN VE ALTIN HAZİNE",
+        "en": "HUNDRED COLUMNS AND GOLDEN WEALTH"
+      },
+      "subtitle": {
+        "tr": "I. Artaserhas · Sedir Ağacı Tavanlar",
+        "en": "Artaxerxes I · Cedar Timber Ceilings"
+      },
+      "narration": {
+        "tr": "Lübnan'dan getirilen sedir kütükleriyle örtülen salonlar, dünyanın en büyük kraliyet servetini saklıyordu.",
+        "en": "Roofed with massive Lebanese cedar trunks, the imperial treasury guarded the wealthiest hoard on Earth."
+      },
+      "population": 52000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 26,
+        "pitchDeg": 37,
+        "lookAt": [
+          20,
+          12,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Yıkım",
+        "en": "The Great Ruin"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "MÖ 330",
+        "en": "330 BCE"
+      },
+      "title": {
+        "tr": "İSKENDER'İN İNTİKAM MEŞALESİ",
+        "en": "ALEXANDER'S TORCH OF REVENGE"
+      },
+      "subtitle": {
+        "tr": "Büyük İskender · 20 Bin Katır Yükü Ganimet",
+        "en": "Alexander the Great · 20,000 Mules of Plunder"
+      },
+      "narration": {
+        "tr": "İskender Atina'nın intikamı için sarayı ateşe verdiğinde eriyen altınlar taş oluklardan dışarı aktı.",
+        "en": "When Alexander set the palace ablaze in retribution for Athens, melted gold cascaded through stone drains."
+      },
+      "population": 7000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Yangın kütüphanedeki parşömenleri yok etti ama pişirdiği kil tabletler 2500 yıl boyunca bozulmadan kaldı.",
+        "en": "The inferno destroyed royal parchments but accidentally baked clay administrative tablets, preserving them forever."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 30,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Sessizlik ve Kar",
+        "en": "Silence and Snow"
+      },
+      "flagColor": "#5D6D7E",
+      "year": {
+        "tr": "MS 260",
+        "en": "260 CE"
+      },
+      "title": {
+        "tr": "KAYALARA KAZINAN ZAFER",
+        "en": "TRIUMPH CARVED IN CLIFFS"
+      },
+      "subtitle": {
+        "tr": "I. Şapur · Roma İmparatoruna Karşı Zafer",
+        "en": "Shapur I · Victory Over Roman Emperors"
+      },
+      "narration": {
+        "tr": "Sasaniler harabelere dokunmadı, onun yerine yanı başındaki dik kayalıklara mağrur zafer kabartmaları kazıdı.",
+        "en": "The Sasanians left the ruins intact, sculpting their monumental imperial victories directly onto adjacent cliffs."
+      },
+      "population": 4500,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 42,
+        "lookAt": [
+          60,
+          8,
+          25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Toprağın Altında",
+        "en": "Buried In Sand"
+      },
+      "flagColor": "#7D6608",
+      "year": {
+        "tr": "1621",
+        "en": "1621"
+      },
+      "title": {
+        "tr": "ÇİVİ YAZISININ KEŞFİ",
+        "en": "DISCOVERY OF CUNEIFORM"
+      },
+      "subtitle": {
+        "tr": "Pietro della Valle · Kırık Sütunlar Arasında",
+        "en": "Pietro della Valle · Wandering Broken Pillars"
+      },
+      "narration": {
+        "tr": "Avrupalı seyyahlar toprağa yarı gömülü sütunları ve gizemli kama şeklindeki yazıları ilk kez kayda geçirdi.",
+        "en": "European travelers first documented the half-buried monoliths and the enigmatic wedge-shaped writing."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "dust-particles"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 36,
+        "lookAt": [
+          -20,
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Yeniden Doğuş",
+        "en": "Archaeological Rebirth"
+      },
+      "flagColor": "#1B4F72",
+      "year": {
+        "tr": "1931",
+        "en": "1931"
+      },
+      "title": {
+        "tr": "KÜLLERDEN ÇIKAN KABARTMALAR",
+        "en": "RELIEFS UNCOVERED FROM ASHES"
+      },
+      "subtitle": {
+        "tr": "Ernst Herzfeld · Doğu Enstitüsü Kazıları",
+        "en": "Ernst Herzfeld · Oriental Institute Excavations"
+      },
+      "narration": {
+        "tr": "Arkeologlar tonlarca kül tabakasını kaldırdığında iki bin yıl boyunca mükemmel korunan merdivenler güneşe çıktı.",
+        "en": "Clearing away metric tons of debris, excavators unveiled stone staircases shielded by ash for twenty centuries."
+      },
+      "population": 8500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 72,
+        "pitchDeg": 32,
+        "lookAt": [
+          -30,
+          7,
+          35
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bugün",
+        "en": "Present Day"
+      },
+      "flagColor": "#117864",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "ÇÖLÜN ORTASINDAKİ ZAMAN KAPSÜLÜ",
+        "en": "A TIME CAPSULE IN THE DESERT"
+      },
+      "subtitle": {
+        "tr": "UNESCO Mirası · Ayakta Kalan 13 Sütun",
+        "en": "UNESCO Site · The 13 Surviving Columns"
+      },
+      "narration": {
+        "tr": "Günbatımında göğe uzanan on üç yalnız sütun, yeryüzünün en zengin imparatorluğunun hatırasını nöbet gibi bekliyor.",
+        "en": "Thirteen solitary columns reaching into the twilight stand vigil over the memory of the richest empire."
+      },
+      "population": 18000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "visitor-crowds",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          8,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

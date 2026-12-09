@@ -597,7 +597,7 @@
     {
       "slug": "semerkant-2700",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T08:52:52.845Z",
       "tags": [
         "semerkant",
@@ -606,7 +606,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/y0idwjoNEkU",
+      "instagramId": "18139760242864344",
+      "publishedAt": "2026-12-09T14:41:40.891Z"
     },
     {
       "slug": "bagdat-1250",
@@ -615,6 +618,20 @@
       "generatedAt": "2026-12-09T10:38:36.208Z",
       "tags": [
         "bagdat",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "persepolis-2500",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-09T14:42:33.451Z",
+      "tags": [
+        "persepolis",
         "tarih",
         "katmantarih",
         "3ddiorama",
