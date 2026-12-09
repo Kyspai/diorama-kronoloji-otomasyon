@@ -1,0 +1,554 @@
+{
+  "slug": "diyarbakir-9000",
+  "seed": 84210,
+  "cityName": {
+    "tr": "Diyarbakır",
+    "en": "Diyarbakir"
+  },
+  "spanLabel": {
+    "tr": "MÖ 7000 – 2026",
+    "en": "7000 BCE – 2026"
+  },
+  "title": {
+    "tr": "9.000 Yıldır Yıkılmayan Kara Kentin Sırrı",
+    "en": "Secret of the Black Fortress Standing for 9000 Years"
+  },
+  "openingHook": {
+    "tr": "5.800 metre siyah bazalt taş, tek bir çatlak yok.",
+    "en": "5,800 meters of solid basalt without a single crack."
+  },
+  "commentPoll": {
+    "tr": "Sence Diyarbakır'ın kalbi Hevsel Bahçeleri mi yoksa Ulu Cami mi? Yorumda buluşalım 👇",
+    "en": "Is the true heart of the city the Hevsel Gardens or the Grand Mosque? Comment below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Diyarbakırlı arkadaşına gönder",
+    "en": "Send this to a friend from Diyarbakir"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Dicle kıyısında yükselen kara taşlar, binlerce yıldır aynı hikayeyi fısıldamaya devam ediyor.",
+    "en": "Rising above the Tigris, the black stones continue whispering the same ancient tale for thousands of years."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 22,
+    "riverFrequency": 0.015,
+    "riverWidth": 18,
+    "citadelHill": {
+      "x": -68,
+      "z": -42
+    }
+  },
+  "structures": [
+    {
+      "id": "ickale-citadel",
+      "type": "ancient-citadel",
+      "x": -68,
+      "z": -42,
+      "bornAtNode": 0
+    },
+    {
+      "id": "hevsel-orchards",
+      "type": "forest-grove",
+      "x": 82,
+      "z": 45,
+      "bornAtNode": 0
+    },
+    {
+      "id": "north-basalt-wall",
+      "type": "city-walls",
+      "x": -25,
+      "z": -98,
+      "bornAtNode": 1
+    },
+    {
+      "id": "south-basalt-wall",
+      "type": "city-walls",
+      "x": -18,
+      "z": 62,
+      "bornAtNode": 1
+    },
+    {
+      "id": "west-dag-kapi",
+      "type": "city-walls",
+      "x": -112,
+      "z": -20,
+      "bornAtNode": 1
+    },
+    {
+      "id": "meryem-ana-church",
+      "type": "classical-temple",
+      "x": -45,
+      "z": 12,
+      "bornAtNode": 2
+    },
+    {
+      "id": "dicle-ten-arches-bridge",
+      "type": "stone-bridge",
+      "x": 72,
+      "z": -8,
+      "bornAtNode": 3
+    },
+    {
+      "id": "grand-mosque-ulu-cami",
+      "type": "dome-monument",
+      "x": -32,
+      "z": -24,
+      "bornAtNode": 3
+    },
+    {
+      "id": "hasan-pasha-khan",
+      "type": "sandstone-cluster",
+      "x": -14,
+      "z": -12,
+      "bornAtNode": 4
+    },
+    {
+      "id": "surici-historic-quarter",
+      "type": "grid-quarter",
+      "x": -52,
+      "z": -2,
+      "bornAtNode": 4
+    },
+    {
+      "id": "baghdad-gate-bastion",
+      "type": "city-walls",
+      "x": 22,
+      "z": -82,
+      "bornAtNode": 5
+    },
+    {
+      "id": "old-clock-tower",
+      "type": "clock-tower",
+      "x": -76,
+      "z": -28,
+      "bornAtNode": 6
+    },
+    {
+      "id": "diyarbakir-rail-station",
+      "type": "train-station",
+      "x": -124,
+      "z": -86,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-diclekent-district",
+      "type": "modern-district",
+      "x": -94,
+      "z": 88,
+      "bornAtNode": 7
+    },
+    {
+      "id": "modern-dicle-cable-bridge",
+      "type": "modern-bridge",
+      "x": 88,
+      "z": -74,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "İçkale Höyüğü",
+        "en": "Ickale Mound"
+      },
+      "x": -68,
+      "z": -42,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Dicle Nehri",
+        "en": "Tigris River"
+      },
+      "x": 64,
+      "z": 15,
+      "yOffset": 8,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Bazalt Surlar",
+        "en": "Basalt City Walls"
+      },
+      "x": -25,
+      "z": -98,
+      "yOffset": 12,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Ulu Cami",
+        "en": "Grand Mosque"
+      },
+      "x": -32,
+      "z": -24,
+      "yOffset": 12,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "On Gözlü Köprü",
+        "en": "Ten-Arched Bridge"
+      },
+      "x": 72,
+      "z": -8,
+      "yOffset": 10,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Hevsel Bahçeleri",
+        "en": "Hevsel Gardens"
+      },
+      "x": 82,
+      "z": 45,
+      "yOffset": 8,
+      "bornAtNode": 0
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Neolitik Çağ",
+        "en": "Neolithic Era"
+      },
+      "flagColor": "#8B6B4C",
+      "year": {
+        "tr": "MÖ 7000",
+        "en": "7000 BCE"
+      },
+      "title": {
+        "tr": "DİCLE KIYISINDA İLK ATEŞ",
+        "en": "FIRST HEARTH ON THE TIGRIS"
+      },
+      "subtitle": {
+        "tr": "Amida Höyüğü · Tarımın Şafağı",
+        "en": "Mound of Amida · Dawn of Agriculture"
+      },
+      "narration": {
+        "tr": "Dicle kıyısındaki bereketli bazalt platoda ilk yerleşimciler taş ocaklarını kurdu.",
+        "en": "The earliest settlers carved stone quarries on the fertile basalt plateau overlooking the Tigris."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 38,
+        "lookAt": [
+          -45,
+          6,
+          -12
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Era"
+      },
+      "flagColor": "#8B2500",
+      "year": {
+        "tr": "MS 349",
+        "en": "349 CE"
+      },
+      "title": {
+        "tr": "KARA BAZALT KALKAN",
+        "en": "THE BLACK BASALT SHIELD"
+      },
+      "subtitle": {
+        "tr": "Konstantios Surları · Amida Kalesi",
+        "en": "Walls of Constantius · Fortress of Amida"
+      },
+      "narration": {
+        "tr": "İmparator Konstantios kenti çevreleyen beş kilometrelik kara bazalt surları ördürdü.",
+        "en": "Emperor Constantius enclosed the city with five kilometers of formidable black basalt walls."
+      },
+      "population": 28000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Surların harcında volkanik kül ve deve kuşu yumurtası akı kullanılmıştır.",
+        "en": "The mortar incorporated volcanic ash and ostrich egg whites for extreme tensile strength."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 34,
+        "lookAt": [
+          -28,
+          8,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Sasani Kuşatması",
+        "en": "Sasanian Siege"
+      },
+      "flagColor": "#5B1E31",
+      "year": {
+        "tr": "MS 359",
+        "en": "359 CE"
+      },
+      "title": {
+        "tr": "73 GÜNLÜK AMİDA CEHENNEMİ",
+        "en": "THE 73-DAY HELL OF AMIDA"
+      },
+      "subtitle": {
+        "tr": "II. Şapur Kuşatması · Düşen Sur Kapıları",
+        "en": "Siege of Shapur II · Breached Bastions"
+      },
+      "narration": {
+        "tr": "Sasani ordusu kuşatma kuleleriyle yüklendi ve amansız çatışmaların ardından surlar yarıldı.",
+        "en": "Sasanian siege engines battered the ramparts until the ferocious onslaught breached the city."
+      },
+      "population": 9000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 30,
+        "lookAt": [
+          -22,
+          7,
+          -35
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Mervaniler & Selçuklular",
+        "en": "Marwanid & Seljuk Era"
+      },
+      "flagColor": "#2F5233",
+      "year": {
+        "tr": "1065",
+        "en": "1065"
+      },
+      "title": {
+        "tr": "DİCLE'YE ON KÖPRÜ GÖZÜ",
+        "en": "TEN ARCHES OVER THE TIGRIS"
+      },
+      "subtitle": {
+        "tr": "Mervani Külliyesi · 5. Harem-i Şerif",
+        "en": "Marwanid Architecture · The 5th Holy Shrine"
+      },
+      "narration": {
+        "tr": "Dicle üzerine On Gözlü Köprü kuruldu ve Ulu Cami İslam dünyasının beşinci haremi sayıldı.",
+        "en": "The Ten-Arched Bridge crossed the Tigris while the Grand Mosque rose as the fifth holiest sanctuary."
+      },
+      "population": 36000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Ulu Cami'nin avlusundaki güneş saati ünlü bilgin El-Cezeri tarafından tasarlanmıştır.",
+        "en": "The sundial in the Grand Mosque courtyard was designed by the polymath Al-Jazari."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 26,
+        "pitchDeg": 32,
+        "lookAt": [
+          -8,
+          6,
+          -6
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Beylerbeyliği",
+        "en": "Ottoman Eyalet"
+      },
+      "flagColor": "#801818",
+      "year": {
+        "tr": "1574",
+        "en": "1574"
+      },
+      "title": {
+        "tr": "İPEK YOLUNUN BAZALT HANI",
+        "en": "BASALT INN OF THE SILK ROAD"
+      },
+      "subtitle": {
+        "tr": "Hasan Paşa Hanı · İpek ve Baharat Pazarı",
+        "en": "Hasan Pasha Khan · Silk and Spice Trade"
+      },
+      "narration": {
+        "tr": "Suriçi mahalleleri devasa kervansaraylar ve dokuma tezgahlarıyla imparatorluğun doğu ticaret üssü oldu.",
+        "en": "Walled quarters turned into a massive trade nexus packed with caravanserais and silk looms."
+      },
+      "population": 52000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 38,
+        "pitchDeg": 36,
+        "lookAt": [
+          -34,
+          8,
+          -16
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Kış Kuşatması & Dönüşüm",
+        "en": "Winter Transformation"
+      },
+      "flagColor": "#6E473B",
+      "year": {
+        "tr": "1895",
+        "en": "1895"
+      },
+      "title": {
+        "tr": "BEYAZ KAR ALTINDA BAZALT",
+        "en": "BASALT UNDER WINTER FROST"
+      },
+      "subtitle": {
+        "tr": "Hevsel Ayazı · Taş Konaklar",
+        "en": "Hevsel Frost · Basalt Mansions"
+      },
+      "narration": {
+        "tr": "Sert kış fırtınasında kara taş evler duman tüten bacalarıyla Dicle vadisini beyaza boyadı.",
+        "en": "Amid biting winter storms, black stone mansions and smoking chimneys crowned the frozen valley."
+      },
+      "population": 47000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 40,
+        "lookAt": [
+          -40,
+          9,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Demiryolu Çağı",
+        "en": "Railway Age"
+      },
+      "flagColor": "#C0292B",
+      "year": {
+        "tr": "1935",
+        "en": "1935"
+      },
+      "title": {
+        "tr": "DEMİR AĞLAR KALE KAPISINDA",
+        "en": "IRON TRACKS AT FORTRESS GATES"
+      },
+      "subtitle": {
+        "tr": "Cumhuriyet İstasyonu · Surların Dışına Taşan Şehir",
+        "en": "Republic Station · Expansion Beyond Walls"
+      },
+      "narration": {
+        "tr": "İlk buharlı tren istasyona girdiğinde şehir binlerce yıllık bazalt surlarının dışına taştı.",
+        "en": "As the first steam locomotive arrived, urban life surged past the ancient basalt ramparts."
+      },
+      "population": 85000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 58,
+        "pitchDeg": 34,
+        "lookAt": [
+          -70,
+          6,
+          -32
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Çağdaş Metropol",
+        "en": "Contemporary Metropolis"
+      },
+      "flagColor": "#E74C3C",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "KADİM SUR VE IŞILDAYAN METROPOL",
+        "en": "ANCIENT BULWARK AND NEON HORIZON"
+      },
+      "subtitle": {
+        "tr": "UNESCO Dünya Mirası · İki Milyonluk Kadim Başkent",
+        "en": "UNESCO World Heritage · Metropolis of Two Million"
+      },
+      "narration": {
+        "tr": "UNESCO mirası surlar ışıldarken çağdaş bulvarlar Mezopotamya ovasına doğru uzanıyor.",
+        "en": "Illuminated UNESCO walls stand proud as gleaming boulevards stretch toward the Mesopotamian plain."
+      },
+      "population": 1820000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 44,
+        "pitchDeg": 32,
+        "lookAt": [
+          -15,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

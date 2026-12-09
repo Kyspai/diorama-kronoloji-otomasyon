@@ -614,7 +614,7 @@
     {
       "slug": "bagdat-1250",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T10:38:36.208Z",
       "tags": [
         "bagdat",
@@ -623,7 +623,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/JraMiT6AnHc",
+      "instagramId": "17968272828247810",
+      "publishedAt": "2026-12-09T16:49:34.530Z"
     },
     {
       "slug": "persepolis-2500",
@@ -632,6 +635,20 @@
       "generatedAt": "2026-12-09T14:42:33.451Z",
       "tags": [
         "persepolis",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "diyarbakir-9000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-09T16:52:49.468Z",
+      "tags": [
+        "diyarbakir",
         "tarih",
         "katmantarih",
         "3ddiorama",
