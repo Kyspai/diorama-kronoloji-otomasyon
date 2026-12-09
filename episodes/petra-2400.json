@@ -1,0 +1,543 @@
+{
+  "slug": "petra-2400",
+  "seed": 48291,
+  "cityName": {
+    "tr": "Petra",
+    "en": "Petra"
+  },
+  "spanLabel": {
+    "tr": "MÖ 312 — 2026",
+    "en": "312 BC — 2026"
+  },
+  "title": {
+    "tr": "Çölün Ortasında 600 Yıl Saklanan Şehir",
+    "en": "The City Hidden in the Desert for 600 Years"
+  },
+  "openingHook": {
+    "tr": "600 yıl boyunca haritalarda tek izi yoktu.",
+    "en": "For 600 years, it vanished completely from maps."
+  },
+  "commentPoll": {
+    "tr": "Sence Petra bir ticaret vahası mıydı yoksa bir tapınak mezarlık mı? 👇",
+    "en": "Was Petra a bustling trade oasis or a sacred necropolis? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Petralı arkadaşına gönder",
+    "en": "Send this to a friend from Petra"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Yüzyıllarca çöl kumlarının sakladığı bu kızıl taşlar, ilk günkü gibi aynı sessizliği koruyor.",
+    "en": "The rose-red rocks hidden by desert sands for centuries still keep the very same silence today."
+  },
+  "terrain": {
+    "preset": "mountain-escarpment",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -48,
+      "z": -32
+    }
+  },
+  "structures": [
+    {
+      "id": "siq-gateway",
+      "type": "sandstone-cluster",
+      "x": 110,
+      "z": 45,
+      "bornAtNode": 0
+    },
+    {
+      "id": "al-khazneh",
+      "type": "classical-temple",
+      "x": 45,
+      "z": 20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "nabataean-quarter",
+      "type": "grid-quarter",
+      "x": -25,
+      "z": 10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "royal-tombs",
+      "type": "sandstone-cluster",
+      "x": -10,
+      "z": -65,
+      "bornAtNode": 0
+    },
+    {
+      "id": "high-place-altar",
+      "type": "obelisk-monument",
+      "x": -85,
+      "z": 80,
+      "bornAtNode": 0
+    },
+    {
+      "id": "rock-theater",
+      "type": "amphitheater",
+      "x": 15,
+      "z": -20,
+      "bornAtNode": 1
+    },
+    {
+      "id": "colonnaded-street",
+      "type": "grid-quarter",
+      "x": -45,
+      "z": -15,
+      "bornAtNode": 1
+    },
+    {
+      "id": "qasr-al-bint",
+      "type": "classical-temple",
+      "x": -75,
+      "z": -30,
+      "bornAtNode": 1
+    },
+    {
+      "id": "aqueduct-channels",
+      "type": "aqueduct",
+      "x": 60,
+      "z": 75,
+      "bornAtNode": 1
+    },
+    {
+      "id": "ad-deir-monastery",
+      "type": "classical-temple",
+      "x": -120,
+      "z": -90,
+      "bornAtNode": 2
+    },
+    {
+      "id": "byzantine-basilica",
+      "type": "dome-monument",
+      "x": -35,
+      "z": -75,
+      "bornAtNode": 2
+    },
+    {
+      "id": "crusader-outpost",
+      "type": "ancient-citadel",
+      "x": -48,
+      "z": -32,
+      "bornAtNode": 4
+    },
+    {
+      "id": "bedouin-campsite",
+      "type": "sandstone-cluster",
+      "x": 80,
+      "z": -50,
+      "bornAtNode": 5
+    },
+    {
+      "id": "hejaz-spur-station",
+      "type": "train-station",
+      "x": 125,
+      "z": -110,
+      "bornAtNode": 6
+    },
+    {
+      "id": "wadi-musa-center",
+      "type": "modern-district",
+      "x": 95,
+      "z": -95,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "El-Hazne (Hazine)",
+        "en": "The Treasury (Al-Khazneh)"
+      },
+      "x": 45,
+      "z": 20,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Kaya Tiyatrosu",
+        "en": "Rock-Cut Theater"
+      },
+      "x": 15,
+      "z": -20,
+      "yOffset": 12,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Kral Mezarları",
+        "en": "Royal Tombs"
+      },
+      "x": -10,
+      "z": -65,
+      "yOffset": 15,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "El-Deyr Manastırı",
+        "en": "Ad-Deir Monastery"
+      },
+      "x": -120,
+      "z": -90,
+      "yOffset": 18,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Vadi Musa Yerleşimi",
+        "en": "Wadi Musa Town"
+      },
+      "x": 95,
+      "z": -95,
+      "yOffset": 14,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Nebati Krallığı",
+        "en": "Nabataean Kingdom"
+      },
+      "flagColor": "#C46238",
+      "year": {
+        "tr": "MÖ 312",
+        "en": "312 BC"
+      },
+      "title": {
+        "tr": "KAYALARA OYULAN BAŞKENT",
+        "en": "CAPITAL CARVED IN ROCK"
+      },
+      "subtitle": {
+        "tr": "Kızıl Kanyon · Baharat Yolu Vahası",
+        "en": "Rose Canyon · Spice Route Oasis"
+      },
+      "narration": {
+        "tr": "Göçebe Nebatiler çölün ortasındaki bu sarp kanyonu su kanallarıyla donatarak görkemli bir ticaret başkentine dönüştürdü.",
+        "en": "Nomadic Nabataeans engineered hydraulic channels into sheer desert cliffs to create a majestic trading capital."
+      },
+      "population": 22000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 38,
+        "lookAt": [
+          20,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Arabistanı",
+        "en": "Roman Arabia"
+      },
+      "flagColor": "#8B1E1E",
+      "year": {
+        "tr": "MS 106",
+        "en": "106 AD"
+      },
+      "title": {
+        "tr": "ROMA İMPARATORLUĞU'NUN EYALETİ",
+        "en": "PROVINCE OF ROME"
+      },
+      "subtitle": {
+        "tr": "Trajan Dönemi · Sütunlu Cadde",
+        "en": "Trajan Reign · Colonnaded Avenue"
+      },
+      "narration": {
+        "tr": "İmparator Trajan şehri ilhak edip sekiz bin kişilik devasa kaya tiyatrosunu ve anıtsal sütunlu caddeleri inşa ettirdi.",
+        "en": "Emperor Trajan annexed the city, carving a vast eight-thousand-seat theater and building monumental colonnades."
+      },
+      "population": 35000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Şehirdeki pişmiş toprak su boruları günde kırk milyon litre çöl suyunu kayıp vermeden sarnıçlara taşıyordu.",
+        "en": "Terracotta pipelines delivered forty million liters of mountain spring water directly into underground cisterns daily."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 34,
+        "lookAt": [
+          -20,
+          6,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Afet",
+        "en": "Great Cataclysm"
+      },
+      "flagColor": "#4A3525",
+      "year": {
+        "tr": "MS 363",
+        "en": "363 AD"
+      },
+      "title": {
+        "tr": "ÇÖLÜ SARSAN BÜYÜK DEPREM",
+        "en": "GREAT EARTHQUAKE OF LEVANT"
+      },
+      "subtitle": {
+        "tr": "Kırılan Faylar · Yıkılan Su Sistemleri",
+        "en": "Ruptured Faults · Shattered Waterways"
+      },
+      "narration": {
+        "tr": "Şiddetli yer sarsıntısı kentin hayati su kemerlerini parçalayarak binaların yarısını enkaza çevirdi.",
+        "en": "A catastrophic earthquake shattered vital aqueducts and leveled more than half of the stone structures."
+      },
+      "population": 14000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 42,
+        "lookAt": [
+          -40,
+          4,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Period"
+      },
+      "flagColor": "#2A4B7C",
+      "year": {
+        "tr": "MS 551",
+        "en": "551 AD"
+      },
+      "title": {
+        "tr": "TİCARET YOLLARININ KAYIŞI",
+        "en": "SHIFTING SPICE TRADE"
+      },
+      "subtitle": {
+        "tr": "Mozaikli Bazilika · Boşalan Sokaklar",
+        "en": "Mosaic Basilica · Deserted Streets"
+      },
+      "narration": {
+        "tr": "Kızıldeniz deniz yollarının öne çıkmasıyla kervanlar kesildi ve halk kanyonu terk ederek şehri sessizliğe bıraktı.",
+        "en": "Maritime Red Sea trade routes bypassed the desert canyon, prompting caravans and citizens to slowly depart."
+      },
+      "population": 5000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "1993 yılında kilise enkazında bulunan yüz elli iki adet karbonlaşmış papirüs kentin son miras kayıtlarını ortaya çıkardı.",
+        "en": "In 1993, excavators found one hundred fifty-two carbonized papyrus scrolls detailing the town's final property disputes."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 36,
+        "lookAt": [
+          -60,
+          5,
+          -50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Haçlı Seferleri",
+        "en": "Crusader Outpost"
+      },
+      "flagColor": "#B72828",
+      "year": {
+        "tr": "1116",
+        "en": "1116"
+      },
+      "title": {
+        "tr": "KARLI KAYALIKTA SON KARAKOL",
+        "en": "FROZEN CRUSADER BASTION"
+      },
+      "subtitle": {
+        "tr": "Kral I. Baudouin · Çöl Muhafızları",
+        "en": "King Baldwin I · Desert Sentinels"
+      },
+      "narration": {
+        "tr": "Kudüs Kralı kanyon tepesine Wu'ayra Kalesi'ni kursa da Selahaddin Eyyubi kuvvetleri bölgeyi kısa sürede tamamen geri aldı.",
+        "en": "King Baldwin built Wuayra fortress atop the gorge, yet Saladin's garrisons reclaimed the stronghold within decades."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 22,
+        "pitchDeg": 30,
+        "lookAt": [
+          -45,
+          10,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Yeniden Keşif",
+        "en": "Rediscovery"
+      },
+      "flagColor": "#446B3F",
+      "year": {
+        "tr": "1812",
+        "en": "1812"
+      },
+      "title": {
+        "tr": "BEDEVİ KILIĞINDA GİZLİ GEÇİT",
+        "en": "SECRET ENTRY IN DISGUISE"
+      },
+      "subtitle": {
+        "tr": "Johann Burckhardt · 600 Yıllık Sır",
+        "en": "Johann Burckhardt · Six Centuries Lost"
+      },
+      "narration": {
+        "tr": "İsviçreli kaşif İbrahim ibn Abdullah adıyla kanyona sızarak Batı dünyasına asırlardır unutulan efsane kenti duyurdu.",
+        "en": "Swiss explorer Burckhardt entered disguised as an Arab scholar, revealing the forgotten city back to the modern world."
+      },
+      "population": 500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 38,
+        "pitchDeg": 36,
+        "lookAt": [
+          40,
+          8,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Hicaz Hattı Çağı",
+        "en": "Hejaz Railway Era"
+      },
+      "flagColor": "#6E5B3E",
+      "year": {
+        "tr": "1929",
+        "en": "1929"
+      },
+      "title": {
+        "tr": "İLK BİLİMSEL KAZILAR",
+        "en": "DAWN OF SYSTEMATIC DIGS"
+      },
+      "subtitle": {
+        "tr": "Buharlı Hat Bağlantısı · İngiliz Mandası",
+        "en": "Steam Transport · British Mandate"
+      },
+      "narration": {
+        "tr": "Hicaz Demiryolu üzerinden bölgeye ulaşan ilk arkeolog heyetleri kızıl kayalara gömülü sarayları temizlemeye başladı.",
+        "en": "Arriving via Hejaz railway spurs, archaeological teams systematically unearthed monumental tombs from desert debris."
+      },
+      "population": 2800,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 32,
+        "lookAt": [
+          80,
+          5,
+          -60
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Günümüz",
+        "en": "Modern Era"
+      },
+      "flagColor": "#C98E32",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "DÜNYANIN YENİ YEDİ HARİKASI",
+        "en": "NEW SEVEN WONDERS"
+      },
+      "subtitle": {
+        "tr": "Evrensel Miras · Gece Fenerleri",
+        "en": "World Heritage · Desert Candlelight"
+      },
+      "narration": {
+        "tr": "Her yıl milyonlarca insan dar kaya koridorundan geçerek iki bin yıllık sarp çöl mucizesiyle yüzleşiyor.",
+        "en": "Millions walk through the narrow Siq each year to witness the rose-colored marvel sculpted into living desert rock."
+      },
+      "population": 38000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 32,
+        "pitchDeg": 35,
+        "lookAt": [
+          10,
+          6,
+          -10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
