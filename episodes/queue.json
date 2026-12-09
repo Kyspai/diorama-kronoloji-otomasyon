@@ -631,7 +631,7 @@
     {
       "slug": "persepolis-2500",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T14:42:33.451Z",
       "tags": [
         "persepolis",
@@ -640,7 +640,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/GoyzQxSEnJE",
+      "instagramId": "17882909853562335",
+      "publishedAt": "2026-12-09T19:38:41.689Z"
     },
     {
       "slug": "diyarbakir-9000",
@@ -649,6 +652,20 @@
       "generatedAt": "2026-12-09T16:52:49.468Z",
       "tags": [
         "diyarbakir",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "kartaca-2800",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-09T19:40:56.060Z",
+      "tags": [
+        "kartaca",
         "tarih",
         "katmantarih",
         "3ddiorama",
