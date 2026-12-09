@@ -1,0 +1,551 @@
+{
+  "slug": "semerkant-2700",
+  "seed": 87412,
+  "cityName": {
+    "tr": "Semerkant",
+    "en": "Samarkand"
+  },
+  "spanLabel": {
+    "tr": "MÖ 700 – 2026",
+    "en": "700 BCE – 2026 CE"
+  },
+  "title": {
+    "tr": "Semerkant'ın Yeryüzünden Silinemeyen Mavi Kubbeleri",
+    "en": "The Indestructible Blue Domes of Samarkand"
+  },
+  "openingHook": {
+    "tr": "Cengiz Han yıktı, Timur yeniden sıfırdan kurdu.",
+    "en": "Genghis leveled it, Timur rebuilt it from ashes."
+  },
+  "commentPoll": {
+    "tr": "Sence Semerkant'ın altın çağı Uluğ Bey dönemi mi yoksa Timur'un seferleri miydi? Yorumda tartışalım 👇",
+    "en": "Was Samarkand's zenith under Ulugh Beg's science or Timur's conquests? Debate below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Semerkant hayranı arkadaşına gönder",
+    "en": "Send this to a friend fascinated by Samarkand"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Turkuaz çinilerin altında yatan sır, Cengiz Han'ın bile silemediği bu kadim vahanın ta kendisidir.",
+    "en": "The secret beneath the turquoise tiles is this very oasis that even Genghis Khan could not erase."
+  },
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": -45,
+      "z": -35
+    }
+  },
+  "structures": [
+    {
+      "id": "afrasiyab-citadel",
+      "type": "ancient-citadel",
+      "x": -45,
+      "z": -35,
+      "bornAtNode": 0
+    },
+    {
+      "id": "sogdian-walls",
+      "type": "city-walls",
+      "x": -20,
+      "z": -20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "caravan-district",
+      "type": "sandstone-cluster",
+      "x": 30,
+      "z": -10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "zoroastrian-temple",
+      "type": "classical-temple",
+      "x": -60,
+      "z": 15,
+      "bornAtNode": 1
+    },
+    {
+      "id": "ruined-citadel",
+      "type": "city-walls",
+      "x": -40,
+      "z": -40,
+      "bornAtNode": 2
+    },
+    {
+      "id": "bibi-khanum-dome",
+      "type": "dome-monument",
+      "x": 10,
+      "z": -50,
+      "bornAtNode": 3
+    },
+    {
+      "id": "bibi-khanum-minaret",
+      "type": "minaret-spire",
+      "x": 28,
+      "z": -55,
+      "bornAtNode": 3
+    },
+    {
+      "id": "gur-e-amir",
+      "type": "dome-monument",
+      "x": -30,
+      "z": 45,
+      "bornAtNode": 3
+    },
+    {
+      "id": "registan-ulugh-beg",
+      "type": "sandstone-cluster",
+      "x": -5,
+      "z": 10,
+      "bornAtNode": 4
+    },
+    {
+      "id": "observatory-quadrant",
+      "type": "obelisk-monument",
+      "x": 85,
+      "z": -70,
+      "bornAtNode": 4
+    },
+    {
+      "id": "registan-sher-dor",
+      "type": "sandstone-cluster",
+      "x": 25,
+      "z": 15,
+      "bornAtNode": 5
+    },
+    {
+      "id": "tilya-kori-madrasa",
+      "type": "dome-monument",
+      "x": 10,
+      "z": 35,
+      "bornAtNode": 5
+    },
+    {
+      "id": "transcaspian-rail-station",
+      "type": "train-station",
+      "x": -95,
+      "z": 70,
+      "bornAtNode": 6
+    },
+    {
+      "id": "tsarist-clock-tower",
+      "type": "clock-tower",
+      "x": -70,
+      "z": 60,
+      "bornAtNode": 6
+    },
+    {
+      "id": "silk-road-samarkand-complex",
+      "type": "modern-district",
+      "x": 110,
+      "z": 30,
+      "bornAtNode": 7
+    },
+    {
+      "id": "university-boulevard-grove",
+      "type": "forest-grove",
+      "x": -50,
+      "z": 85,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Efrasiyab Tepesi",
+        "en": "Afrasiyab Mound"
+      },
+      "x": -45,
+      "z": -35,
+      "yOffset": 15,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Registan Meydanı",
+        "en": "Registan Square"
+      },
+      "x": 10,
+      "z": 18,
+      "yOffset": 16,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Bibi Hanım Camii",
+        "en": "Bibi-Khanym Mosque"
+      },
+      "x": 10,
+      "z": -50,
+      "yOffset": 20,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Uluğ Bey Gözlemevi",
+        "en": "Ulugh Beg Observatory"
+      },
+      "x": 85,
+      "z": -70,
+      "yOffset": 14,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Gür-i Emir Türbesi",
+        "en": "Gur-e-Amir Mausoleum"
+      },
+      "x": -30,
+      "z": 45,
+      "yOffset": 16,
+      "bornAtNode": 3
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Soğd Krallığı",
+        "en": "Sogdian Kingdom"
+      },
+      "flagColor": "#8C6239",
+      "year": {
+        "tr": "MÖ 650",
+        "en": "650 BCE"
+      },
+      "title": {
+        "tr": "EFRASİYAB'IN DOĞUŞU",
+        "en": "THE DAWN OF AFRASIYAB"
+      },
+      "subtitle": {
+        "tr": "İpek Yolu'nun Kalbinde Kerpiçten Kale",
+        "en": "Mudbrick Stronghold in the Heart of the Silk Road"
+      },
+      "narration": {
+        "tr": "Bozkırın ortasında kurulan Efrasiyab hisarı, Çin ile Akdeniz arasındaki en zengin kervan durağına dönüştü.",
+        "en": "Founded amid the steppe, Afrasiyab citadel swiftly turned into the richest trade hub between China and Rome."
+      },
+      "population": 8000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 35,
+        "lookAt": [
+          -45,
+          10,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük İskender Dönemi",
+        "en": "Age of Alexander"
+      },
+      "flagColor": "#4B6B94",
+      "year": {
+        "tr": "MÖ 329",
+        "en": "329 BCE"
+      },
+      "title": {
+        "tr": "MARAKANDA KUŞATMASI",
+        "en": "SIEGE OF MARACANDA"
+      },
+      "subtitle": {
+        "tr": "Makedonya Ordusu İpek Yoluna Giriyor",
+        "en": "Macedonian Phalanx Reaches the Silk Road"
+      },
+      "narration": {
+        "tr": "İskender şehri ele geçirdiğinde hayranlığını gizleyemedi ve duyduklarımdan çok daha görkemli dedi.",
+        "en": "When Alexander captured Maracanda, he confessed it was vastly more magnificent than rumors told."
+      },
+      "population": 22000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "İskender efsanevi eşi Roksana ile bu bölgedeki Soğd seferi sırasında tanışıp evlendi.",
+        "en": "Alexander met and wed his legendary Bactrian bride Roxana during campaigns in this very region."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 34,
+        "lookAt": [
+          -25,
+          8,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Moğol İstilası",
+        "en": "Mongol Conquest"
+      },
+      "flagColor": "#6E1B1B",
+      "year": {
+        "tr": "1220",
+        "en": "1220 CE"
+      },
+      "title": {
+        "tr": "CENGİZ HAN'IN YIKIMI",
+        "en": "WRATH OF GENGHIS KHAN"
+      },
+      "subtitle": {
+        "tr": "Su Kemerleri Kesilen Kadim Kentin Düşüşü",
+        "en": "Fall of the Ancient City as Aqueducts Severed"
+      },
+      "narration": {
+        "tr": "Moğol süvarileri su kanallarını keserek şehri ateşe verdi ve antik Efrasiyab tamamen terk edildi.",
+        "en": "Mongol forces cut subterranean aqueducts and burned the ramparts, leaving Afrasiyab permanently abandoned."
+      },
+      "population": 12000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 38,
+        "lookAt": [
+          -40,
+          6,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Timur İmparatorluğu",
+        "en": "Timurid Empire"
+      },
+      "flagColor": "#137547",
+      "year": {
+        "tr": "1404",
+        "en": "1404 CE"
+      },
+      "title": {
+        "tr": "DÜNYANIN MERKEZİ",
+        "en": "CENTER OF THE REALM"
+      },
+      "subtitle": {
+        "tr": "Hindistan'dan Gelen Fillerle Yükselen Kubbeler",
+        "en": "Colossal Domes Built with War Elephants"
+      },
+      "narration": {
+        "tr": "Timur fethettiği tüm ülkelerden topladığı en usta mimarlarla Semerkant'ı turkuaz çinili saraylarla donattı.",
+        "en": "Timur gathered the greatest artisans across Asia to forge his capital into a skyline of turquoise domes."
+      },
+      "population": 150000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Bibi Hanım Camii'nin devasa taşlarını taşımak için Hindistan seferinden getirilen 95 savaş fili kullanıldı.",
+        "en": "Ninety-five war elephants brought from India hauled stone blocks to build the monumental Bibi-Khanym mosque."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 32,
+        "lookAt": [
+          0,
+          12,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Timurlu Rönesansı",
+        "en": "Timurid Renaissance"
+      },
+      "flagColor": "#2A4D69",
+      "year": {
+        "tr": "1428",
+        "en": "1428 CE"
+      },
+      "title": {
+        "tr": "YILDIZLARIN EFENDİSİ",
+        "en": "MASTER OF THE STARS"
+      },
+      "subtitle": {
+        "tr": "Uluğ Bey ve 40 Metrelik Dev Sekstant",
+        "en": "Ulugh Beg and the Massive Meridian Sextant"
+      },
+      "narration": {
+        "tr": "Hükümdar astronom Uluğ Bey, devasa yer altı gözlemeviyle gökyüzündeki bin yıldızın konumunu hatasız hesapladı.",
+        "en": "Astronomer king Ulugh Beg charted over a thousand stars with peerless accuracy using his trench observatory."
+      },
+      "population": 170000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 36,
+        "lookAt": [
+          40,
+          10,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Buhara Hanlığı",
+        "en": "Khanate of Bukhara"
+      },
+      "flagColor": "#B8860B",
+      "year": {
+        "tr": "1636",
+        "en": "1636 CE"
+      },
+      "title": {
+        "tr": "REGİSTAN'IN TAMAMLANMASI",
+        "en": "COMPLETION OF REGISTAN"
+      },
+      "subtitle": {
+        "tr": "Şir-Dor Medresesi ve Kaplanlı Mozaikler",
+        "en": "Sher-Dor Madrasah with Solar Tiger Mosaics"
+      },
+      "narration": {
+        "tr": "Yalantuş Bahadır, meydana bakan Şir-Dor ve Tilya-Kori medreselerini yaptırarak Registan'a ebedi siluetini verdi.",
+        "en": "Yalangtush Bakhodur completed Sher-Dor and Tilya-Kori, shaping Registan into its everlasting iconic square."
+      },
+      "population": 95000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 30,
+        "lookAt": [
+          10,
+          14,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Rus İmparatorluğu",
+        "en": "Russian Empire"
+      },
+      "flagColor": "#5A6577",
+      "year": {
+        "tr": "1888",
+        "en": "1888 CE"
+      },
+      "title": {
+        "tr": "ÇÖL DEMİRYOLU",
+        "en": "TRANSCASPIAN RAILWAY"
+      },
+      "subtitle": {
+        "tr": "Hazar Kıyısından Buharla Gelen Trenler",
+        "en": "Steam Engines Arriving Across the Karakum"
+      },
+      "narration": {
+        "tr": "Hazar Ötesi Demiryolu Semerkant'a ulaştığında deve kervanlarının yerini istasyona yanaşan kömürlü lokomotifler aldı.",
+        "en": "When the Transcaspian line reached town, steam engines instantly supplanted caravan routes across the steppe."
+      },
+      "population": 55000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": -25,
+        "pitchDeg": 35,
+        "lookAt": [
+          -70,
+          8,
+          50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Çağdaş Özbekistan",
+        "en": "Modern Uzbekistan"
+      },
+      "flagColor": "#0099B5",
+      "year": {
+        "tr": "2026",
+        "en": "2026 CE"
+      },
+      "title": {
+        "tr": "YENİ İPEK YOLU KAVŞAĞI",
+        "en": "NEW SILK ROAD CROSSROAD"
+      },
+      "subtitle": {
+        "tr": "Gökdelenlerin ve Yüksek Hızlı Trenlerin Çağı",
+        "en": "Era of High-Speed Rail and Turkuaz Heritage"
+      },
+      "narration": {
+        "tr": "Hızlı tren Afrasiyob ile başkente bağlanan Semerkant, korunan turkuaz mirasıyla küresel bir kültür merkezidir.",
+        "en": "Linked by bullet trains, contemporary Samarkand stands as a thriving global hub rooted in turquoise antiquity."
+      },
+      "population": 570000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 36,
+        "lookAt": [
+          15,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
