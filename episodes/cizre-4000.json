@@ -1,0 +1,529 @@
+{
+  "slug": "cizre-4000",
+  "seed": 78241,
+  "cityName": {
+    "tr": "Cizre",
+    "en": "Cizre"
+  },
+  "spanLabel": {
+    "tr": "MÖ 2000 - MS 2026",
+    "en": "2000 BC - 2026 AD"
+  },
+  "title": {
+    "tr": "Dicle'nin Saklı Kalesi: Kimsenin Bilmediği 4000 Yıllık Sır",
+    "en": "Hidden Fortress of the Tigris: The Untold 4000-Year Secret"
+  },
+  "openingHook": {
+    "tr": "Dicle nehrini ada yapan o insan yapımı kanalın sırrı.",
+    "en": "The secret behind the human-made canal that turned the Tigris into an island."
+  },
+  "commentPoll": {
+    "tr": "Sence bu adayı nehir mi korudu, surlar mı? Yorumda buluşalım 👇",
+    "en": "Did the river protect this island, or the walls? Let us know in the comments 👇"
+  },
+  "outroHeadline": {
+    "tr": "Cizreli arkadaşına gönder",
+    "en": "Send this to a friend from Cizre"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Mezopotamya'nın kalbinde akan Dicle, tarihi yeniden yazmaya başlamak için yine seni bekliyor.",
+    "en": "Flowing in the heart of Mesopotamia, the Tigris waits for you once again to rewrite history."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 18,
+    "riverFrequency": 0.015,
+    "riverWidth": 22,
+    "citadelHill": {
+      "x": 0,
+      "z": -10
+    }
+  },
+  "structures": [
+    {
+      "id": "citadel-main",
+      "type": "ancient-citadel",
+      "x": 0,
+      "z": -10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "wall-north",
+      "type": "city-walls",
+      "x": 0,
+      "z": -60,
+      "bornAtNode": 1
+    },
+    {
+      "id": "wall-south",
+      "type": "city-walls",
+      "x": 0,
+      "z": 50,
+      "bornAtNode": 1
+    },
+    {
+      "id": "bridge-old",
+      "type": "stone-bridge",
+      "x": -25,
+      "z": 10,
+      "bornAtNode": 2
+    },
+    {
+      "id": "mosque-ibn-ebbas",
+      "type": "dome-monument",
+      "x": 10,
+      "z": -20,
+      "bornAtNode": 3
+    },
+    {
+      "id": "minaret-red",
+      "type": "minaret-spire",
+      "x": 15,
+      "z": -15,
+      "bornAtNode": 3
+    },
+    {
+      "id": "palace-mirdasi",
+      "type": "sandstone-cluster",
+      "x": -15,
+      "z": 5,
+      "bornAtNode": 4
+    },
+    {
+      "id": "bazaar-central",
+      "type": "grid-quarter",
+      "x": 20,
+      "z": 20,
+      "bornAtNode": 4
+    },
+    {
+      "id": "aqueduct-ruin",
+      "type": "aqueduct",
+      "x": -50,
+      "z": -30,
+      "bornAtNode": 2
+    },
+    {
+      "id": "bridge-modern",
+      "type": "modern-bridge",
+      "x": 35,
+      "z": -25,
+      "bornAtNode": 6
+    },
+    {
+      "id": "district-east",
+      "type": "modern-district",
+      "x": 60,
+      "z": 40,
+      "bornAtNode": 7
+    },
+    {
+      "id": "grove-river",
+      "type": "forest-grove",
+      "x": -40,
+      "z": 40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "clock-square",
+      "type": "clock-tower",
+      "x": 5,
+      "z": 30,
+      "bornAtNode": 6
+    },
+    {
+      "id": "amphitheater-open",
+      "type": "amphitheater",
+      "x": -35,
+      "z": -45,
+      "bornAtNode": 5
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Cizre Kalesi",
+        "en": "Cizre Citadel"
+      },
+      "x": 0,
+      "z": -10,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Dicle Nehri",
+        "en": "Tigris River"
+      },
+      "x": -30,
+      "z": 0,
+      "yOffset": 8,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Kırmızı Medrese",
+        "en": "Red Madrasah"
+      },
+      "x": 12,
+      "z": -18,
+      "yOffset": 14,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Abbasî Surları",
+        "en": "Abbasid Walls"
+      },
+      "x": 0,
+      "z": -55,
+      "yOffset": 12,
+      "bornAtNode": 1
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Kuruluş ve İlk Çağ",
+        "en": "Foundation & Ancient Era"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "MÖ 2000",
+        "en": "2000 BC"
+      },
+      "title": {
+        "tr": "DİCLE'NİN DOĞUŞU",
+        "en": "BIRTH OF THE TIGRIS"
+      },
+      "subtitle": {
+        "tr": "Nehir yatağında ilk yerleşim · Stratejik ada",
+        "en": "First settlement by the riverbed · Strategic island"
+      },
+      "narration": {
+        "tr": "Mezopotamya'nın verimli topraklarında Dicle'nin kollarını ayırdığı bu stratejik ada ilk defa surlarla çevrildi.",
+        "en": "In the fertile lands of Mesopotamia, this strategic island where the Tigris splits was first surrounded by walls."
+      },
+      "population": 1500,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Cizre adını, nehrin ortasında kalmasını sağlayan yapay kanal sisteminden almaktadır.",
+        "en": "Cizre takes its name from the artificial canal system that keeps it in the middle of the river."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          4,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma ve Bizans Dönemi",
+        "en": "Roman & Byzantine Era"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "MS 150",
+        "en": "150 AD"
+      },
+      "title": {
+        "tr": "SINIRIN KİLİDİ",
+        "en": "THE BORDER'S LOCK"
+      },
+      "subtitle": {
+        "tr": "İmparatorlukların kavşak noktası · Taş köprüler",
+        "en": "Crossroads of empires · Stone bridges"
+      },
+      "narration": {
+        "tr": "Roma lejyonları doğu sınırını korumak için bu adayı aşılmaz bir askeri üsse dönüştürdü.",
+        "en": "Roman legions transformed this island into an impenetrable military base to protect the eastern frontier."
+      },
+      "population": 4000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          -10,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "İslam'ın Fethi",
+        "en": "Islamic Conquest"
+      },
+      "flagColor": "#006400",
+      "year": {
+        "tr": "MS 640",
+        "en": "640 AD"
+      },
+      "title": {
+        "tr": "CİZİRE'NİN FETHİ",
+        "en": "CONQUEST OF JAZIRA"
+      },
+      "subtitle": {
+        "tr": "Ada şehre dönüşüm · Yeni ilim merkezleri",
+        "en": "Transformation into island city · New centers of science"
+      },
+      "narration": {
+        "tr": "İslam ordularının bölgeye girmesiyle birlikte şehir, Cizire bölgesinin idari ve ilmi merkezi oldu.",
+        "en": "With the entry of Islamic armies, the city became the administrative and scientific hub of the Jazira region."
+      },
+      "population": 7500,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Ünlü mühendis El-Cezeri, otomasyonun temellerini bu şehirde atmıştır.",
+        "en": "The renowned engineer Al-Jazari laid the foundations of automation in this very city."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 40,
+        "lookAt": [
+          5,
+          6,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Selçuklu ve Beylikler",
+        "en": "Great Seljuk & Principalities"
+      },
+      "flagColor": "#1E3F66",
+      "year": {
+        "tr": "MS 1200",
+        "en": "1200 AD"
+      },
+      "title": {
+        "tr": "CEZERİ'NİN ÇAĞI",
+        "en": "THE AGE OF AL-JAZARI"
+      },
+      "subtitle": {
+        "tr": "Mekanik dehalar · Mimari zirve",
+        "en": "Mechanical geniuses · Architectural peak"
+      },
+      "narration": {
+        "tr": "El-Cezeri'nin sarayda tasarladığı makineler, dünya bilim tarihinin akışını bu sularda değiştirdi.",
+        "en": "The machines designed by Al-Jazari in the palace changed the course of world science history in these waters."
+      },
+      "population": 12000,
+      "scaleMeters": 100,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 32,
+        "lookAt": [
+          10,
+          8,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Moğol Kuşatması ve Yıkım",
+        "en": "Mongol Siege & Destruction"
+      },
+      "flagColor": "#4A3B32",
+      "year": {
+        "tr": "MS 1258",
+        "en": "1258 AD"
+      },
+      "title": {
+        "tr": "KIZIL KUŞATMA",
+        "en": "CRIMSON SIEGE"
+      },
+      "subtitle": {
+        "tr": "Moğol fırtınası · Ateş altındaki surlar",
+        "en": "Mongol storm · Walls under fire"
+      },
+      "narration": {
+        "tr": "Hülagü'nün orduları Dicle'yi kanla boyarken, Cizre surları günlerce süren şiddetli bombardımana direndi.",
+        "en": "As Hulagu's armies painted the Tigris in blood, Cizre's walls resisted days of intense bombardment."
+      },
+      "population": 5000,
+      "scaleMeters": 100,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          6,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Era"
+      },
+      "flagColor": "#C0392B",
+      "year": {
+        "tr": "MS 1650",
+        "en": "1650 AD"
+      },
+      "title": {
+        "tr": "BEYLİKTEN SANCAĞA",
+        "en": "FROM PRINCIPALITY TO SANCAK"
+      },
+      "subtitle": {
+        "tr": "Evliya Çelebi'nin gözünden · Güçlü sancak",
+        "en": "Through Evliya Çelebi's eyes · Powerful district"
+      },
+      "narration": {
+        "tr": "Evliya Çelebi'nin seyahatnamesinde övdüğü Cizre, Osmanlı idaresinde yeniden mamur bir ticaret merkezine dönüştü.",
+        "en": "Praised in Evliya Çelebi's travelogue, Cizre transformed back into a prosperous trade hub under Ottoman rule."
+      },
+      "population": 14000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          5,
+          7,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Cumhuriyet Dönemi",
+        "en": "Republican Era"
+      },
+      "flagColor": "#2980B9",
+      "year": {
+        "tr": "MS 1950",
+        "en": "1950 AD"
+      },
+      "title": {
+        "tr": "YENİDEN DOĞUŞ",
+        "en": "REBIRTH"
+      },
+      "subtitle": {
+        "tr": "Modern köprüler · Tarımsal kalkınma",
+        "en": "Modern bridges · Agricultural development"
+      },
+      "narration": {
+        "tr": "Cumhuriyetle birlikte demiryolu hatları ve modern köprüler inşa edilerek şehir batıya bağlandı.",
+        "en": "With the Republic, railway lines and modern bridges were built, connecting the city to the west."
+      },
+      "population": 25000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 35,
+        "lookAt": [
+          20,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Cizre",
+        "en": "Modern Cizre"
+      },
+      "flagColor": "#27AE60",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "GELECEĞİN ADA ŞEHRİ",
+        "en": "ISLAND CITY OF THE FUTURE"
+      },
+      "subtitle": {
+        "tr": "150 bin nüfus · Işıklar içinde Dicle",
+        "en": "150 thousand population · Tigris bathed in lights"
+      },
+      "narration": {
+        "tr": "Bugün 150 bini aşan nüfusuyla Cizre, Mezopotamya'nın köklü mirasını geleceğe taşıyan modern bir metropol.",
+        "en": "Today with a population exceeding 150 thousand, Cizre is a modern metropolis carrying Mesopotamia's deep heritage into the future."
+      },
+      "population": 150000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "industrial",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 44,
+        "lookAt": [
+          30,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

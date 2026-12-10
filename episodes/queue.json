@@ -760,6 +760,20 @@
         "shorts",
         "reels"
       ]
+    },
+    {
+      "slug": "cizre-4000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T20:00:00.677Z",
+      "tags": [
+        "cizre",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
     }
   ]
 }
