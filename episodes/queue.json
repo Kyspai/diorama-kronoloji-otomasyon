@@ -699,7 +699,7 @@
     {
       "slug": "toledo-2500",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-10T07:11:52.120Z",
       "tags": [
         "toledo",
@@ -708,7 +708,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/ZsW5EBmdoco",
+      "instagramId": "18510765145102779",
+      "publishedAt": "2026-12-10T10:32:24.187Z"
     },
     {
       "slug": "londra-2000",
@@ -717,6 +720,20 @@
       "generatedAt": "2026-12-10T09:02:54.176Z",
       "tags": [
         "londra",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "livan-4000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T10:34:16.780Z",
+      "tags": [
+        "livan",
         "tarih",
         "katmantarih",
         "3ddiorama",

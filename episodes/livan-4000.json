@@ -1,0 +1,530 @@
+{
+  "slug": "livan-4000",
+  "seed": 98765,
+  "cityName": {
+    "tr": "Lübnan Byblos",
+    "en": "Byblos Lebanon"
+  },
+  "spanLabel": {
+    "tr": "MÖ 5000 - MS 2026",
+    "en": "5000 BC - 2026 AD"
+  },
+  "title": {
+    "tr": "Dünyanın En Eski Kesintisiz Yaşanan 3 Şehrinden Biri",
+    "en": "One of the Three Oldest Continuously Inhabited Cities on Earth"
+  },
+  "openingHook": {
+    "tr": "7.000 yıl kesintisiz yaşayan tek liman.",
+    "en": "The only port inhabited for 7,000 years straight."
+  },
+  "commentPoll": {
+    "tr": "Sence tarihin en dayanıklı şehri neresi? Yorumda buluşalım 👇",
+    "en": "Which city do you think is history's toughest? Let's discuss 👇"
+  },
+  "outroHeadline": {
+    "tr": "Tarih meraklısı arkadaşına gönder",
+    "en": "Send this to a history enthusiast friend"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Binlerce yıldır kapanmayan bu kapılar, ilk günkü gibi 7.000 yıl kesintisiz yaşayan tek limanla yeniden açılıyor.",
+    "en": "These gates, open for thousands of years, reopen with the only port inhabited continuously for 7,000 years just like day one."
+  },
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.016,
+    "riverWidth": 0,
+    "coastOffset": 78,
+    "citadelHill": {
+      "x": -20,
+      "z": -20
+    }
+  },
+  "structures": [
+    {
+      "id": "st-1",
+      "type": "ancient-citadel",
+      "x": -20,
+      "z": -20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "st-2",
+      "type": "city-walls",
+      "x": -45,
+      "z": -40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "st-3",
+      "type": "classical-temple",
+      "x": 20,
+      "z": -30,
+      "bornAtNode": 2
+    },
+    {
+      "id": "st-4",
+      "type": "obelisk-monument",
+      "x": 0,
+      "z": -10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "st-5",
+      "type": "amphitheater",
+      "x": 40,
+      "z": -10,
+      "bornAtNode": 3
+    },
+    {
+      "id": "st-6",
+      "type": "dome-monument",
+      "x": -35,
+      "z": 10,
+      "bornAtNode": 4
+    },
+    {
+      "id": "st-7",
+      "type": "minaret-spire",
+      "x": -30,
+      "z": 20,
+      "bornAtNode": 5
+    },
+    {
+      "id": "st-8",
+      "type": "stone-bridge",
+      "x": 10,
+      "z": 30,
+      "bornAtNode": 5
+    },
+    {
+      "id": "st-9",
+      "type": "clock-tower",
+      "x": -10,
+      "z": 35,
+      "bornAtNode": 6
+    },
+    {
+      "id": "st-10",
+      "type": "grid-quarter",
+      "x": 25,
+      "z": 20,
+      "bornAtNode": 6
+    },
+    {
+      "id": "st-11",
+      "type": "modern-district",
+      "x": -50,
+      "z": 40,
+      "bornAtNode": 7
+    },
+    {
+      "id": "st-12",
+      "type": "lighthouse",
+      "x": 60,
+      "z": 50,
+      "bornAtNode": 7
+    },
+    {
+      "id": "st-13",
+      "type": "forest-grove",
+      "x": -80,
+      "z": -60,
+      "bornAtNode": 0
+    },
+    {
+      "id": "st-14",
+      "type": "sandstone-cluster",
+      "x": 70,
+      "z": -60,
+      "bornAtNode": 2
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Antik Liman",
+        "en": "Ancient Port"
+      },
+      "x": 40,
+      "z": 45,
+      "yOffset": 12,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Haçlı Kalesi",
+        "en": "Crusader Castle"
+      },
+      "x": -20,
+      "z": -20,
+      "yOffset": 16,
+      "bornAtNode": 5
+    },
+    {
+      "name": {
+        "tr": "Obelisk Tapınağı",
+        "en": "Obelisk Temple"
+      },
+      "x": 0,
+      "z": -10,
+      "yOffset": 14,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Byblos Tiyatrosu",
+        "en": "Byblos Theater"
+      },
+      "x": 40,
+      "z": -10,
+      "yOffset": 14,
+      "bornAtNode": 3
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Neolitik Dönem",
+        "en": "Neolithic Period"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MÖ 5000",
+        "en": "5000 BC"
+      },
+      "title": {
+        "tr": "İLK BALIKÇI KÖYÜ",
+        "en": "THE FIRST FISHING VILLAGE"
+      },
+      "subtitle": {
+        "tr": "Akdeniz kıyısında · ilk yerleşim",
+        "en": "On the Mediterranean coast · first settlement"
+      },
+      "narration": {
+        "tr": "Akdeniz'in kıyısında kurulan bu mütevazı balıkçı köyü, binlerce yıl sürecek medeniyetin ilk kıvılcımıydı.",
+        "en": "Founded on the Mediterranean shore, this modest fishing village was the first spark of a civilization lasting millennia."
+      },
+      "population": 500,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Byblos kelimesi, Yunancada papirüs ticaretinden ötürü 'kitap' anlamına gelen kelimenin kökenidir.",
+        "en": "The word Byblos is the root of the word for 'book' in Greek due to papyrus trade."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Tunç Çağı",
+        "en": "Bronze Age"
+      },
+      "flagColor": "#C29B38",
+      "year": {
+        "tr": "MÖ 2500",
+        "en": "2500 BC"
+      },
+      "title": {
+        "tr": "SEDİR AĞACI TİCARETİNİN KALBİ",
+        "en": "HEART OF CEDAR TRADE"
+      },
+      "subtitle": {
+        "tr": "Mısır ile ticaret · dev surlar",
+        "en": "Trade with Egypt · massive walls"
+      },
+      "narration": {
+        "tr": "Mısır firavunlarına sedir ağacı ihraç eden liman, Doğu Akdeniz'in en zengin ticaret merkezine dönüştü.",
+        "en": "Exporting cedar wood to Egyptian pharaohs, the port turned into the Eastern Mediterranean's richest trade hub."
+      },
+      "population": 3500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 40,
+        "lookAt": [
+          -10,
+          4,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Fenike Uygarlığı",
+        "en": "Phoenician Civilization"
+      },
+      "flagColor": "#8A1C14",
+      "year": {
+        "tr": "MÖ 1000",
+        "en": "1000 BC"
+      },
+      "title": {
+        "tr": "ALFABENİN DOĞDUĞU TOPRAKLAR",
+        "en": "BIRTHPLACE OF THE ALPHABET"
+      },
+      "subtitle": {
+        "tr": "Yazının evrimi · tüccar gemileri",
+        "en": "Evolution of writing · merchant ships"
+      },
+      "narration": {
+        "tr": "Modern alfabelerin atası olan Fenike alfabesi, bu liman şehrinden tüm dünyaya yelken açtı.",
+        "en": "The Phoenician alphabet, ancestor of modern alphabets, set sail to the whole world from this port city."
+      },
+      "population": 7000,
+      "scaleMeters": 200,
+      "secretFact": {
+        "tr": "Dünyanın ilk lineer alfabetik yazıtı, Byblos kralı Ahiram'ın lahitinde bulunmuştur.",
+        "en": "The world's first linear alphabetic inscription was found on the sarcophagus of King Ahiram of Byblos."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 35,
+        "lookAt": [
+          10,
+          5,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Helenistik ve Roma Dönemi",
+        "en": "Hellenistic and Roman Era"
+      },
+      "flagColor": "#B8860B",
+      "year": {
+        "tr": "MS 100",
+        "en": "100 AD"
+      },
+      "title": {
+        "tr": "MERMER TAPINAKLAR ŞEHRİ",
+        "en": "CITY OF MARBLE TEMPLES"
+      },
+      "subtitle": {
+        "tr": "Roma ihtişamı · antik tiyatro",
+        "en": "Roman splendor · ancient theater"
+      },
+      "narration": {
+        "tr": "Büyük İskender'in fethinin ardından Roma estetiğiyle donatılan şehir, görkemli mermer sütunlara kavuştu.",
+        "en": "Equipped with Roman aesthetics following Alexander's conquest, the city gained magnificent marble columns."
+      },
+      "population": 12000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 42,
+        "lookAt": [
+          20,
+          6,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Haçlı Seferleri Dönemi",
+        "en": "Crusader Era"
+      },
+      "flagColor": "#556B2F",
+      "year": {
+        "tr": "MS 1150",
+        "en": "1150 AD"
+      },
+      "title": {
+        "tr": "KUŞATMA ALTINDAKİ KAL_E",
+        "en": "THE FORTRESS UNDER SIEGE"
+      },
+      "subtitle": {
+        "tr": "Kızıl akşam · taş surlar",
+        "en": "Crimson dusk · stone walls"
+      },
+      "narration": {
+        "tr": "Orta Çağ'da inşa edilen devasa kaleler, Akdeniz'in hakimiyeti için verilen acımasız savaşlara tanıklık etti.",
+        "en": "Massive castles built in the Middle Ages witnessed the ruthless wars fought for dominance over the Mediterranean."
+      },
+      "population": 5000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 90,
+        "pitchDeg": 38,
+        "lookAt": [
+          -20,
+          8,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Period"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "MS 1650",
+        "en": "1650 AD"
+      },
+      "title": {
+        "tr": "PAZAR YERLERİ VE KERVANSARAYLAR",
+        "en": "MARKETS AND CARAVANSERAIS"
+      },
+      "subtitle": {
+        "tr": "Kış sessizliği · taş yapılar",
+        "en": "Winter silence · stone structures"
+      },
+      "narration": {
+        "tr": "Osmanlı idaresinde sakin bir liman kasabasına dönüşen Byblos, geleneksel dokusunu kış karı altında korudu.",
+        "en": "Turning into a quiet port town under Ottoman rule, Byblos preserved its traditional fabric under winter snow."
+      },
+      "population": 4000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 120,
+        "pitchDeg": 44,
+        "lookAt": [
+          -30,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#2F4F4F",
+      "year": {
+        "tr": "MS 1950",
+        "en": "1950 AD"
+      },
+      "title": {
+        "tr": "TURİZM VE KEŞİF ÇAĞI",
+        "en": "AGE OF TOURISM AND DISCOVERY"
+      },
+      "subtitle": {
+        "tr": "Tren yolları · modern liman",
+        "en": "Railways · modern port"
+      },
+      "narration": {
+        "tr": "Arkeologların kazmalarıyla yedi bin yıllık katmanları gün yüzüne çıkan şehir, modern dünyanın cazibe merkezi oldu.",
+        "en": "With archaeologists' picks unearthing seven thousand years of layers, the city became a modern world attraction."
+      },
+      "population": 18000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 200,
+        "pitchDeg": 30,
+        "lookAt": [
+          -10,
+          10,
+          30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Günümüz",
+        "en": "Present Day"
+      },
+      "flagColor": "#191970",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "ZAMANA MEYDAN OKUYAN MİRAS",
+        "en": "HERITAGE DEFYING TIME"
+      },
+      "subtitle": {
+        "tr": "UNESCO mirası · neon ışıklar",
+        "en": "UNESCO heritage · neon lights"
+      },
+      "narration": {
+        "tr": "Geçmişin kalıntıları üzerinde parlayan modern ışıklarıyla Byblos, insanlık tarihinin yaşayan en büyük kanıtıdır.",
+        "en": "With modern lights glowing over the ruins of the past, Byblos stands as humanity history's greatest living proof."
+      },
+      "population": 40000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 310,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          12,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
