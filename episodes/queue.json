@@ -682,7 +682,7 @@
     {
       "slug": "halep-7000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-10T02:45:19.851Z",
       "tags": [
         "halep",
@@ -691,7 +691,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/Md6nsmlWTfo",
+      "instagramId": "18020166920992831",
+      "publishedAt": "2026-12-10T09:01:02.966Z"
     },
     {
       "slug": "toledo-2500",
@@ -700,6 +703,20 @@
       "generatedAt": "2026-12-10T07:11:52.120Z",
       "tags": [
         "toledo",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "londra-2000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T09:02:54.176Z",
+      "tags": [
+        "londra",
         "tarih",
         "katmantarih",
         "3ddiorama",

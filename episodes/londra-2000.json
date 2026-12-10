@@ -1,0 +1,530 @@
+{
+  "slug": "londra-2000",
+  "seed": 98765,
+  "cityName": {
+    "tr": "Londra",
+    "en": "London"
+  },
+  "spanLabel": {
+    "tr": "MÖ 43 - MS 2026",
+    "en": "43 AD - 2026 AD"
+  },
+  "title": {
+    "tr": "Sisler Altında Yok Olan 2.000 Yıllık Londra Sırrı",
+    "en": "The 2,000-Year London Secret Lost in the Fog"
+  },
+  "openingHook": {
+    "tr": "Tek bir kıvılcım iki günde şehri kül etti.",
+    "en": "A single spark turned the city to ash in two days."
+  },
+  "commentPoll": {
+    "tr": "Sence Roma dönemi mi yoksa modern Londra mı daha etkileyici? 👇",
+    "en": "Do you think the Roman era or modern London is more impressive? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Londralı arkadaşına gönder",
+    "en": "Send this to a friend from London"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Küllerinden doğan bu metropol, her seferinde tahtını yeniden kurdu ve döngü yine başa döndü.",
+    "en": "Rising from its ashes, this metropolis rebuilt its throne every single time, and the cycle begins anew."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "blacksea-lush",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 15,
+    "riverFrequency": 0.012,
+    "riverWidth": 20,
+    "citadelHill": {
+      "x": -20,
+      "z": -15
+    }
+  },
+  "structures": [
+    {
+      "id": "str_1",
+      "type": "ancient-citadel",
+      "x": -20,
+      "z": -15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "str_2",
+      "type": "city-walls",
+      "x": -45,
+      "z": -35,
+      "bornAtNode": 0
+    },
+    {
+      "id": "str_3",
+      "type": "stone-bridge",
+      "x": 0,
+      "z": 0,
+      "bornAtNode": 1
+    },
+    {
+      "id": "str_4",
+      "type": "classical-temple",
+      "x": -10,
+      "z": -25,
+      "bornAtNode": 1
+    },
+    {
+      "id": "str_5",
+      "type": "dome-monument",
+      "x": 25,
+      "z": -20,
+      "bornAtNode": 3
+    },
+    {
+      "id": "str_6",
+      "type": "minaret-spire",
+      "x": 30,
+      "z": -15,
+      "bornAtNode": 3
+    },
+    {
+      "id": "str_7",
+      "type": "clock-tower",
+      "x": 40,
+      "z": 30,
+      "bornAtNode": 5
+    },
+    {
+      "id": "str_8",
+      "type": "train-station",
+      "x": 50,
+      "z": 10,
+      "bornAtNode": 6
+    },
+    {
+      "id": "str_9",
+      "type": "modern-district",
+      "x": -50,
+      "z": 30,
+      "bornAtNode": 7
+    },
+    {
+      "id": "str_10",
+      "type": "modern-bridge",
+      "x": 10,
+      "z": 15,
+      "bornAtNode": 7
+    },
+    {
+      "id": "str_11",
+      "type": "aqueduct",
+      "x": -60,
+      "z": -10,
+      "bornAtNode": 1
+    },
+    {
+      "id": "str_12",
+      "type": "amphitheater",
+      "x": -30,
+      "z": -40,
+      "bornAtNode": 1
+    },
+    {
+      "id": "str_13",
+      "type": "forest-grove",
+      "x": -70,
+      "z": 50,
+      "bornAtNode": 0
+    },
+    {
+      "id": "str_14",
+      "type": "grid-quarter",
+      "x": 40,
+      "z": -40,
+      "bornAtNode": 4
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Londinium",
+        "en": "Londinium"
+      },
+      "x": -20,
+      "z": -15,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Thames Nehri",
+        "en": "River Thames"
+      },
+      "x": 0,
+      "z": 5,
+      "yOffset": 10,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Kule",
+        "en": "The Tower"
+      },
+      "x": 25,
+      "z": -20,
+      "yOffset": 16,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Westminster",
+        "en": "Westminster"
+      },
+      "x": 40,
+      "z": 30,
+      "yOffset": 18,
+      "bornAtNode": 5
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Era"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MS 43",
+        "en": "43 AD"
+      },
+      "title": {
+        "tr": "LONDINIUMUN KURULUŞU",
+        "en": "FOUNDING OF LONDINIUM"
+      },
+      "subtitle": {
+        "tr": "Nehir Kıyısı · İlk Surlar · Roma Lejyonu",
+        "en": "Riverbank · First Walls · Roman Legion"
+      },
+      "narration": {
+        "tr": "Roma ordusu Thames nehri kıyısına çıkarak stratejik bir ticaret üssü kurdu.",
+        "en": "The Roman army landed on the banks of the River Thames and established a strategic trading base."
+      },
+      "population": 5000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          -20,
+          6,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Boudicca İsyanı",
+        "en": "Boudica's Revolt"
+      },
+      "flagColor": "#A23B2A",
+      "year": {
+        "tr": "MS 60",
+        "en": "60 AD"
+      },
+      "title": {
+        "tr": "KÜL OLAN ŞEHİR",
+        "en": "THE CITY IN ASHES"
+      },
+      "subtitle": {
+        "tr": "Kuşatma · Yangın · Direniş",
+        "en": "Siege · Fire · Resistance"
+      },
+      "narration": {
+        "tr": "Kraliçe Boudicca önderliğindeki yerli kabileler şehri tamamen yakıp yıktı.",
+        "en": "Native tribes led by Queen Boudica completely burned and destroyed the city."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 30,
+        "lookAt": [
+          -25,
+          6,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Orta Çağ",
+        "en": "Middle Ages"
+      },
+      "flagColor": "#4A6B82",
+      "year": {
+        "tr": "MS 1066",
+        "en": "1066 AD"
+      },
+      "title": {
+        "tr": "FATİHİN KALESİ",
+        "en": "THE CONQUEROR'S CASTLE"
+      },
+      "subtitle": {
+        "tr": "Normanlar · Taş Kule · Krallık",
+        "en": "Normans · Stone Tower · Kingdom"
+      },
+      "narration": {
+        "tr": "Fatih William, Londra Kulesi'ni inşa ederek krallığın merkezini buraya taşıdı.",
+        "en": "William the Conqueror built the Tower of London and shifted the kingdom's center here."
+      },
+      "population": 18000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Londra Kulesi'nde yüzyıllarca kraliyet hayvanat bahçesi bile işletildi.",
+        "en": "A royal menagerie was operated inside the Tower of London for centuries."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 40,
+        "lookAt": [
+          15,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Tudor Dönemi",
+        "en": "Tudor Era"
+      },
+      "flagColor": "#826B4A",
+      "year": {
+        "tr": "MS 1550",
+        "en": "1550 AD"
+      },
+      "title": {
+        "tr": "TİCARETİN KALBİ",
+        "en": "HEART OF TRADE"
+      },
+      "subtitle": {
+        "tr": "Tüccarlar · Kiliseler · Gemi Yolu",
+        "en": "Merchants · Churches · Seaways"
+      },
+      "narration": {
+        "tr": "Deniz ticaretinin gelişmesiyle Londra, Kuzey Avrupa'nın en büyük pazarı oldu.",
+        "en": "With maritime trade booming, London became Northern Europe's largest marketplace."
+      },
+      "population": 60000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 35,
+        "lookAt": [
+          10,
+          10,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Büyük Yangın",
+        "en": "The Great Fire"
+      },
+      "flagColor": "#B24B2B",
+      "year": {
+        "tr": "MS 1666",
+        "en": "1666 AD"
+      },
+      "title": {
+        "tr": "ANITIN YÜKSELİŞİ",
+        "en": "RISE OF THE MONUMENT"
+      },
+      "subtitle": {
+        "tr": "Yıkım · Yeniden İnşa · Taş Mimari",
+        "en": "Destruction · Rebuilding · Stone Architecture"
+      },
+      "narration": {
+        "tr": "Büyük Londra Yangını'nın ardından ahşap evlerin yerine devasa taş yapılar dikildi.",
+        "en": "Following the Great Fire of London, massive stone structures replaced the wooden houses."
+      },
+      "population": 85000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Yangın şehrin üçte ikisini yok etmesine rağmen resmi kayıtlarda sadece birkaç ölüm geçti.",
+        "en": "Despite destroying two-thirds of the city, official records listed only a few deaths."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 38,
+        "lookAt": [
+          25,
+          10,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Sanayi Devrimi",
+        "en": "Industrial Revolution"
+      },
+      "flagColor": "#3A3A3A",
+      "year": {
+        "tr": "MS 1880",
+        "en": "1880 AD"
+      },
+      "title": {
+        "tr": "İMPARATORLUĞUN BAŞKENTİ",
+        "en": "CAPITAL OF THE EMPIRE"
+      },
+      "subtitle": {
+        "tr": "Buhar · Trenler · Saat Kulesi",
+        "en": "Steam · Trains · Clock Tower"
+      },
+      "narration": {
+        "tr": "Demiryolları ve devasa tren istasyonları şehri dünyanın merkezi haline getirdi.",
+        "en": "Railways and massive train stations turned the city into the center of the world."
+      },
+      "population": 4500000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 33,
+        "lookAt": [
+          40,
+          12,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#2A4B6B",
+      "year": {
+        "tr": "MS 1960",
+        "en": "1960 AD"
+      },
+      "title": {
+        "tr": "KÜRESEL METROPOL",
+        "en": "GLOBAL METROPOLIS"
+      },
+      "subtitle": {
+        "tr": "Köprüler · Yenilik · Akış",
+        "en": "Bridges · Innovation · Flow"
+      },
+      "narration": {
+        "tr": "Savaşların ardından hızla modernize olan şehir, küresel finansın kalbi oldu.",
+        "en": "Quickly modernizing after the wars, the city became the heartbeat of global finance."
+      },
+      "population": 7800000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 35,
+        "pitchDeg": 35,
+        "lookAt": [
+          10,
+          12,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Gelecek Vizyonu",
+        "en": "Future Vision"
+      },
+      "flagColor": "#1A2B4B",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "IŞIKLAR ALTINDAKİ DEV",
+        "en": "GIANT UNDER THE LIGHTS"
+      },
+      "subtitle": {
+        "tr": "Gökdelenler · Dijital Ağ · Akıllı Şehir",
+        "en": "Skyscrapers · Digital Network · Smart City"
+      },
+      "narration": {
+        "tr": "Tarihi kökleri ve fütüristik silüetiyle Londra, geleceğe yön vermeye devam ediyor.",
+        "en": "With its historic roots and futuristic skyline, London continues to shape the future."
+      },
+      "population": 9000000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 30,
+        "lookAt": [
+          0,
+          15,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
