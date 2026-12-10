@@ -716,7 +716,7 @@
     {
       "slug": "londra-2000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-10T09:02:54.176Z",
       "tags": [
         "londra",
@@ -725,7 +725,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/TRzTQ4Inir4",
+      "instagramId": "18143590837647534",
+      "publishedAt": "2026-12-10T14:46:09.186Z"
     },
     {
       "slug": "livan-4000",
@@ -734,6 +737,20 @@
       "generatedAt": "2026-12-10T10:34:16.780Z",
       "tags": [
         "livan",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "romanya-sighisoara-1280",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T14:48:13.797Z",
+      "tags": [
+        "romanya",
         "tarih",
         "katmantarih",
         "3ddiorama",
