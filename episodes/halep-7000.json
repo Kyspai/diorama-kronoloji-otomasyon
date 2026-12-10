@@ -1,0 +1,552 @@
+{
+  "slug": "halep-7000",
+  "seed": 83921,
+  "cityName": {
+    "tr": "Halep",
+    "en": "Aleppo"
+  },
+  "spanLabel": {
+    "tr": "MÖ 5000 — 2026",
+    "en": "5000 BC — 2026"
+  },
+  "title": {
+    "tr": "7000 Yıldır Düşmeyen Kalenin Asıl Sırrı",
+    "en": "The Hidden Secret of the 7000-Year Fortress"
+  },
+  "openingHook": {
+    "tr": "7000 yıllık dev kale tek bir kapıdan yönetildi.",
+    "en": "A 7000-year giant fortress was ruled from one gate."
+  },
+  "commentPoll": {
+    "tr": "Sence Halep'in en güçlü çağı hangisiydi: Eyyubiler mi, Osmanlı mı? 👇",
+    "en": "Which era defined Aleppo best: Ayyubid or Ottoman? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Halepli arkadaşına gönder",
+    "en": "Send this to a friend from Aleppo"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Molozların altından doğan bu kadim taşlar, 7000 yıl önceki ilk tepenin hafızasını koruyor.",
+    "en": "Rising from ruins, these ancient stones still echo the very first hill from 7000 years ago."
+  },
+  "terrain": {
+    "preset": "inland-plateau",
+    "biome": "steppe-arid",
+    "hasWater": false,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 0,
+    "riverFrequency": 0,
+    "riverWidth": 0,
+    "citadelHill": {
+      "x": 0,
+      "z": -10
+    }
+  },
+  "structures": [
+    {
+      "id": "hadad-temple",
+      "type": "megalith-ring",
+      "x": 0,
+      "z": -10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "citadel-core",
+      "type": "ancient-citadel",
+      "x": 0,
+      "z": -12,
+      "bornAtNode": 1
+    },
+    {
+      "id": "hellenistic-colonnade",
+      "type": "classical-temple",
+      "x": -48,
+      "z": 24,
+      "bornAtNode": 1
+    },
+    {
+      "id": "byzantine-cathedral",
+      "type": "dome-monument",
+      "x": -42,
+      "z": 18,
+      "bornAtNode": 2
+    },
+    {
+      "id": "ancient-outer-wall",
+      "type": "city-walls",
+      "x": 58,
+      "z": -28,
+      "bornAtNode": 2
+    },
+    {
+      "id": "ayyubid-gatehouse",
+      "type": "ancient-citadel",
+      "x": -2,
+      "z": 8,
+      "bornAtNode": 3
+    },
+    {
+      "id": "citadel-moat-tower",
+      "type": "obelisk-monument",
+      "x": 26,
+      "z": 12,
+      "bornAtNode": 3
+    },
+    {
+      "id": "great-mosque-minaret",
+      "type": "minaret-spire",
+      "x": -44,
+      "z": 16,
+      "bornAtNode": 3
+    },
+    {
+      "id": "medieval-covered-bazaar",
+      "type": "sandstone-cluster",
+      "x": -68,
+      "z": -14,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caravanserai-complex",
+      "type": "grid-quarter",
+      "x": 72,
+      "z": 38,
+      "bornAtNode": 4
+    },
+    {
+      "id": "ottoman-khans",
+      "type": "sandstone-cluster",
+      "x": -82,
+      "z": 44,
+      "bornAtNode": 5
+    },
+    {
+      "id": "bab-al-faraj-clock",
+      "type": "clock-tower",
+      "x": -96,
+      "z": -48,
+      "bornAtNode": 5
+    },
+    {
+      "id": "baghdad-railway-station",
+      "type": "train-station",
+      "x": 104,
+      "z": -82,
+      "bornAtNode": 6
+    },
+    {
+      "id": "western-suburb",
+      "type": "grid-quarter",
+      "x": -118,
+      "z": -88,
+      "bornAtNode": 6
+    },
+    {
+      "id": "rebuilt-old-bazaar",
+      "type": "sandstone-cluster",
+      "x": -62,
+      "z": -10,
+      "bornAtNode": 7
+    },
+    {
+      "id": "modern-aleppo-quarter",
+      "type": "modern-district",
+      "x": 92,
+      "z": 96,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Halep Kalesi",
+        "en": "Citadel of Aleppo"
+      },
+      "x": 0,
+      "z": -10,
+      "yOffset": 24,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Ulu Cami",
+        "en": "Great Mosque"
+      },
+      "x": -44,
+      "z": 16,
+      "yOffset": 16,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Tarihi Kapalıçarşı",
+        "en": "Al-Madina Souq"
+      },
+      "x": -68,
+      "z": -14,
+      "yOffset": 12,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Bab el-Farac Kulesi",
+        "en": "Bab al-Faraj Tower"
+      },
+      "x": -96,
+      "z": -48,
+      "yOffset": 14,
+      "bornAtNode": 5
+    },
+    {
+      "name": {
+        "tr": "Hicaz-Bağdat Garı",
+        "en": "Baghdad Railway Station"
+      },
+      "x": 104,
+      "z": -82,
+      "yOffset": 14,
+      "bornAtNode": 6
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Tunç Çağı",
+        "en": "Bronze Age"
+      },
+      "flagColor": "#8C6239",
+      "year": {
+        "tr": "MÖ 2400",
+        "en": "2400 BC"
+      },
+      "title": {
+        "tr": "FIRTINA TANRISININ TEPESİ",
+        "en": "HILL OF THE STORM GOD"
+      },
+      "subtitle": {
+        "tr": "Armi Krallığı · Hadad Mabedi",
+        "en": "Kingdom of Armi · Temple of Hadad"
+      },
+      "narration": {
+        "tr": "Kireçtaşı tepenin zirvesine kurulan fırtına tanrısı tapınağı kentin kalbini belirledi.",
+        "en": "The storm god temple carved atop the limestone hill established the city's eternal heart."
+      },
+      "population": 6000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Kale tepesindeki Hadad Tapınağı 4000 yıl boyunca hiç kesintisiz kutsal alan sayıldı.",
+        "en": "The Temple of Hadad on the citadel remained sacred continuously for 4000 years."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "sand-dust-wind",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 32,
+        "pitchDeg": 38,
+        "lookAt": [
+          0,
+          8,
+          -8
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Helenistik & Roma",
+        "en": "Hellenistic & Roman"
+      },
+      "flagColor": "#A93226",
+      "year": {
+        "tr": "MS 120",
+        "en": "120 AD"
+      },
+      "title": {
+        "tr": "BEROEA IZGARA PLANI",
+        "en": "BEROEA GRID PLAN"
+      },
+      "subtitle": {
+        "tr": "Roma Suriyesi · İpek Yolu Kavşağı",
+        "en": "Roman Syria · Silk Road Junction"
+      },
+      "narration": {
+        "tr": "Romalı mühendisler tepe etrafına dik kesişen taş caddeler ve sütunlu yollar döşedi.",
+        "en": "Roman engineers laid intersecting stone colonnades and broad boulevards around the hill."
+      },
+      "population": 28000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Era"
+      },
+      "flagColor": "#5B2C6F",
+      "year": {
+        "tr": "MS 540",
+        "en": "540 AD"
+      },
+      "title": {
+        "tr": "SURİYE BAZİLİKALARI",
+        "en": "SYRIAN BASILICAS"
+      },
+      "subtitle": {
+        "tr": "Hristiyanlık Merkezi · Taş Duvarlar",
+        "en": "Christian Hub · Fortified Enclosure"
+      },
+      "narration": {
+        "tr": "Agoranın yerine yükselen katedral ve kalın surlar kenti doğu akınlarından korudu.",
+        "en": "The great cathedral replacing the agora stood behind thick walls to repel eastern raids."
+      },
+      "population": 35000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 36,
+        "lookAt": [
+          -24,
+          6,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Eyyubiler Çağı",
+        "en": "Ayyubid Golden Age"
+      },
+      "flagColor": "#196F3D",
+      "year": {
+        "tr": "MS 1210",
+        "en": "1210 AD"
+      },
+      "title": {
+        "tr": "AŞILMAZ KALENİN DOĞUŞU",
+        "en": "BIRTH OF THE IMPENETRABLE CITADEL"
+      },
+      "subtitle": {
+        "tr": "El-Zahir Gazi · 22 Metrelik Hendek",
+        "en": "Al-Zahir Ghazi · 22-Meter Deep Moat"
+      },
+      "narration": {
+        "tr": "Selahaddin Eyyubi'nin oğlu kireçtaşı tepeyi derin bir hendekle oyup sekizgen kapı kulesini dikti.",
+        "en": "Saladin's son carved a massive dry moat around the limestone rock and built an eight-sided gatehouse."
+      },
+      "population": 65000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Kalenin giriş kapısına ulaşmak için dik açılı beş ayrı tuzaklı dirsek geçmek zorunluydu.",
+        "en": "Reaching the citadel gate required navigating five sharp 90-degree tactical murder turns."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 34,
+        "lookAt": [
+          2,
+          10,
+          -6
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Moğol İstilası",
+        "en": "Mongol Siege"
+      },
+      "flagColor": "#78281F",
+      "year": {
+        "tr": "MS 1260",
+        "en": "1260 AD"
+      },
+      "title": {
+        "tr": "HÜLAGÜ'NÜN MANCINIKLARI",
+        "en": "CATAPULTS OF HULAGU"
+      },
+      "subtitle": {
+        "tr": "Büyük Kuşatma · Kül Olan Şehir",
+        "en": "The Great Siege · City of Ashes"
+      },
+      "narration": {
+        "tr": "Yirmi dev mancınığın açtığı ateş duvarı şehri teslim alıp nüfusun üçte ikisini yok etti.",
+        "en": "A relentless barrage from twenty siege engines crushed defenses and erased two thirds of the populace."
+      },
+      "population": 22000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 32,
+        "lookAt": [
+          0,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Ticaret Çağı",
+        "en": "Ottoman Silk Era"
+      },
+      "flagColor": "#B03A2E",
+      "year": {
+        "tr": "1780",
+        "en": "1780"
+      },
+      "title": {
+        "tr": "ON ÜÇ KİLOMETRELİK ÇARŞI",
+        "en": "THIRTEEN KILOMETER BAZAAR"
+      },
+      "subtitle": {
+        "tr": "Venedik Hanları · İpek ve Sabun",
+        "en": "Venetian Khans · Silk and Laurel Soap"
+      },
+      "narration": {
+        "tr": "İpek Yolu'nun son deposu olan kapalı çarşılar kenti imparatorluğun üçüncü büyük merkezine çevirdi.",
+        "en": "Vaulted stone bazaars turning Aleppo into the empire's third largest metropolis stored Silk Road treasures."
+      },
+      "population": 125000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 36,
+        "lookAt": [
+          -45,
+          6,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Demiryolu & Modernleşme",
+        "en": "Railway & Modernity"
+      },
+      "flagColor": "#2E4053",
+      "year": {
+        "tr": "1912",
+        "en": "1912"
+      },
+      "title": {
+        "tr": "BAĞDAT HATTI VE SAAT KULESİ",
+        "en": "BAGHDAD LINE AND CLOCK TOWER"
+      },
+      "subtitle": {
+        "tr": "Buharlı Lokomotifler · Bab el-Farac",
+        "en": "Steam Engines · Bab al-Faraj Square"
+      },
+      "narration": {
+        "tr": "Berlin'den gelen ilk buharlı tren istasyona yanaşırken kadim kale gölgesinde yeni bir yüzyıl başladı.",
+        "en": "As the first steam train from Berlin pulled into the station, a new era dawned beside the ancient rock."
+      },
+      "population": 185000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 65,
+        "pitchDeg": 30,
+        "lookAt": [
+          40,
+          4,
+          -40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Yeniden Doğuş",
+        "en": "Renaissance"
+      },
+      "flagColor": "#117864",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "KÜLLERİNDEN DİRİLEN HALEP",
+        "en": "ALEPPO REBORN"
+      },
+      "subtitle": {
+        "tr": "Restorasyon · Yaşayan Miras",
+        "en": "Restoration · Living Heritage"
+      },
+      "narration": {
+        "tr": "Ağır yaralarını saran asırlık çarşılar ve kale, ışıklar altında bin yıllık kimliğine yeniden sarılıyor.",
+        "en": "Restored stone souqs and the towering citadel reclaim their millennia-old identity beneath city lights."
+      },
+      "population": 1950000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 34,
+        "lookAt": [
+          0,
+          8,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

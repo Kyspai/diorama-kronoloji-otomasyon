@@ -648,7 +648,7 @@
     {
       "slug": "diyarbakir-9000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T16:52:49.468Z",
       "tags": [
         "diyarbakir",
@@ -657,7 +657,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/hYJjd8sWO7c",
+      "instagramId": "18100432265266841",
+      "publishedAt": "2026-12-10T02:43:58.919Z"
     },
     {
       "slug": "kartaca-2800",
@@ -666,6 +669,20 @@
       "generatedAt": "2026-12-09T19:40:56.060Z",
       "tags": [
         "kartaca",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "halep-7000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T02:45:19.851Z",
+      "tags": [
+        "halep",
         "tarih",
         "katmantarih",
         "3ddiorama",
