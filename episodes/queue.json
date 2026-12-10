@@ -665,7 +665,7 @@
     {
       "slug": "kartaca-2800",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-09T19:40:56.060Z",
       "tags": [
         "kartaca",
@@ -674,7 +674,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/QpjdgjHESTw",
+      "instagramId": "18140107624669924",
+      "publishedAt": "2026-12-10T07:10:14.710Z"
     },
     {
       "slug": "halep-7000",
@@ -683,6 +686,20 @@
       "generatedAt": "2026-12-10T02:45:19.851Z",
       "tags": [
         "halep",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "toledo-2500",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-10T07:11:52.120Z",
+      "tags": [
+        "toledo",
         "tarih",
         "katmantarih",
         "3ddiorama",
