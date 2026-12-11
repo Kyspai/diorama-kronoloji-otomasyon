@@ -1,0 +1,552 @@
+{
+  "slug": "amasya-3000",
+  "seed": 84192,
+  "cityName": {
+    "tr": "AMASYA",
+    "en": "AMASYA"
+  },
+  "spanLabel": {
+    "tr": "3.000 YIL",
+    "en": "3,000 YEARS"
+  },
+  "title": {
+    "tr": "YEDİ OSMANLI PADİŞAHININ YETİŞTİĞİ KAYA ŞEHRİ",
+    "en": "THE CANYON CITY OF SEVEN OTTOMAN SULTANS"
+  },
+  "openingHook": {
+    "tr": "Yedi padişah tahta çıkmadan önce bu kanyonda yaşadı.",
+    "en": "Seven Ottoman sultans ruled this canyon before their thrones."
+  },
+  "commentPoll": {
+    "tr": "Sence devleti fetret krizinden kurtaran asıl güç Amasya mıydı? Yorumda tartışalım 👇",
+    "en": "Was Amasya the true savior of the Ottoman state in 1402? Share your thoughts below 👇"
+  },
+  "outroHeadline": {
+    "tr": "Amasyalı arkadaşına gönder",
+    "en": "Send this to a friend from Amasya"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Kayanın ve nehrin bin yıllık ortaklığı, tahtı kuran o ilk nefesi fısıldamaya devam ediyor.",
+    "en": "The ancient bond between rock and river still whispers the very breath that forged an empire."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "blacksea-lush",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 22,
+    "riverFrequency": 0.015,
+    "riverWidth": 20,
+    "citadelHill": {
+      "x": -45,
+      "z": -65
+    }
+  },
+  "structures": [
+    {
+      "id": "harsena-citadel",
+      "type": "ancient-citadel",
+      "x": -45,
+      "z": -65,
+      "bornAtNode": 0
+    },
+    {
+      "id": "pontic-rock-tombs",
+      "type": "sandstone-cluster",
+      "x": -60,
+      "z": -40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "mountain-groves",
+      "type": "forest-grove",
+      "x": -95,
+      "z": 20,
+      "bornAtNode": 0
+    },
+    {
+      "id": "harsena-walls",
+      "type": "city-walls",
+      "x": -20,
+      "z": -50,
+      "bornAtNode": 0
+    },
+    {
+      "id": "roman-temple",
+      "type": "classical-temple",
+      "x": -80,
+      "z": -35,
+      "bornAtNode": 1
+    },
+    {
+      "id": "alcak-aqueduct",
+      "type": "aqueduct",
+      "x": -10,
+      "z": 0,
+      "bornAtNode": 1
+    },
+    {
+      "id": "danismend-mosque",
+      "type": "dome-monument",
+      "x": 30,
+      "z": 45,
+      "bornAtNode": 2
+    },
+    {
+      "id": "burmali-minaret",
+      "type": "minaret-spire",
+      "x": 45,
+      "z": 40,
+      "bornAtNode": 2
+    },
+    {
+      "id": "sehzade-palace",
+      "type": "grid-quarter",
+      "x": -30,
+      "z": 35,
+      "bornAtNode": 3
+    },
+    {
+      "id": "bayezid-mosque",
+      "type": "dome-monument",
+      "x": 10,
+      "z": 50,
+      "bornAtNode": 4
+    },
+    {
+      "id": "bayezid-medrese",
+      "type": "grid-quarter",
+      "x": -5,
+      "z": 65,
+      "bornAtNode": 4
+    },
+    {
+      "id": "historic-bridge",
+      "type": "stone-bridge",
+      "x": 5,
+      "z": 0,
+      "bornAtNode": 4
+    },
+    {
+      "id": "yaliboyu-north",
+      "type": "sandstone-cluster",
+      "x": -40,
+      "z": -15,
+      "bornAtNode": 5
+    },
+    {
+      "id": "yaliboyu-south",
+      "type": "sandstone-cluster",
+      "x": -15,
+      "z": 18,
+      "bornAtNode": 5
+    },
+    {
+      "id": "sarayduzu-barracks",
+      "type": "train-station",
+      "x": 85,
+      "z": 30,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-quarter",
+      "type": "modern-district",
+      "x": 70,
+      "z": 75,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Harşena Kalesi",
+        "en": "Harşena Citadel"
+      },
+      "x": -45,
+      "z": -65,
+      "yOffset": 16,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Kral Kaya Mezarları",
+        "en": "Pontic Rock Tombs"
+      },
+      "x": -60,
+      "z": -40,
+      "yOffset": 12,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Yeşilırmak",
+        "en": "Iris River"
+      },
+      "x": -5,
+      "z": 2,
+      "yOffset": 4,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Sultan II. Bayezid Külliyesi",
+        "en": "Sultan Bayezid II Complex"
+      },
+      "x": 10,
+      "z": 50,
+      "yOffset": 10,
+      "bornAtNode": 4
+    },
+    {
+      "name": {
+        "tr": "Yalıboyu Konakları",
+        "en": "Yalıboyu Mansions"
+      },
+      "x": -25,
+      "z": 15,
+      "yOffset": 8,
+      "bornAtNode": 5
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Helenistik Çağ",
+        "en": "Hellenistic Age"
+      },
+      "flagColor": "#C59B27",
+      "year": {
+        "tr": "MÖ 281",
+        "en": "281 BC"
+      },
+      "title": {
+        "tr": "KAYALARA OYULAN BAŞKENT",
+        "en": "CAPITAL CARVED IN CLIFFS"
+      },
+      "subtitle": {
+        "tr": "Pontus Krallığı · Harşena Dağı",
+        "en": "Kingdom of Pontus · Mount Harsena"
+      },
+      "narration": {
+        "tr": "Pontus kralları sarp kireçtaşı yamaçlarını oyarak devasa anıt mezarlarla kanyonu mühürledi.",
+        "en": "Pontic kings carved sheer limestone bluffs to seal the deep canyon with monumental royal tombs."
+      },
+      "population": 6500,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 36,
+        "lookAt": [
+          -45,
+          6,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Era"
+      },
+      "flagColor": "#8B1E1E",
+      "year": {
+        "tr": "MÖ 63",
+        "en": "63 BC"
+      },
+      "title": {
+        "tr": "COĞRAFYANIN DOĞDUĞU ŞEHİR",
+        "en": "BIRTHPLACE OF GEOGRAPHY"
+      },
+      "subtitle": {
+        "tr": "Pax Romana · Strabon'un Memleketi",
+        "en": "Pax Romana · Strabo's Homeland"
+      },
+      "narration": {
+        "tr": "Dünyanın ilk büyük coğrafyacısı Strabon, bilinen evreni tasvir etmeye bu korunaklı vadide başladı.",
+        "en": "Strabo, antiquity's greatest geographer, began mapping the known world from inside this secure valley."
+      },
+      "population": 14000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships"
+      ],
+      "camera": {
+        "yawDeg": 38,
+        "pitchDeg": 34,
+        "lookAt": [
+          -35,
+          8,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Selçuklu Dönemi",
+        "en": "Seljuk Era"
+      },
+      "flagColor": "#1D5943",
+      "year": {
+        "tr": "1075",
+        "en": "1075"
+      },
+      "title": {
+        "tr": "ANADOLU'DA İLK TÜRK MÜHRÜ",
+        "en": "FIRST TURKISH FOOTHOLD"
+      },
+      "subtitle": {
+        "tr": "Danişmend Beyliği · İslam Dönüşümü",
+        "en": "Danismend Beylik · Islamic Shift"
+      },
+      "narration": {
+        "tr": "Danişmendliler nehri geçen kervanları kontrol altına alıp şehre ilk medreseleri kazandırdı.",
+        "en": "The Danismends secured strategic river crossings and built the earliest colleges in central Anatolia."
+      },
+      "population": 18500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 32,
+        "lookAt": [
+          10,
+          8,
+          25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Fetret Devri",
+        "en": "Ottoman Interregnum"
+      },
+      "flagColor": "#4B1212",
+      "year": {
+        "tr": "1402",
+        "en": "1402"
+      },
+      "title": {
+        "tr": "ÇÖKÜŞTEN DÖNEN DEVLET",
+        "en": "RISING FROM THE ASHES"
+      },
+      "subtitle": {
+        "tr": "Ankara Savaşı Sonrası · Çelebi Mehmed",
+        "en": "Post-Ankara Battle · Mehmed I"
+      },
+      "narration": {
+        "tr": "Timur fırtınası Osmanlı'yı parçalarken Çelebi Mehmed dağılan imparatorluğu Amasya kalesinden yeniden kurdu.",
+        "en": "When Timur shattered the realm, Prince Mehmed rebuilt the fractured Ottoman state from Amasya's rock fort."
+      },
+      "population": 11000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          -25,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Klasik Osmanlı",
+        "en": "Classical Ottoman"
+      },
+      "flagColor": "#0F5132",
+      "year": {
+        "tr": "1481",
+        "en": "1481"
+      },
+      "title": {
+        "tr": "PADİŞAHLARIN YETİŞTİĞİ MEKTEP",
+        "en": "ACADEMY OF THE SULTANS"
+      },
+      "subtitle": {
+        "tr": "Şehzadeler Şehri · Sultan II. Bayezid",
+        "en": "City of Princes · Sultan Bayezid II"
+      },
+      "narration": {
+        "tr": "Fatih'ten Yavuz'a yedi büyük padişah devlet idaresini Yeşilırmak kıyısındaki bu sarayda öğrendi.",
+        "en": "Seven supreme sultans mastered imperial governance right here along the banks of the Iris river."
+      },
+      "population": 29000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Amasya sancağında yetişen 7 şehzade tahta çıkarken, 12 şehzade burada sancak beyliği yapmıştır.",
+        "en": "While 7 princes trained in Amasya reached the throne, a total of 12 served here as governors."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 50,
+        "pitchDeg": 30,
+        "lookAt": [
+          5,
+          8,
+          40
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Geç Osmanlı",
+        "en": "Late Ottoman"
+      },
+      "flagColor": "#8B263E",
+      "year": {
+        "tr": "1865",
+        "en": "1865"
+      },
+      "title": {
+        "tr": "SUYUN ÜSTÜNDE YALI KONAKLARI",
+        "en": "MANSIONS UPON THE CURRENT"
+      },
+      "subtitle": {
+        "tr": "Kafesli Cumbalar · Yalıboyu Dokusu",
+        "en": "Cantilevered Bays · Riverfront Heritage"
+      },
+      "narration": {
+        "tr": "Sur duvarlarının üzerine kurulan ahşap konaklar kış soğuğunda Yeşilırmak yansımalarıyla bütünleşti.",
+        "en": "Timber mansions cantilevered over ancient stone walls, mirrored beautifully in the river's winter waters."
+      },
+      "population": 36000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 28,
+        "lookAt": [
+          -25,
+          6,
+          5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Milli Mücadele",
+        "en": "Turkish Independence"
+      },
+      "flagColor": "#A11D1D",
+      "year": {
+        "tr": "1919",
+        "en": "1919"
+      },
+      "title": {
+        "tr": "MİLLETİN KADERİNİ DEĞİŞTİREN KARAR",
+        "en": "A NATION RESHAPES ITS FATE"
+      },
+      "subtitle": {
+        "tr": "Amasya Genelgesi · Saraydüzü Kışlası",
+        "en": "Amasya Circular · Sarayduzu Barracks"
+      },
+      "narration": {
+        "tr": "Mustafa Kemal, milletin bağımsızlığını yine milletin azim ve kararının kurtaracağını burada ilan etti.",
+        "en": "Mustafa Kemal proclaimed here that only the nation's resolve could rescue the nation's independence."
+      },
+      "population": 42000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "22 Haziran 1919'da imzalanan Amasya Genelgesi, Kurtuluş Savaşı'nın resmi ilk manifestosu kabul edilir.",
+        "en": "Signed on June 22, 1919, the Amasya Circular is regarded as the first formal manifesto of liberation."
+      },
+      "weather": "bright-noon",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 30,
+        "lookAt": [
+          60,
+          8,
+          35
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Çağ",
+        "en": "Modern Era"
+      },
+      "flagColor": "#0D5C75",
+      "year": {
+        "tr": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "tr": "IŞIKLARLA YAŞAYAN KAYA BAŞKENTİ",
+        "en": "LUMINOUS CANYON CAPITAL"
+      },
+      "subtitle": {
+        "tr": "UNESCO Geçici Listesi · Yaşayan Miras",
+        "en": "UNESCO Tentative List · Living Heritage"
+      },
+      "narration": {
+        "tr": "Gece çöktüğünde aydınlatılan krallık kayalıkları, modern şehrin nehir kıyısındaki ritmine eşlik ediyor.",
+        "en": "At dusk, illuminated ancient tombs gaze over modern boulevards moving along the peaceful riverbed."
+      },
+      "population": 118000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          10,
+          15
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
