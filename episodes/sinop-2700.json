@@ -1,0 +1,527 @@
+{
+  "slug": "sinop-2700",
+  "seed": 1853,
+  "cityName": {
+    "tr": "SİNOP",
+    "en": "SINOP"
+  },
+  "spanLabel": {
+    "tr": "2.700 YIL",
+    "en": "2,700 YEARS"
+  },
+  "title": {
+    "tr": "Karadeniz'in Alınamaz Denen Tek Doğal Limanı Nasıl Düştü?",
+    "en": "How Did the Unsinkable Natural Harbor of the Black Sea Fall?"
+  },
+  "openingHook": {
+    "tr": "72 saatte haritadan silinen donanma, 2.700 yıllık surların arkasındaydı.",
+    "en": "The fleet erased in 72 hours was behind 2,700-year-old walls."
+  },
+  "commentPoll": {
+    "tr": "Sinop'un kaderini belirleyen an sence hangisiydi: Diyojen mi, 1853 baskını mı? 👇",
+    "en": "Which moment defined Sinop's fate: Diogenes or the 1853 raid? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Sinoplu arkadaşına gönder",
+    "en": "Send this to a friend from Sinop"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Taş duvarların arkasında yankılanan her dalga sesi, 2.700 yıllık bu kaçılması imkansız adanın hikayesini yeniden başlatır.",
+    "en": "Every sound of waves echoing behind stone walls restarts the story of this unbreakable peninsula."
+  },
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "blacksea-lush",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.016,
+    "riverWidth": 0,
+    "coastOffset": 78,
+    "citadelHill": {
+      "x": -20,
+      "z": -40
+    }
+  },
+  "structures": [
+    {
+      "id": "akliman_colony",
+      "type": "ancient-citadel",
+      "x": -90,
+      "z": -70,
+      "bornAtNode": 0
+    },
+    {
+      "id": "diogenes_agora",
+      "type": "classical-temple",
+      "x": -40,
+      "z": -30,
+      "bornAtNode": 1
+    },
+    {
+      "id": "pontus_walls",
+      "type": "city-walls",
+      "x": -20,
+      "z": -50,
+      "bornAtNode": 2
+    },
+    {
+      "id": "roman_harbor_light",
+      "type": "lighthouse",
+      "x": 60,
+      "z": 40,
+      "bornAtNode": 3
+    },
+    {
+      "id": "byzantine_basilica",
+      "type": "dome-monument",
+      "x": 0,
+      "z": -20,
+      "bornAtNode": 4
+    },
+    {
+      "id": "seljuk_dockyard",
+      "type": "stone-bridge",
+      "x": 40,
+      "z": -10,
+      "bornAtNode": 5
+    },
+    {
+      "id": "ottoman_bastion",
+      "type": "amphitheater",
+      "x": 30,
+      "z": 20,
+      "bornAtNode": 6
+    },
+    {
+      "id": "historic_prison_wall",
+      "type": "city-walls",
+      "x": -50,
+      "z": 10,
+      "bornAtNode": 7
+    },
+    {
+      "id": "watch_tower_east",
+      "type": "minaret-spire",
+      "x": 80,
+      "z": -30,
+      "bornAtNode": 2
+    },
+    {
+      "id": "north_bastion",
+      "type": "ancient-citadel",
+      "x": -70,
+      "z": -20,
+      "bornAtNode": 4
+    },
+    {
+      "id": "peninsula_gate",
+      "type": "stone-bridge",
+      "x": -10,
+      "z": 0,
+      "bornAtNode": 5
+    },
+    {
+      "id": "inner_arsenal",
+      "type": "dome-monument",
+      "x": 20,
+      "z": -30,
+      "bornAtNode": 6
+    },
+    {
+      "id": "watch_tower_west",
+      "type": "minaret-spire",
+      "x": -80,
+      "z": 30,
+      "bornAtNode": 7
+    },
+    {
+      "id": "modern_lighthouse",
+      "type": "lighthouse",
+      "x": 90,
+      "z": -60,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Antik Liman",
+        "en": "Ancient Port"
+      },
+      "x": 50,
+      "z": 30,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Diyogenes Heykeli",
+        "en": "Diogenes Statue"
+      },
+      "x": -40,
+      "z": -30,
+      "yOffset": 16,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Selçuklu Tersanesi",
+        "en": "Seljuk Dockyard"
+      },
+      "x": 40,
+      "z": -10,
+      "yOffset": 15,
+      "bornAtNode": 5
+    },
+    {
+      "name": {
+        "tr": "Tarihi Cezaevi",
+        "en": "Historic Prison"
+      },
+      "x": -50,
+      "z": 10,
+      "yOffset": 18,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÖ 7. Yüzyıl",
+        "en": "7th Century BC"
+      },
+      "flagColor": "#C2A644",
+      "year": {
+        "tr": "MÖ 630",
+        "en": "630 BC"
+      },
+      "title": {
+        "tr": "MİLETOSLU KOLONİSTLER",
+        "en": "MILESIAN COLONISTS"
+      },
+      "subtitle": {
+        "tr": "Karadeniz'in İlk Adımı · Doğal Liman",
+        "en": "First Step in Black Sea · Natural Harbor"
+      },
+      "narration": {
+        "tr": "Miletoslu denizciler Karadeniz'in en korunaklı körfezine çıkarak Sinop'un temellerini attı.",
+        "en": "Milesian sailors established Sinop's foundations by landing in the most sheltered bay."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          -40,
+          6,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "MÖ 4. Yüzyıl",
+        "en": "4th Century BC"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MÖ 412",
+        "en": "412 BC"
+      },
+      "title": {
+        "tr": "FİLOZOF DİYOJEN",
+        "en": "DIOGENES THE PHILOSOPHER"
+      },
+      "subtitle": {
+        "tr": "Fıçıda Yaşayan Asil · Işık Arayan Adam",
+        "en": "Noble Living in a Tub · Man Seeking Truth"
+      },
+      "narration": {
+        "tr": "Fıçıda yaşayan ünlü kinik filozof Diyogenes bu surlar arasında doğdu ve dünyaya meydan okudu.",
+        "en": "Diogenes, the famous cynic philosopher living in a tub, was born within these walls."
+      },
+      "population": 2500,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Diyogenes'e fıçısını sorduklarında 'Dünyanın en büyük sarayından daha huzurlu' demişti.",
+        "en": "When asked about his tub, Diogenes said it was more peaceful than any palace."
+      },
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 35,
+        "lookAt": [
+          -20,
+          8,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Helenistik Dönem",
+        "en": "Hellenistic Period"
+      },
+      "flagColor": "#5B3A29",
+      "year": {
+        "tr": "MÖ 183",
+        "en": "183 BC"
+      },
+      "title": {
+        "tr": "PONTUS KRALLIĞI",
+        "en": "KINGDOM OF PONTUS"
+      },
+      "subtitle": {
+        "tr": "Mithridates'in Üssü · Stratejik Kale",
+        "en": "Base of Mithridates · Strategic Citadel"
+      },
+      "narration": {
+        "tr": "Pontus Krallığı'nın başkenti olan Sinop, devasa surlarla aşılmaz bir askeri üsse dönüştürüldü.",
+        "en": "Becoming the capital of Pontus, Sinop was transformed into an impenetrable military base."
+      },
+      "population": 5000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 30,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Period"
+      },
+      "flagColor": "#8B0000",
+      "year": {
+        "tr": "MS 70",
+        "en": "70 AD"
+      },
+      "title": {
+        "tr": "ROMA KOLONİSİ",
+        "en": "ROMAN COLONY"
+      },
+      "subtitle": {
+        "tr": "İmparatorluk Donanması · Ticaret Limanı",
+        "en": "Imperial Navy · Trade Port"
+      },
+      "narration": {
+        "tr": "Roma lejyonları limanı ele geçirerek burayı Karadeniz'deki ana ikmal ve deniz üssü yaptılar.",
+        "en": "Roman legions seized the port, making it the primary supply and naval base in the Black Sea."
+      },
+      "population": 7000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 15,
+        "pitchDeg": 40,
+        "lookAt": [
+          20,
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans Dönemi",
+        "en": "Byzantine Period"
+      },
+      "flagColor": "#2E4053",
+      "year": {
+        "tr": "MS 1000",
+        "en": "1000 AD"
+      },
+      "title": {
+        "tr": "İMPARATORLUK KALKAN",
+        "en": "IMPERIAL SHIELD"
+      },
+      "subtitle": {
+        "tr": "Surlar ve Manastırlar · Doğu'nun Kapısı",
+        "en": "Walls and Monasteries · Gate of the East"
+      },
+      "narration": {
+        "tr": "Bizans döneminde surlar güçlendirildi, şehir Karadeniz ticaretinin kilit noktası kaldı.",
+        "en": "During the Byzantine era, walls were reinforced and the city remained a trade key."
+      },
+      "population": 4500,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 35,
+        "lookAt": [
+          -10,
+          8,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Selçuklu Dönemi",
+        "en": "Seljuk Period"
+      },
+      "flagColor": "#117A65",
+      "year": {
+        "tr": "MS 1214",
+        "en": "1214 AD"
+      },
+      "title": {
+        "tr": "SELÇUKLU TERSANESİ",
+        "en": "SELJUK DOCKYARD"
+      },
+      "subtitle": {
+        "tr": "İki Deniz Sultanlığı · Karadeniz'e Açılan Kapı",
+        "en": "Sultanate of Two Seas · Door to Black Sea"
+      },
+      "narration": {
+        "tr": "İzzettin Keykavus'un fethettiği Sinop, Türklerin Karadeniz'deki ilk ve en büyük tersanesine kavuştu.",
+        "en": "Conquered by Izzeddin Keykavus, Sinop gained the Turks' first and largest Black Sea dockyard."
+      },
+      "population": 8000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Selçuklu tersanesi, teknelerin doğrudan denize indirilebildiği gizli kemerli gözleriyle ünlüdür.",
+        "en": "The Seljuk dockyard is famous for its vaulted bays allowing direct launch into the sea."
+      },
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 32,
+        "lookAt": [
+          30,
+          10,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Period"
+      },
+      "flagColor": "#B03A2E",
+      "year": {
+        "tr": "MS 1853",
+        "en": "1853 AD"
+      },
+      "title": {
+        "tr": "KANLI SİNOP BASKINI",
+        "en": "BLOODY SINOP RAID"
+      },
+      "subtitle": {
+        "tr": "72 Osmanlı Gemisi · Dehşet Gecesi",
+        "en": "72 Ottoman Ships · Night of Terror"
+      },
+      "narration": {
+        "tr": "Kırım Savaşı sırasında Rus donanması limandaki Osmanlı filosunu bombalayarak tarihin akışını değiştirdi.",
+        "en": "During the Crimean War, the Russian navy bombarded the Ottoman fleet in the port, changing history."
+      },
+      "population": 3000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 44,
+        "lookAt": [
+          40,
+          15,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#2471A3",
+      "year": {
+        "tr": "MS 2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "MAHPUSLAR VE HUZUR",
+        "en": "PRISONERS AND PEACE"
+      },
+      "subtitle": {
+        "tr": "Tarihi Cezaevi · Huzurlu Yarımada",
+        "en": "Historic Prison · Peaceful Peninsula"
+      },
+      "narration": {
+        "tr": "Sabahattin Ali gibi yazarların hapsedildiği ünlü cezaevi müze olurken, şehir bugün huzurun simgesidir.",
+        "en": "The famous prison holding writers like Sabahattin Ali became a museum, while the city symbolizes peace today."
+      },
+      "population": 40000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "industrial",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          25,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}
