@@ -1,0 +1,530 @@
+{
+  "slug": "caffa-3000",
+  "seed": 98765,
+  "cityName": {
+    "tr": "Kefe",
+    "en": "Caffa"
+  },
+  "spanLabel": {
+    "tr": "MÖ 6. Yüzyıldan Günümüze",
+    "en": "6th Century BC to Present"
+  },
+  "title": {
+    "tr": "Avrupa'ya Vebayı Getiren O Kuşatma",
+    "en": "The Siege That Brought the Plague to Europe"
+  },
+  "openingHook": {
+    "tr": "Surların arkasına fırlatılan cesetler dünyayı değiştirdi.",
+    "en": "Bodies hurled over the walls changed the world."
+  },
+  "commentPoll": {
+    "tr": "Biyolojik savaşın tarihi burada mı başladı? Düşüncelerini yaz 👇",
+    "en": "Did biological warfare start here? Leave your thoughts 👇"
+  },
+  "outroHeadline": {
+    "tr": "Kırım tarihini bilen arkadaşına gönder",
+    "en": "Send this to a friend who knows Crimean history"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Orta Çağ'ın en büyük ticaret limanı olan Kefe, surların arkasına fırlatılan cesetlerle dünyayı değiştirdi.",
+    "en": "Caffa, the medieval mega-port, changed the world with bodies hurled over its stone walls."
+  },
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.016,
+    "riverWidth": 0,
+    "coastOffset": 78,
+    "citadelHill": {
+      "x": -20,
+      "z": -30
+    }
+  },
+  "structures": [
+    {
+      "id": "caffa-wall-1",
+      "type": "city-walls",
+      "x": -60,
+      "z": -40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "caffa-wall-2",
+      "type": "city-walls",
+      "x": 30,
+      "z": -40,
+      "bornAtNode": 0
+    },
+    {
+      "id": "caffa-citadel",
+      "type": "ancient-citadel",
+      "x": -20,
+      "z": -30,
+      "bornAtNode": 1
+    },
+    {
+      "id": "caffa-port-tower",
+      "type": "obelisk-monument",
+      "x": 10,
+      "z": 20,
+      "bornAtNode": 2
+    },
+    {
+      "id": "caffa-temple",
+      "type": "classical-temple",
+      "x": -45,
+      "z": -10,
+      "bornAtNode": 0
+    },
+    {
+      "id": "caffa-genovese-tower",
+      "type": "dome-monument",
+      "x": 40,
+      "z": -25,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caffa-market-grid",
+      "type": "grid-quarter",
+      "x": -5,
+      "z": 0,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caffa-mosque",
+      "type": "minaret-spire",
+      "x": 0,
+      "z": -15,
+      "bornAtNode": 5
+    },
+    {
+      "id": "caffa-lighthouse",
+      "type": "lighthouse",
+      "x": 55,
+      "z": 45,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caffa-aqueduct",
+      "type": "aqueduct",
+      "x": -80,
+      "z": 10,
+      "bornAtNode": 3
+    },
+    {
+      "id": "caffa-stone-bridge",
+      "type": "stone-bridge",
+      "x": -30,
+      "z": 35,
+      "bornAtNode": 4
+    },
+    {
+      "id": "caffa-suburb",
+      "type": "sandstone-cluster",
+      "x": 50,
+      "z": -60,
+      "bornAtNode": 4
+    },
+    {
+      "id": "caffa-modern-port",
+      "type": "modern-bridge",
+      "x": 20,
+      "z": 55,
+      "bornAtNode": 7
+    },
+    {
+      "id": "caffa-modern-district",
+      "type": "modern-district",
+      "x": -40,
+      "z": -60,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Theodosia Limanı",
+        "en": "Port of Theodosia"
+      },
+      "x": 15,
+      "z": 30,
+      "yOffset": 14,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Ceneviz Surları",
+        "en": "Genoese Walls"
+      },
+      "x": -50,
+      "z": -40,
+      "yOffset": 16,
+      "bornAtNode": 3
+    },
+    {
+      "name": {
+        "tr": "Kefe Kalesi",
+        "en": "Caffa Citadel"
+      },
+      "x": -20,
+      "z": -30,
+      "yOffset": 18,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Feodosiya",
+        "en": "Feodosia"
+      },
+      "x": 0,
+      "z": 0,
+      "yOffset": 20,
+      "bornAtNode": 7
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Antik Dönem",
+        "en": "Antiquity"
+      },
+      "flagColor": "#8E6B4B",
+      "year": {
+        "tr": "MÖ 6. Yüzyıl",
+        "en": "6th Century BC"
+      },
+      "title": {
+        "tr": "ANTİK KOLONİ",
+        "en": "ANCIENT COLONY"
+      },
+      "subtitle": {
+        "tr": "Miletoslu tüccarlar · Karadeniz'in kıyısı",
+        "en": "Milesian merchants · Black Sea coast"
+      },
+      "narration": {
+        "tr": "Miletoslu denizciler Karadeniz'in kuzeyinde Theodosia adıyla stratejik bir ticaret kolonisi kurdu.",
+        "en": "Milesian sailors established a strategic trade colony named Theodosia on the northern Black Sea."
+      },
+      "population": 1200,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 36,
+        "lookAt": [
+          -20,
+          0,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Bizans ve Hazar Dönemi",
+        "en": "Byzantine and Khazar Era"
+      },
+      "flagColor": "#C0392B",
+      "year": {
+        "tr": "MS 8. Yüzyıl",
+        "en": "8th Century AD"
+      },
+      "title": {
+        "tr": "KÜÇÜK KASABA",
+        "en": "SMALL SETTLEMENT"
+      },
+      "subtitle": {
+        "tr": "El değiştiren topraklar · Sınırsız mücadele",
+        "en": "Changing hands · Endless struggle"
+      },
+      "narration": {
+        "tr": "Yüzyıllar boyunca Hazar Kağanlığı ve Bizans arasında el değiştiren bölge küçük bir balıkçı kasabasına dönüştü.",
+        "en": "Changing hands between Khazars and Byzantines for centuries, the region turned into a small fishing town."
+      },
+      "population": 2500,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 45,
+        "pitchDeg": 38,
+        "lookAt": [
+          -10,
+          2,
+          -5
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Ceneviz Ticaret Cumhuriyeti",
+        "en": "Genoese Republic"
+      },
+      "flagColor": "#2980B9",
+      "year": {
+        "tr": "13. Yüzyıl",
+        "en": "13th Century"
+      },
+      "title": {
+        "tr": "CENEVİZLİLER GELİYOR",
+        "en": "GENOESE ARRIVAL"
+      },
+      "subtitle": {
+        "tr": "İpek Yolu · Karadeniz'in anahtarı",
+        "en": "Silk Road · Key to the Black Sea"
+      },
+      "narration": {
+        "tr": "Cenevizli tüccarlar Altın Orda Devleti'nden toprak alarak Kefe'yi Akdeniz ile İpek Yolu'nu bağlayan dev bir limana çevirdi.",
+        "en": "Genoese merchants acquired land from the Golden Horde, turning Caffa into a giant port linking the Mediterranean to the Silk Road."
+      },
+      "population": 15000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Kefe, Ceneviz'in Karadeniz'deki en karlı ticaret merkeziydi.",
+        "en": "Caffa was Genoa's most profitable trade hub in the Black Sea."
+      },
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 60,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Moğol Kuşatması ve Veba",
+        "en": "Mongol Siege and Plague"
+      },
+      "flagColor": "#7F8C8D",
+      "year": {
+        "tr": "1346 Yılı",
+        "en": "Year 1346"
+      },
+      "title": {
+        "tr": "TARİHİN İLK BİYOLOJİK SAVAŞI",
+        "en": "FIRST BIOLOGICAL WAR"
+      },
+      "subtitle": {
+        "tr": "Kuşatma altındaki surlar · Ölümcül veba",
+        "en": "Sieged walls · Deadly plague"
+      },
+      "narration": {
+        "tr": "Kuşatmayı kaldıramayan Moğol ordusu vebadan ölen cesetleri mancınıklarla surların içine fırlatarak Avrupa'ya vebayı taşıdı.",
+        "en": "Unable to break the siege, the Mongol army catapulted plague-ridden corpses over the walls, carrying the Black Death to Europe."
+      },
+      "population": 8000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Kefe'den kaçan gemiler Kara Veba'yı tüm Avrupa'ya yaydı.",
+        "en": "Ships fleeing Caffa spread the Black Death across Europe."
+      },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 20,
+        "pitchDeg": 40,
+        "lookAt": [
+          -25,
+          5,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Osmanlı Dönemi",
+        "en": "Ottoman Era"
+      },
+      "flagColor": "#27AE60",
+      "year": {
+        "tr": "1475 Yılı",
+        "en": "Year 1475"
+      },
+      "title": {
+        "tr": "FATİH'İN FETHİ",
+        "en": "CONQUEST BY THE CONQUEROR"
+      },
+      "subtitle": {
+        "tr": "Gedik Ahmet Paşa · Osmanlı donanması",
+        "en": "Gedik Ahmet Pasha · Ottoman navy"
+      },
+      "narration": {
+        "tr": "Gedik Ahmet Paşa komutasındaki Osmanlı donanması Kefe'yi ele geçirerek Karadeniz'i bir Türk gölüne dönüştürdü.",
+        "en": "The Ottoman navy under Gedik Ahmet Pasha captured Caffa, turning the Black Sea into a Turkish lake."
+      },
+      "population": 25000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 40,
+        "pitchDeg": 35,
+        "lookAt": [
+          10,
+          3,
+          20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Kırım Hanlığı ve Ticaret",
+        "en": "Crimean Khanate & Trade"
+      },
+      "flagColor": "#D35400",
+      "year": {
+        "tr": "17. Yüzyıl",
+        "en": "17th Century"
+      },
+      "title": {
+        "tr": "KÜÇÜK İSTANBUL",
+        "en": "LITTLE ISTANBUL"
+      },
+      "subtitle": {
+        "tr": "Cami minareleri · Hareketli çarşılar",
+        "en": "Mosque spires · Bustling bazaars"
+      },
+      "narration": {
+        "tr": "Şehir, Kırım Hanlığı döneminde mimari eserler ve köle pazarının merkezi olarak 'Küçük İstanbul' adıyla anıldı.",
+        "en": "During the Crimean Khanate, the city was known as 'Little Istanbul', famous for its mosques and bustling markets."
+      },
+      "population": 30000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 75,
+        "pitchDeg": 36,
+        "lookAt": [
+          -5,
+          4,
+          -10
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Çarlık Rusyası Dönemi",
+        "en": "Imperial Russian Era"
+      },
+      "flagColor": "#34495E",
+      "year": {
+        "tr": "19. Yüzyıl",
+        "en": "19th Century"
+      },
+      "title": {
+        "tr": "FEODOSİYA'NIN YENİDEN DOĞUŞU",
+        "en": "REBIRTH OF FEODOSIA"
+      },
+      "subtitle": {
+        "tr": "Demiryolu ve tatil kenti · Sanatçılar",
+        "en": "Railroad and resort · Artists"
+      },
+      "narration": {
+        "tr": "Rus yönetimi altında adı Feodosiya yapılan şehir, ünlü ressam İvan Ayvazovski'nin katkılarıyla bir sanat ve demiryolu merkezine evrildi.",
+        "en": "Renamed Feodosia under Russian rule, the city transformed into an art and railway hub thanks to painter Ivan Aivazovsky."
+      },
+      "population": 35000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 32,
+        "lookAt": [
+          25,
+          3,
+          15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Modern Dönem",
+        "en": "Modern Era"
+      },
+      "flagColor": "#16A085",
+      "year": {
+        "tr": "2026 Yılı",
+        "en": "Year 2026"
+      },
+      "title": {
+        "tr": "TARİHİ LİMANIN BUGÜNÜ",
+        "en": "TODAY'S HISTORIC PORT"
+      },
+      "subtitle": {
+        "tr": "Karadeniz'in incisi · Zamansız miras",
+        "en": "Pearl of the Black Sea · Timeless heritage"
+      },
+      "narration": {
+        "tr": "Antik surları, Ceneviz kuleleri ve binlerce yıllık hikayesiyle Kefe, Karadeniz kıyısında zamansız bir miras olarak yaşamaya devam ediyor.",
+        "en": "With its ancient walls, Genoese towers, and millennia of history, Caffa lives on as a timeless heritage on the Black Sea coast."
+      },
+      "population": 69000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 30,
+        "pitchDeg": 44,
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

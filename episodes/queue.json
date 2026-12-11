@@ -767,7 +767,7 @@
     {
       "slug": "cizre-4000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-10T20:00:00.677Z",
       "tags": [
         "cizre",
@@ -776,7 +776,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/pkYx7xDoxtA",
+      "instagramId": "18178252195459462",
+      "publishedAt": "2026-12-11T06:51:10.066Z"
     },
     {
       "slug": "kurtuba-2200",
@@ -785,6 +788,20 @@
       "generatedAt": "2026-12-11T02:13:30.661Z",
       "tags": [
         "kurtuba",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "caffa-3000",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-11T06:53:00.421Z",
+      "tags": [
+        "caffa",
         "tarih",
         "katmantarih",
         "3ddiorama",
