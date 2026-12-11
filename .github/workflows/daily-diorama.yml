@@ -35,7 +35,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cooldown-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      active: ${{ steps.check.outputs.active }}
+    steps:
+      - name: 3-Day Algorithm Cooldown Gate (Auto-Resumes 2026-12-14 17:00 TR)
+        id: check
+        run: |
+          NOW=$(date -u +%s)
+          RESUME=$(date -u -d '2026-12-14T14:00:00Z' +%s)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$NOW" -lt "$RESUME" ]; then
+            echo "⏸️ 3-day algorithm cooldown active until 2026-12-14 17:00 TR. Skipping scheduled run."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "▶️ Cooldown complete (or manual trigger). Proceeding."
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
   autonomous-render-qc-publish:
+    needs: cooldown-gate
+    if: needs.cooldown-gate.outputs.active == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
 

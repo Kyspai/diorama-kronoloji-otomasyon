@@ -828,37 +828,6 @@
         "shorts",
         "reels"
       ]
-    },
-    {
-      "slug": "amasya-3000",
-      "lang": "tr",
-      "status": "published",
-      "generatedAt": "2026-12-11T14:11:12.417Z",
-      "tags": [
-        "amasya",
-        "tarih",
-        "katmantarih",
-        "3ddiorama",
-        "shorts",
-        "reels"
-      ],
-      "youtubeUrl": "https://youtube.com/shorts/cCigRfeDoW4",
-      "instagramId": "18080788622771939",
-      "publishedAt": "2026-12-11T16:41:21.827Z"
-    },
-    {
-      "slug": "sinop-2700",
-      "lang": "tr",
-      "status": "pending",
-      "generatedAt": "2026-12-11T16:43:20.929Z",
-      "tags": [
-        "sinop",
-        "tarih",
-        "katmantarih",
-        "3ddiorama",
-        "shorts",
-        "reels"
-      ]
     }
   ]
 }
