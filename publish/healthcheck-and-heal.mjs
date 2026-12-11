@@ -161,15 +161,20 @@ async function main() {
     fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + '\n', 'utf8');
   }
 
-  // Hotfix #2: Check for stuck 'partial' episodes -> immediately trigger recover-partial.yml!
-  const stuckPartial = queue.episodes.find((e) => e.status === 'partial');
+  // Hotfix #2: Check for stuck 'partial' episodes (only if < 4 attempts & JSON exists) -> trigger recover-partial.yml!
+  const stuckPartial = queue.episodes.find(
+    (e) =>
+      e.status === 'partial' &&
+      (e.recoverAttempts || 0) < 4 &&
+      fs.existsSync(path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`))
+  );
   if (stuckPartial) {
     console.log(`[Hotfix #2] ⚠ Stuck partial episode detected (${stuckPartial.slug}) -> triggering instant recovery!`);
     const triggered = await triggerWorkflow('recover-partial.yml');
     console.log(`[Hotfix #2] recover-partial.yml dispatch: ${triggered ? 'OK' : 'skipped (local/no token)'}`);
   }
 
-  // Hotfix #3: Silence Guard — if > 18 hours since last publish and no partial is recovering, trigger daily-diorama.yml!
+  // Hotfix #3: Silence Guard — ONLY if > 28 hours since last publish (never overlaps normal 2/day schedule!)
   const publishedDates = queue.episodes
     .filter((e) => e.status === 'published' && e.publishedAt)
     .map((e) => new Date(e.publishedAt).getTime())
@@ -178,8 +183,8 @@ async function main() {
   const hoursSinceLast = lastPubMs ? (Date.now() - lastPubMs) / 3600000 : 999;
   console.log(`[Healthcheck] Hours since last dual-platform publish: ${hoursSinceLast.toFixed(1)}h`);
 
-  if (!stuckPartial && hoursSinceLast > 18) {
-    console.log(`[Hotfix #3] ⚠ >18h silence detected (${hoursSinceLast.toFixed(1)}h) -> auto-triggering daily-diorama.yml!`);
+  if (!stuckPartial && hoursSinceLast > 28) {
+    console.log(`[Hotfix #3] ⚠ >28h silence detected (${hoursSinceLast.toFixed(1)}h) -> auto-triggering daily-diorama.yml!`);
     const triggered = await triggerWorkflow('daily-diorama.yml');
     console.log(`[Hotfix #3] daily-diorama.yml dispatch: ${triggered ? 'OK' : 'skipped (local/no token)'}`);
   }

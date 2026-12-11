@@ -83,7 +83,31 @@ async function main() {
   const ref = await ghApi(token, 'GET', `/repos/${owner}/${repoName}/git/ref/heads/${branch}`);
   const parentSha = ref.object.sha;
 
-  // Safeguard: auto-merge remote episodes/queue.json published/partial records so local push NEVER reverts a cloud publish
+  // Safeguard 1: Download any cloud-generated episodes/*.json missing locally so push NEVER deletes them!
+  try {
+    const remoteEpDir = await ghApi(token, 'GET', `/repos/${owner}/${repoName}/contents/episodes?ref=${branch}`);
+    if (Array.isArray(remoteEpDir)) {
+      let syncedEpCount = 0;
+      for (const item of remoteEpDir) {
+        if (item.type !== 'file' || !item.name.endsWith('.json') || item.name === 'queue.json' || item.name === 'topic-bank.json') continue;
+        const localEpPath = path.join(PROJECT_ROOT, 'episodes', item.name);
+        if (!fs.existsSync(localEpPath) && item.download_url) {
+          const r = await fetch(item.download_url);
+          if (r.ok) {
+            fs.writeFileSync(localEpPath, await r.text(), 'utf-8');
+            syncedEpCount++;
+          }
+        }
+      }
+      if (syncedEpCount > 0) {
+        console.log(`[GitHub] ✓ Safeguard: synced ${syncedEpCount} cloud-generated episode JSON(s) to local episodes/`);
+      }
+    }
+  } catch {
+    // Safe to skip on first push
+  }
+
+  // Safeguard 2: auto-merge remote episodes/queue.json published/partial records so local push NEVER reverts a cloud publish
   try {
     const remoteQueueFile = await ghApi(token, 'GET', `/repos/${owner}/${repoName}/contents/episodes/queue.json?ref=${branch}`);
     if (remoteQueueFile?.content) {
@@ -92,9 +116,9 @@ async function main() {
       const localQueue = JSON.parse(fs.readFileSync(localQueuePath, 'utf-8'));
       let mergedCount = 0;
       for (const rEp of remoteQueue.episodes || []) {
-        if (rEp.status !== 'published' && rEp.status !== 'partial') continue;
+        if (rEp.status !== 'published' && rEp.status !== 'partial' && rEp.status !== 'yt-only') continue;
         const lEp = (localQueue.episodes || []).find((e) => e.slug === rEp.slug);
-        if (lEp && lEp.status !== 'published' && (rEp.status === 'published' || !lEp.youtubeUrl || !lEp.instagramId)) {
+        if (lEp && lEp.status !== 'published' && lEp.status !== 'yt-only' && (rEp.status === 'published' || !lEp.youtubeUrl || !lEp.instagramId)) {
           lEp.status = rEp.status;
           if (rEp.youtubeUrl) lEp.youtubeUrl = rEp.youtubeUrl;
           if (rEp.instagramId) lEp.instagramId = rEp.instagramId;

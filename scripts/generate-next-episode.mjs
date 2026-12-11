@@ -169,7 +169,7 @@ export async function generateNextEpisode() {
 
   const topicPrompt = topic
     ? `Konu: ${topic.titleTr} (${topic.titleEn}), slug="${topic.slug}", şehir/yapı="${topic.cityTr}" / "${topic.cityEn}", zaman aralığı="${topic.spanTr}" / "${topic.spanEn}". Öne çıkan unsurlar: ${topic.highlight}.`
-    : `Şu listede OLMAYAN, tarihsel açıdan çok ilgi çekici yeni bir dünya şehri veya efsanevi antik yapı seç (slug benzersiz olsun): ${existingSlugs.join(', ')}.`;
+    : `Şu listede OLMAYAN, Türk izleyicinin çok merak edeceği yeni bir konu seç (slug benzersiz olsun). %80 ÖNCELİKLE Türkiye'nin tarihi şehirleri, Anadolu antik kentleri veya Osmanlı/Türk dünyası mirası seç (örn: Amasya, Sinop, Sivas, Erzurum, Van, Bodrum, Hatay, Kayseri, Malazgirt, Buhara, İshak Paşa Sarayı vb.); %20 sadece dünyaca ünlü dev harikalar (Aztek Tenochtitlan, Machu Picchu, Çin Seddi vb.) seç — bilinmeyen küçük Avrupa kasabaları SEÇME! Kullanılmış liste: ${existingSlugs.join(', ')}.`;
 
   const prompt = `Sen ödüllü bir 3D izometrik tarihsel belgesel yönetmenisin.
 Aşağıdaki konu için "Katman Tarih" (@katmantarih3d) kanalının 3D diorama motoruna %100 uyumlu, eksiksiz bir JSON bölüm dosyası üret.
