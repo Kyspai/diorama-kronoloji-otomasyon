@@ -89,7 +89,7 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-        run: node publish/auto-publish.mjs
+        run: node publish/auto-publish.mjs --episode=${{ steps.check.outputs.slug }} --lang=${{ steps.check.outputs.lang }} --recover-only
 
       - name: Commit recovered queue.json
         if: steps.check.outputs.has_partial == 'true'

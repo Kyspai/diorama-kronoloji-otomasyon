@@ -320,7 +320,8 @@
         "reels"
       ],
       "youtubeUrl": "https://youtube.com/shorts/2VW5eqOdC_c",
-      "lastAttemptAt": "2026-12-06T09:28:59.577Z"
+      "lastAttemptAt": "2026-12-06T09:28:59.577Z",
+      "recoverAttempts": 3
     },
     {
       "slug": "atina-3500",

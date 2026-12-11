@@ -18,6 +18,7 @@ function parseArgs(argv) {
     dryRun: false,
     noVoice: false,
     fps: 30,
+    recoverOnly: false,
   };
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--episode=')) opts.episode = arg.split('=')[1];
@@ -25,6 +26,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--fps=')) opts.fps = Number(arg.split('=')[1]) || 30;
     else if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--no-voice') opts.noVoice = true;
+    else if (arg === '--recover-only') opts.recoverOnly = true;
   }
   return opts;
 }
@@ -107,6 +109,12 @@ async function main() {
 
   if (!entry) {
     throw new Error('Yayınlanacak bölüm bulunamadı veya üretilemedi.');
+  }
+
+  // Recovery runs must ONLY finish a missing platform — never publish a brand-new episode (prevents 6-7 videos/day spam!)
+  if (opts.recoverOnly && entry.status !== 'partial') {
+    console.log(`[AutoPublish] --recover-only: '${entry.slug}' partial değil (${entry.status}) -> yeni bölüm yayınlanmadan çıkılıyor.`);
+    return;
   }
 
   const lang = opts.lang || entry.lang || 'tr';
@@ -239,8 +247,10 @@ async function main() {
       }
     }
   } else if (entry.youtubeUrl || entry.instagramId) {
-    entry.status = 'partial';
+    entry.recoverAttempts = (entry.recoverAttempts || 0) + 1;
     entry.lastAttemptAt = new Date().toISOString();
+    // Stop infinite recovery loops: after 4 failed attempts, freeze as single-platform so the pipeline moves on
+    entry.status = entry.recoverAttempts >= 4 ? (entry.youtubeUrl ? 'yt-only' : 'ig-only') : 'partial';
     fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + '\n', 'utf-8');
     console.log(
       `[AutoPublish] ⚠ Tüm anlık denemelere rağmen tek platform eksik kaldı -> ${entry.slug} 'partial' kaydedildi; bulut kurtarma bekçisi 30 dk içinde tekrar tamamlayacak!`
