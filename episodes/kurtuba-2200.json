@@ -1,0 +1,566 @@
+{
+  "slug": "kurtuba-2200",
+  "seed": 84219,
+  "cityName": {
+    "tr": "Kurtuba",
+    "en": "Cordoba"
+  },
+  "spanLabel": {
+    "tr": "MÖ 206 · 2026",
+    "en": "206 BC · 2026"
+  },
+  "title": {
+    "tr": "Caminin Ortasına Saplanan Katedralin Sırrı",
+    "en": "The Secret of the Cathedral Inside the Great Mosque"
+  },
+  "openingHook": {
+    "tr": "856 sütun, 400 bin kitap, tek emre baktı.",
+    "en": "856 columns, 400,000 books, gone with one order."
+  },
+  "commentPoll": {
+    "tr": "Cami içine katedral inşa etmek bir sanat mı, yoksa tarihe ihanet mi? 👇",
+    "en": "Building a cathedral inside a mosque: artistic marvel or architectural betrayal? 👇"
+  },
+  "outroHeadline": {
+    "tr": "Kurtuba'yı seven arkadaşına gönder",
+    "en": "Send this to a friend who loves Cordoba"
+  },
+  "nextEpisodeTeaser": {
+    "tr": "Sıradaki Bölüm Çok Yakında →",
+    "en": "Next Episode Coming Soon →"
+  },
+  "finaleNarration": {
+    "tr": "Bugün Guadalquivir kıyısındaki köprüden geçen herkes 856 sütunlu o mabedin önünde tarihin tek bir kararla nasıl sil baştan yazıldığını hatırlar.",
+    "en": "Crossing the bridge over the Guadalquivir today, every visitor remembers how a single decree forever altered that sanctuary of 856 columns."
+  },
+  "terrain": {
+    "preset": "river-valley",
+    "biome": "mediterranean",
+    "hasWater": true,
+    "size": 640,
+    "segments": 160,
+    "riverAmplitude": 20,
+    "riverFrequency": 0.015,
+    "riverWidth": 18,
+    "citadelHill": {
+      "x": -48,
+      "z": -32
+    }
+  },
+  "structures": [
+    {
+      "id": "roman-bridge-puente",
+      "type": "stone-bridge",
+      "x": -8,
+      "z": 2,
+      "bornAtNode": 0
+    },
+    {
+      "id": "roman-temple-claudio",
+      "type": "classical-temple",
+      "x": -75,
+      "z": -45,
+      "bornAtNode": 0
+    },
+    {
+      "id": "roman-city-walls",
+      "type": "city-walls",
+      "x": -95,
+      "z": -15,
+      "bornAtNode": 0
+    },
+    {
+      "id": "roman-aqueduct-valdepuentes",
+      "type": "aqueduct",
+      "x": -115,
+      "z": 65,
+      "bornAtNode": 0
+    },
+    {
+      "id": "mezquita-prayer-hall",
+      "type": "dome-monument",
+      "x": 12,
+      "z": -35,
+      "bornAtNode": 1
+    },
+    {
+      "id": "mezquita-alminar",
+      "type": "minaret-spire",
+      "x": 28,
+      "z": -55,
+      "bornAtNode": 1
+    },
+    {
+      "id": "alcazar-de-los-reyes",
+      "type": "ancient-citadel",
+      "x": -48,
+      "z": -32,
+      "bornAtNode": 1
+    },
+    {
+      "id": "medina-quarter-bazaar",
+      "type": "grid-quarter",
+      "x": 65,
+      "z": -25,
+      "bornAtNode": 2
+    },
+    {
+      "id": "madinat-al-zahra-suburb",
+      "type": "sandstone-cluster",
+      "x": 95,
+      "z": -75,
+      "bornAtNode": 2
+    },
+    {
+      "id": "juderia-quarter",
+      "type": "grid-quarter",
+      "x": -25,
+      "z": -70,
+      "bornAtNode": 2
+    },
+    {
+      "id": "torre-de-la-calahorra",
+      "type": "ancient-citadel",
+      "x": 16,
+      "z": 32,
+      "bornAtNode": 3
+    },
+    {
+      "id": "cathedral-cruciform-core",
+      "type": "dome-monument",
+      "x": 14,
+      "z": -33,
+      "bornAtNode": 4
+    },
+    {
+      "id": "cordoba-train-station",
+      "type": "train-station",
+      "x": -95,
+      "z": -95,
+      "bornAtNode": 5
+    },
+    {
+      "id": "riverside-alameda-gardens",
+      "type": "forest-grove",
+      "x": -65,
+      "z": 25,
+      "bornAtNode": 6
+    },
+    {
+      "id": "modern-gran-capitan-district",
+      "type": "modern-district",
+      "x": 85,
+      "z": 45,
+      "bornAtNode": 6
+    },
+    {
+      "id": "puente-de-miraflores",
+      "type": "modern-bridge",
+      "x": 68,
+      "z": 8,
+      "bornAtNode": 7
+    }
+  ],
+  "labels": [
+    {
+      "name": {
+        "tr": "Guadalquivir Nehri",
+        "en": "Guadalquivir River"
+      },
+      "x": 0,
+      "z": 12,
+      "yOffset": 4,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Roma Köprüsü",
+        "en": "Roman Bridge"
+      },
+      "x": -8,
+      "z": 2,
+      "yOffset": 8,
+      "bornAtNode": 0
+    },
+    {
+      "name": {
+        "tr": "Kurtuba Ulu Camii",
+        "en": "Great Mosque of Cordoba"
+      },
+      "x": 14,
+      "z": -35,
+      "yOffset": 15,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Alcazar Kalesi",
+        "en": "Alcazar Fortress"
+      },
+      "x": -48,
+      "z": -32,
+      "yOffset": 16,
+      "bornAtNode": 1
+    },
+    {
+      "name": {
+        "tr": "Juderia Mahallesi",
+        "en": "Juderia Quarter"
+      },
+      "x": -25,
+      "z": -70,
+      "yOffset": 10,
+      "bornAtNode": 2
+    },
+    {
+      "name": {
+        "tr": "Calahorra Kulesi",
+        "en": "Calahorra Tower"
+      },
+      "x": 16,
+      "z": 32,
+      "yOffset": 12,
+      "bornAtNode": 3
+    }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Roma Dönemi",
+        "en": "Roman Era"
+      },
+      "flagColor": "#8B1E0F",
+      "year": {
+        "tr": "MÖ 206",
+        "en": "206 BC"
+      },
+      "title": {
+        "tr": "NEHRİN TAŞ OMURGASI",
+        "en": "THE STONE SPINE OF THE RIVER"
+      },
+      "subtitle": {
+        "tr": "Hispania Baetica Başkenti · On Altı Kemerli Köprü",
+        "en": "Capital of Hispania Baetica · Sixteen Arch Bridge"
+      },
+      "narration": {
+        "tr": "Romalılar nehrin üstüne devasa taş köprüyü kurup şehri Güney İberya'nın ticaret başkenti yaptı.",
+        "en": "Romans threw a massive stone bridge across the river, turning the settlement into southern Iberia's capital."
+      },
+      "population": 25000,
+      "scaleMeters": 200,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 34,
+        "pitchDeg": 36,
+        "lookAt": [
+          -6,
+          4,
+          -12
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Endülüs Emirliği",
+        "en": "Emirate of Cordoba"
+      },
+      "flagColor": "#13582E",
+      "year": {
+        "tr": "785",
+        "en": "785 AD"
+      },
+      "title": {
+        "tr": "856 MERMER SÜTUN",
+        "en": "856 MARBLE COLUMNS"
+      },
+      "subtitle": {
+        "tr": "I. Abdurrahman · Çift Kemerli Ulu Cami",
+        "en": "Abd al-Rahman I · Double Tiered Great Mosque"
+      },
+      "narration": {
+        "tr": "I. Abdurrahman nehir kıyısına kırmızı beyaz kemerleriyle batı İslam dünyasının en görkemli mabedini inşa etti.",
+        "en": "Abd al-Rahman I erected western Islam's grandest sanctuary on the riverbank with iconic red and white arches."
+      },
+      "population": 90000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "Caminin çift katlı kemerleri antik Roma su kemerlerinden esinlenerek daha fazla ışık ve yükseklik sağlamak için üretildi.",
+        "en": "The mosque's two-tiered horseshoe arches were inspired by Roman aqueducts to maximize light and interior height."
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 28,
+        "pitchDeg": 34,
+        "lookAt": [
+          14,
+          8,
+          -30
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Endülüs Halifeliği",
+        "en": "Caliphate of Cordoba"
+      },
+      "flagColor": "#1D6B35",
+      "year": {
+        "tr": "950",
+        "en": "950 AD"
+      },
+      "title": {
+        "tr": "BATI DÜNYASININ PARLAYAN FENERİ",
+        "en": "THE BEACON OF THE WESTERN WORLD"
+      },
+      "subtitle": {
+        "tr": "400 Bin Kitaplık Kütüphane · Gaz Lambalı Taş Sokaklar",
+        "en": "Library of 400,000 Volumes · Paved Gaslit Streets"
+      },
+      "narration": {
+        "tr": "Yarım milyonluk nüfusu ve yetmiş dev kütüphanesiyle Kurtuba orta çağ Avrupa'sının tartışmasız en zengin ilim merkezi oldu.",
+        "en": "With half a million residents and seventy libraries, Cordoba stood unrivaled as the cultural capital of medieval Europe."
+      },
+      "population": 480000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "river-ships",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 42,
+        "pitchDeg": 38,
+        "lookAt": [
+          10,
+          10,
+          -25
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Reconquista Kuşatması",
+        "en": "Castilian Siege"
+      },
+      "flagColor": "#991B1B",
+      "year": {
+        "tr": "1236",
+        "en": "1236 AD"
+      },
+      "title": {
+        "tr": "KIRMIZI ŞAFAKTA GELEN DÜŞÜŞ",
+        "en": "FALL AT THE CRIMSON DAWN"
+      },
+      "subtitle": {
+        "tr": "III. Fernando Taarruzu · Büyük Sürgün",
+        "en": "Ferdinand III Assault · The Great Eviction"
+      },
+      "narration": {
+        "tr": "Kastilya ordusu surları kırıp şehre girince beş asırlık hilafet başkenti birkaç günde boşaltıldı ve nüfus hızla eridi.",
+        "en": "Castilian forces breached the ramparts, triggering the eviction of its populace and collapsing centuries of caliphate rule."
+      },
+      "population": 42000,
+      "scaleMeters": 200,
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": [
+        "siege-cannon-sparks",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 48,
+        "pitchDeg": 35,
+        "lookAt": [
+          -2,
+          6,
+          -15
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Rönesans İspanyası",
+        "en": "Renaissance Spain"
+      },
+      "flagColor": "#C49A45",
+      "year": {
+        "tr": "1523",
+        "en": "1523 AD"
+      },
+      "title": {
+        "tr": "CAMİNİN KALBİNE SAPLANAN KATEDRAL",
+        "en": "CATHEDRAL CARVED IN THE SANCTUARY"
+      },
+      "subtitle": {
+        "tr": "Gotik Rönesans Nefi · V. Karl'ın Pişmanlığı",
+        "en": "Gothic Renaissance Nave · Remorse of Charles V"
+      },
+      "narration": {
+        "tr": "Sütun ormanının tam ortası balyozlarla kırılıp katedral inşa edilince İmparator Karl gördüğü manzaradan derin esef duydu.",
+        "en": "Sledgehammers cleaved through the column forest to plant a cathedral, prompting Emperor Charles to openly lament the destruction."
+      },
+      "population": 52000,
+      "scaleMeters": 100,
+      "secretFact": {
+        "tr": "İmparator V. Karl yapıyı ilk gördüğünde piskoposlara 'Dünyada eşsiz olan bir şeyi yıktınız ve her yerde görebileceğimiz sıradan bir bina diktiniz' demiştir.",
+        "en": "Upon visiting, Emperor Charles V rebuked the clergy: 'You have destroyed something unique to build what can be found anywhere.'"
+      },
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": [
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 26,
+        "pitchDeg": 33,
+        "lookAt": [
+          14,
+          9,
+          -34
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "Sanayi Çağı",
+        "en": "Industrial Age"
+      },
+      "flagColor": "#4B5563",
+      "year": {
+        "tr": "1859",
+        "en": "1859 AD"
+      },
+      "title": {
+        "tr": "KAR ALTINDA İLK DUMAN",
+        "en": "FIRST STEAM IN WINTER SNOW"
+      },
+      "subtitle": {
+        "tr": "Madrid Demiryolu Hattı · Guadalquivir Rıhtımı",
+        "en": "Madrid Railway Link · Guadalquivir Quay"
+      },
+      "narration": {
+        "tr": "Madrid hattından çıkan buharlı lokomotif dondurucu bir kış günü istasyona girerken nehir taşımacılığı devrini kapattı.",
+        "en": "A steam locomotive arrived from Madrid on a freezing winter day, permanently closing the era of river barge commerce."
+      },
+      "population": 88000,
+      "scaleMeters": 200,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": [
+        "steam-train",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 55,
+        "pitchDeg": 40,
+        "lookAt": [
+          -45,
+          6,
+          -50
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "UNESCO Koruma Çağı",
+        "en": "UNESCO Era"
+      },
+      "flagColor": "#2563EB",
+      "year": {
+        "tr": "1984",
+        "en": "1984 AD"
+      },
+      "title": {
+        "tr": "TARİHİN EVRENSEL MÜHRÜ",
+        "en": "UNIVERSAL SEAL OF HERITAGE"
+      },
+      "subtitle": {
+        "tr": "Dünya Miras Listesi · Tarihi Merkez Restorasyonu",
+        "en": "World Heritage List · Historic Center Restoration"
+      },
+      "narration": {
+        "tr": "Mezquita ve çevresindeki beyaz badanalı Yahudi mahallesi birleşerek insanlığın ortak koruma kalkanı altına alındı.",
+        "en": "The Mezquita and whitewashed Jewish alleys were unified beneath global protection, drawing millions of travelers."
+      },
+      "population": 295000,
+      "scaleMeters": 200,
+      "weather": "bright-noon",
+      "sfx": "medieval",
+      "simulations": [
+        "modern-traffic",
+        "waving-era-flags"
+      ],
+      "camera": {
+        "yawDeg": 38,
+        "pitchDeg": 36,
+        "lookAt": [
+          -5,
+          8,
+          -20
+        ]
+      }
+    },
+    {
+      "durationSec": 4.4,
+      "era": {
+        "tr": "2026 Günümüz",
+        "en": "2026 Present"
+      },
+      "flagColor": "#15803D",
+      "year": {
+        "tr": "2026",
+        "en": "2026 AD"
+      },
+      "title": {
+        "tr": "İKİ BİN İKİ YÜZ YILLIK NEHİR ŞEHRİ",
+        "en": "TWO THOUSAND TWO HUNDRED YEARS ON THE RIVER"
+      },
+      "subtitle": {
+        "tr": "Dört Dünya Mirası · Yaşayan Endülüs",
+        "en": "Four World Heritage Titles · Living Andalusia"
+      },
+      "narration": {
+        "tr": "Guadalquivir kıyısındaki kadim kemerler bugün nehrin sessiz suyuna asırların ışığını düşürmeyi sürdürüyor.",
+        "en": "The ancient arches along the Guadalquivir continue to cast centuries of illuminated history upon the river's calm waters."
+      },
+      "population": 325000,
+      "scaleMeters": 500,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "medieval",
+      "simulations": [
+        "modern-traffic",
+        "river-ships"
+      ],
+      "camera": {
+        "yawDeg": 32,
+        "pitchDeg": 35,
+        "lookAt": [
+          0,
+          6,
+          -10
+        ]
+      }
+    }
+  ],
+  "rewindHookSec": 1.8,
+  "splitWipeDurationSec": 3.6,
+  "outroDurationSec": 3.4
+}

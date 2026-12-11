@@ -750,7 +750,7 @@
     {
       "slug": "romanya-sighisoara-1280",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-10T14:48:13.797Z",
       "tags": [
         "romanya",
@@ -759,7 +759,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/Ojw0MCYmjSU",
+      "instagramId": "17893300845478595",
+      "publishedAt": "2026-12-11T02:11:40.216Z"
     },
     {
       "slug": "cizre-4000",
@@ -768,6 +771,20 @@
       "generatedAt": "2026-12-10T20:00:00.677Z",
       "tags": [
         "cizre",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "kurtuba-2200",
+      "lang": "tr",
+      "status": "pending",
+      "generatedAt": "2026-12-11T02:13:30.661Z",
+      "tags": [
+        "kurtuba",
         "tarih",
         "katmantarih",
         "3ddiorama",
