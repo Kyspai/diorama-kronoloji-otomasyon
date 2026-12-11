@@ -767,8 +767,8 @@
     {
       "slug": "cizre-4000",
       "lang": "tr",
-      "status": "published",
-      "generatedAt": "2026-12-10T20:00:00.677Z",
+      "status": "pending",
+      "generatedAt": "2026-12-11T10:33:07.514Z",
       "tags": [
         "cizre",
         "tarih",
@@ -801,7 +801,7 @@
     {
       "slug": "caffa-3000",
       "lang": "tr",
-      "status": "pending",
+      "status": "published",
       "generatedAt": "2026-12-11T06:53:00.421Z",
       "tags": [
         "caffa",
@@ -810,7 +810,10 @@
         "3ddiorama",
         "shorts",
         "reels"
-      ]
+      ],
+      "youtubeUrl": "https://youtube.com/shorts/d97AdN9ncBg",
+      "instagramId": "18121052324103923",
+      "publishedAt": "2026-12-11T10:30:01.871Z"
     },
     {
       "slug": "saraybosna-600",
