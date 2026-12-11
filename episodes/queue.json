@@ -323,6 +323,52 @@
       "recoverAttempts": 3
     },
     {
+      "slug": "malazgirt-1071-2d",
+      "lang": "tr",
+      "format": "2d-infographic",
+      "status": "pending",
+      "tags": [
+        "malazgirt",
+        "alparslan",
+        "tarih",
+        "katmantarih",
+        "infografik",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "van-3000-v5",
+      "lang": "tr",
+      "format": "3d-diorama",
+      "status": "pending",
+      "tags": [
+        "van",
+        "urartu",
+        "tarih",
+        "katmantarih",
+        "3ddiorama",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
+      "slug": "istanbul-1453-gemiler-2d",
+      "lang": "tr",
+      "format": "2d-infographic",
+      "status": "pending",
+      "tags": [
+        "istanbul",
+        "fatih",
+        "1453",
+        "tarih",
+        "katmantarih",
+        "infografik",
+        "shorts",
+        "reels"
+      ]
+    },
+    {
       "slug": "atina-3500",
       "lang": "tr",
       "status": "pending",

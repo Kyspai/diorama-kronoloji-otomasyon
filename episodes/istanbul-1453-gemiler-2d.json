@@ -1,0 +1,141 @@
+{
+  "slug": "istanbul-1453-gemiler-2d",
+  "format": "2d-infographic",
+  "theme": "ottoman_crimson",
+  "characterArchetype": "ottoman_young",
+  "cityName": { "tr": "İSTANBUL 1453", "en": "CONSTANTINOPLE 1453" },
+  "title": {
+    "tr": "İstanbul 1453: 72 Gemiyi 1 Gecede Karadan Yürüten Plan",
+    "en": "Istanbul 1453: How 72 Warships Crossed Dry Land in One Night"
+  },
+  "commentPoll": {
+    "tr": "Fatih'in 72 gemiyi karadan yürütmesi mi yoksa Şahi topları mı fethi getirdi? 👇",
+    "en": "What won 1453: hauling 72 ships over land or the Great Shahi Cannons? 👇"
+  },
+  "rewindHookSec": 0,
+  "splitWipeDurationSec": 0,
+  "outroDurationSec": 0,
+  "nodes": [
+    {
+      "sceneType": "piktogram",
+      "badge": "22 NİSAN 1453 · İSTANBUL",
+      "headline": "72 GEMİ, TEK GECE",
+      "sublabel": "Haliç'in ağzı dev demir zincirle kapalıydı",
+      "narration": { "tr": "Yetmiş iki Osmanlı gemisi tek bir gecede denize hiç değmeden tepeleri aştı." },
+      "data": {
+        "leftLabel": "BİZANS ZİNCİR HATTI", "leftValue": 26, "leftIcons": 15, "leftIcon": "ship",
+        "rightLabel": "KARADAN İNEN GEMİ", "rightValue": 72, "rightIcons": 20, "rightIcon": "ship",
+        "ratioText": "1 GECE", "calloutTop": "SIFIR DENİZ", "calloutBottom": "YEDİ KİLOMETRE KARA YOLU"
+      },
+      "durationSec": 4.2, "sfx": "ancient"
+    },
+    {
+      "sceneType": "harita",
+      "badge": "BOĞAZİÇİ & HALİÇ HARİTASI",
+      "headline": "AŞILMAZ HALİÇ ZİNCİRİ",
+      "sublabel": "Dolmabahçe'den Kasımpaşa'ya gizli kara rotası",
+      "narration": { "tr": "Bizans Haliç girişini dev demir zincirle kilitleyince Osmanlı donanması içeri giremedi." },
+      "data": {
+        "mapPreset": "bosphorus_istanbul", "waterName": "HALİÇ",
+        "targetName": "HALİÇ ZİNCİRİ", "targetX": 520, "targetY": 872,
+        "mountains": [
+          { "x": 455, "y": 690, "label": "PERA SIRTI" }
+        ],
+        "routes": [
+          { "x1": 595, "y1": 740, "x2": 365, "y2": 800, "cx": 465, "cy": 660, "color": "primary", "dashed": false }
+        ],
+        "legend1": "Haliç Dev Demir Zinciri", "legend2": "72 Geminin Kara Rotası"
+      },
+      "durationSec": 4.3, "sfx": "medieval"
+    },
+    {
+      "sceneType": "karakter",
+      "badge": "21 YAŞINDAKİ SULTAN",
+      "headline": "FATİH SULTAN MEHMET",
+      "sublabel": "İmkânsız denilen planı bir gecede emretti",
+      "narration": { "tr": "Yirmi bir yaşındaki Sultan Mehmet zinciri kırmak yerine tepelerin üstünden geçmeye karar verdi." },
+      "data": {
+        "characterTitle": "II. MEHMET · NİSAN 1453",
+        "quoteLine1": "“Ya ben İstanbul'u alırım,",
+        "quoteLine2": "ya İstanbul beni alır.”",
+        "badge1": "21 YAŞINDA", "badge2": "MÜHENDİSLİK DEHASI"
+      },
+      "durationSec": 4.4, "sfx": "medieval"
+    },
+    {
+      "sceneType": "karar",
+      "badge": "KRİTİK ZAMAN BASKISI",
+      "headline": "ZİNCİR Mİ, TEPE Mİ?",
+      "sublabel": "Avrupa'dan yardım filosu yola çıkmıştı",
+      "narration": { "tr": "Batıdan gelecek Haçlı donanması yetişmeden Haliç surlarını mutlaka açmak zorundaydı." },
+      "data": {
+        "decisionType": "hourglass",
+        "optionATitle": "ZİNCİRE SALDIR", "optionASub": "Ağır gemi kaybı · zaman biter",
+        "optionBTitle": "KARADAN YÜRÜT", "optionBSub": "Tek gecede Haliç'e baskın"
+      },
+      "durationSec": 4.3, "sfx": "medieval"
+    },
+    {
+      "sceneType": "kesit",
+      "badge": "MÜHENDİSLİK KARŞILAŞTIRMASI",
+      "headline": "DEMİR ZİNCİR vs YAĞLI KIZAK",
+      "sublabel": "Bizans kilidi · Osmanlı meşe kızak mühendisliği",
+      "narration": { "tr": "Binlerce işçi bir gecede meşe kütüklerini domuz yağı ve zeytinyağıyla kaplayıp kızak yolu döşedi." },
+      "data": {
+        "leftTitle": "HALİÇ ZİNCİRİ", "leftVisual": "iron_chain", "leftMetric": "300 M", "leftSub": "Boğazı kilitleyen dev zincir", "leftBarPct": 40, "leftBarLabel": "ETKİ: AŞILDI",
+        "rightTitle": "YAĞLI KIZAK", "rightVisual": "wooden_ship", "rightMetric": "72 GEMİ", "rightSub": "Öküzler ve halatlarla çekildi", "rightBarPct": 98, "rightBarLabel": "HIZ: 1 GECE"
+      },
+      "durationSec": 4.6, "sfx": "siege"
+    },
+    {
+      "sceneType": "taktik",
+      "badge": "22 NİSAN SABAHI · ŞOK",
+      "headline": "GEMİLER TEPEDEN İNİYOR",
+      "sublabel": "Dolmabahçe'den Kasımpaşa'ya yelken açıldı",
+      "narration": { "tr": "Sabah ezanında Bizans nöbetçileri Haliç sularında yetmiş iki Osmanlı gemisini görünce donup kaldı." },
+      "data": {
+        "tacticType": "land_ships",
+        "bannerText": "72 GEMİ KARADAN HALİÇ'E İNDİ · SAVUNMA İKİYE BÖLÜNDÜ"
+      },
+      "durationSec": 4.5, "sfx": "siege"
+    },
+    {
+      "sceneType": "kesit",
+      "badge": "ATEŞ GÜCÜ · 1453",
+      "headline": "ÜÇ KAT SUR vs ŞAHİ TOPU",
+      "sublabel": "Bin yıllık Bizans surları · 17 tonluk tunç top",
+      "narration": { "tr": "Haliç savunması zayıflarken on yedi tonluk Şahi topları bin yıllık surlarda ilk gediği açtı." },
+      "data": {
+        "leftTitle": "TEODOSYUS SURU", "leftVisual": "stone_wall", "leftMetric": "1.000 YIL", "leftSub": "Üç katlı aşılmaz taş duvar", "leftBarPct": 50, "leftBarLabel": "DAYANIM: KIRILDI",
+        "rightTitle": "ŞAHİ TOPU", "rightVisual": "great_cannon", "rightMetric": "17 TON", "rightSub": "600 kg taş gülle fırlattı", "rightBarPct": 100, "rightBarLabel": "GÜÇ: %100"
+      },
+      "durationSec": 4.6, "sfx": "siege"
+    },
+    {
+      "sceneType": "metafor",
+      "badge": "29 MAYIS 1453 · ÇAĞ KAPANDI",
+      "headline": "ZİNCİR VE ÇAĞ KIRILDI",
+      "sublabel": "Orta Çağ bitti · Yeni Çağ başladı",
+      "narration": { "tr": "Yirmi dokuz Mayıs sabahı İstanbul fethedildi ve dünya tarihinin en büyük çağı kapandı." },
+      "data": {
+        "metaphorType": "broken_chain",
+        "stampTitle": "ORTA ÇAĞ KAPANDI",
+        "stampSub": "29 Mayıs 1453 · İstanbul'un Fethi"
+      },
+      "durationSec": 4.4, "sfx": "ancient"
+    },
+    {
+      "sceneType": "kapanis",
+      "badge": "1453 → BUGÜN",
+      "headline": "İMKÂNSIZI AŞAN BİR GECE",
+      "sublabel": "Fethi getiren asıl hamle hangisiydi?",
+      "narration": { "tr": "Bir gecede karadan yürüyen o gemiler hâlâ tarihin en cesur stratejik hamlesi olarak anılıyor." },
+      "data": {
+        "yearSpan": "1453  ━━━━━▶  2026",
+        "legacySub": "Bir gecede değişen dünya dengesi",
+        "pollQuestion": "Karadan yürüyen gemiler mi, Şahi topları mı?"
+      },
+      "durationSec": 4.3, "sfx": "modern"
+    }
+  ]
+}

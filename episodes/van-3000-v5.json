@@ -1,0 +1,150 @@
+{
+  "slug": "van-3000-v5",
+  "seed": 300065,
+  "cityName": { "tr": "VAN", "en": "VAN" },
+  "spanLabel": { "tr": "3.000 YIL", "en": "3,000 YEARS" },
+  "title": {
+    "tr": "Van Gölü'nün Altındaki 3.000 Yıllık Kayıp Kale",
+    "en": "The 3,000-Year-Old Sunken Fortress Under Lake Van"
+  },
+  "openingHook": {
+    "tr": "Van Gölü'nün 10 metre altında 3.000 yıllık bir kale yatıyor.",
+    "en": "Ten meters beneath Lake Van lies a 3,000-year-old fortress."
+  },
+  "outroHeadline": { "tr": "Vanlı arkadaşına gönder", "en": "Send to a friend from Van" },
+  "commentPoll": {
+    "tr": "Van Kalesi'ni mi yoksa su altındaki kayıp Urartu kalesini mi görmek isterdin? 👇",
+    "en": "Would you rather explore Van Castle or the sunken Urartu fortress? 👇"
+  },
+  "nextEpisodeTeaser": { "tr": "Sıradaki: Malazgirt 1071 →", "en": "Next: Manzikert 1071 →" },
+  "rewindHookSec": 1.8,
+  "finaleNarration": {
+    "tr": "Üç bin yıllık taşlar bugün hâlâ Van Gölü'nün serin sularında uyuyor.",
+    "en": "Three-thousand-year-old stones still sleep beneath Lake Van today."
+  },
+  "splitWipeDurationSec": 2.2,
+  "outroDurationSec": 2.2,
+  "terrain": {
+    "preset": "coastal-bay",
+    "biome": "steppe-arid",
+    "hasWater": true,
+    "size": 640,
+    "segments": 180,
+    "citadelHill": { "x": -36, "z": -18 }
+  },
+  "structures": [
+    { "id": "sunken-urartu-fort", "type": "ancient-citadel", "x": 38, "z": 46, "bornAtNode": 0 },
+    { "id": "tuspa-citadel", "type": "ancient-citadel", "x": -36, "z": -18, "bornAtNode": 0 },
+    { "id": "urartu-quarter", "type": "sandstone-cluster", "x": -22, "z": 18, "count": 26, "radius": 22, "bornAtNode": 0 },
+    { "id": "shamran-aqueduct", "type": "aqueduct", "x": -62, "z": 24, "rotationY": 0.4, "bornAtNode": 1 },
+    { "id": "seljuk-mosque", "type": "dome-monument", "x": -12, "z": -4, "minarets": 1, "color": "#EAE1D0", "domeColor": "#3D5A6C", "bornAtNode": 2 },
+    { "id": "van-walls", "type": "city-walls", "x": -36, "z": -18, "radius": 44, "segments": 20, "bornAtNode": 3 },
+    { "id": "ottoman-bazaar", "type": "grand-bazaar", "x": 8, "z": -24, "bornAtNode": 3 },
+    { "id": "modern-van", "type": "modern-district", "x": -84, "z": -56, "count": 26, "radius": 32, "bornAtNode": 5 },
+    { "id": "east-modern-van", "type": "modern-district", "x": -18, "z": -68, "count": 22, "radius": 28, "bornAtNode": 5 }
+  ],
+  "labels": [
+    { "name": { "tr": "Van Kalesi (Tuşpa)", "en": "Van Castle (Tushpa)" }, "x": -36, "z": -18, "yOffset": 17, "bornAtNode": 0 },
+    { "name": { "tr": "Su Altı Urartu Kalesi", "en": "Sunken Urartu Fortress" }, "x": 38, "z": 46, "yOffset": 15, "bornAtNode": 0 },
+    { "name": { "tr": "Ulu Cami", "en": "Grand Mosque" }, "x": -12, "z": -4, "yOffset": 15, "bornAtNode": 2 }
+  ],
+  "nodes": [
+    {
+      "durationSec": 4.2,
+      "era": { "tr": "Urartu Krallığı", "en": "Urartu Kingdom" },
+      "flagColor": "#B58D3D",
+      "year": { "tr": "MÖ 850", "en": "850 BCE" },
+      "title": { "tr": "KAYAYA OYULAN TUŞPA", "en": "CARVED IN ROCK" },
+      "subtitle": { "tr": "Urartu başkenti Van Gölü kıyısında yükseliyor", "en": "Urartu capital rises by Lake Van" },
+      "narration": { "tr": "Urartular üç bin yıl önce Van Gölü kıyısında dev bir kaya kalesi kurar.", "en": "Three millennia ago, the Urartians carve a mighty fortress by Lake Van." },
+      "population": 18000,
+      "scaleMeters": 200,
+      "waterLevel": 0.0,
+      "weather": "golden-dawn",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 32, "pitchDeg": 35, "lookAt": [-24, 6, 4] }
+    },
+    {
+      "durationSec": 4.2,
+      "era": { "tr": "Şamran Mühendisliği", "en": "Shamran Engineering" },
+      "flagColor": "#C69C47",
+      "year": { "tr": "MÖ 750", "en": "750 BCE" },
+      "title": { "tr": "51 KİLOMETRELİK SU KANALI", "en": "51 KM WATER CANAL" },
+      "subtitle": { "tr": "Dünyanın en eski çalışan sulama sistemlerinden biri", "en": "One of the oldest working irrigation canals" },
+      "narration": { "tr": "Elli bir kilometrelik Şamran Kanalı çorak Van ovasını yemyeşil bir vahaya çevirir.", "en": "The 51-kilometer Shamran Canal turns the dry plain into an oasis." },
+      "population": 34000,
+      "scaleMeters": 200,
+      "waterLevel": 0.4,
+      "weather": "bright-noon",
+      "sfx": "ancient",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 92, "pitchDeg": 34, "lookAt": [-46, 6, 12] }
+    },
+    {
+      "durationSec": 4.2,
+      "era": { "tr": "Selçuklu Çağı", "en": "Seljuk Era" },
+      "flagColor": "#1F5E4B",
+      "year": { "tr": "1071", "en": "1071" },
+      "title": { "tr": "ANADOLU'NUN DOĞU KAPISI", "en": "EASTERN GATE" },
+      "subtitle": { "tr": "Malazgirt sonrası kaleye Türk sancakları çekiliyor", "en": "Turkish banners rise after Manzikert" },
+      "narration": { "tr": "Malazgirt'in ardından Selçuklu kubbeleri ve sancakları Van Kalesi'ni süsler.", "en": "After Manzikert, Seljuk domes and banners crown Van Castle." },
+      "population": 45000,
+      "scaleMeters": 100,
+      "waterLevel": 0.9,
+      "weather": "golden-dawn",
+      "sfx": "medieval",
+      "simulations": ["waving-era-flags"],
+      "camera": { "yawDeg": 156, "pitchDeg": 34, "lookAt": [-18, 7, -8] }
+    },
+    {
+      "durationSec": 4.2,
+      "era": { "tr": "Osmanlı Sınır Kalesi", "en": "Ottoman Frontier" },
+      "flagColor": "#B84A39",
+      "year": { "tr": "1548", "en": "1548" },
+      "title": { "tr": "KANUNİ'NİN DOĞU KALKANI", "en": "EASTERN SHIELD" },
+      "subtitle": { "tr": "Çifte surlar · bedestenler ve sarsılmaz tabyalar", "en": "Double walls, bazaars, and bastions" },
+      "narration": { "tr": "Kanuni Sultan Süleyman kaleyi çifte surlarla doğunun en güçlü kalkanı yapar.", "en": "Suleiman the Magnificent fortifies Van with double walls and bazaars." },
+      "population": 62000,
+      "scaleMeters": 100,
+      "waterLevel": 1.4,
+      "secretFact": { "tr": "Van Gölü'nün seviyesi yüzyıllar içinde 10 metreden fazla yükseldi.", "en": "Lake Van's water level rose over 10 meters across the centuries." },
+      "weather": "crimson-siege-dusk",
+      "sfx": "siege",
+      "simulations": ["siege-cannon-sparks", "waving-era-flags"],
+      "camera": { "yawDeg": 220, "pitchDeg": 35, "lookAt": [-28, 7, -16] }
+    },
+    {
+      "durationSec": 4.2,
+      "era": { "tr": "Suların Yükselişi", "en": "Rising Waters" },
+      "flagColor": "#5E7B8C",
+      "year": { "tr": "1918", "en": "1918" },
+      "title": { "tr": "GÖLE GÖMÜLEN SUR", "en": "SWALLOWED BY THE LAKE" },
+      "subtitle": { "tr": "Sodalı sular yükseliyor · kıyı kalesi gözden kayboluyor", "en": "Alkaline waters rise over the ancient shore fort" },
+      "narration": { "tr": "Yüzyıllar içinde yükselen sodalı sular kıyıdaki antik Urartu kalesini tamamen yutar.", "en": "Over the centuries, rising alkaline waters swallow the ancient shore fortress." },
+      "population": 25000,
+      "scaleMeters": 200,
+      "waterLevel": 3.4,
+      "weather": "winter-snow",
+      "sfx": "industrial",
+      "simulations": ["river-ships"],
+      "camera": { "yawDeg": 284, "pitchDeg": 36, "lookAt": [28, 5, 36] }
+    },
+    {
+      "durationSec": 4.5,
+      "era": { "tr": "Bugün", "en": "Present Day" },
+      "flagColor": "#C83737",
+      "year": { "tr": "2026", "en": "2026" },
+      "title": { "tr": "SU ALTINDAKİ 3.000 YIL", "en": "3,000 YEARS UNDERWATER" },
+      "subtitle": { "tr": "2017'de keşfedilen dev Urartu surları hâlâ gölün dibinde", "en": "Rediscovered in 2017 beneath Lake Van" },
+      "narration": { "tr": "Bugün dalgıçlar Van Gölü'nün on metre altında o kayıp kaleye hâlâ dokunabiliyor.", "en": "Today divers still touch that sunken fortress ten meters beneath Lake Van." },
+      "population": 1130000,
+      "scaleMeters": 500,
+      "waterLevel": 4.2,
+      "weather": "modern-twilight-city-lights",
+      "sfx": "modern",
+      "simulations": ["river-ships", "waving-era-flags"],
+      "camera": { "yawDeg": 348, "pitchDeg": 38, "lookAt": [-12, 7, -18] }
+    }
+  ]
+}

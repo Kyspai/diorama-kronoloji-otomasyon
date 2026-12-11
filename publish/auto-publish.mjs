@@ -6,6 +6,7 @@ import { uploadToYouTube } from './upload-youtube.mjs';
 import { uploadToInstagramReels } from './upload-instagram.mjs';
 import { verifyVideoQuality } from './verify-video-qc.mjs';
 import { generateNextEpisode } from '../scripts/generate-next-episode.mjs';
+import { generateNext2DEpisode } from '../scripts/generate-next-2d-episode.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
@@ -44,9 +45,13 @@ function buildMetadata(episode, brand, lang, tags = []) {
       ? 'Which city or landmark should we build next? Comment below! 👇'
       : 'Sıradaki şehir veya yapı hangisi olsun? Yorumlara yaz! 👇');
 
+  const is2D = episode.format === '2d-infographic';
   if (lang === 'en') {
+    const tagline = is2D
+      ? 'Watch history decoded through bespoke 2D vector maps, tactical diagrams & infographics.'
+      : 'Watch centuries of history unfold in a single continuous 3D isometric diorama.';
     const desc = [
-      `${title} — Watch centuries of history unfold in a single continuous 3D isometric diorama.`,
+      `${title} — ${tagline}`,
       '',
       poll,
       `Save & Follow @${handle}`,
@@ -56,8 +61,11 @@ function buildMetadata(episode, brand, lang, tags = []) {
     return { title: `${title} #shorts`, description: desc, caption: `${title}\n\n${desc}`, poll };
   }
 
+  const taglineTr = is2D
+    ? 'Tarihin dönüm noktalarını özel haritalar, savaş diyagramları ve infografik belgeselle izle.'
+    : 'Yüzyılların değişimini kesmesiz 3D izometrik diorama ile tek planda izle.';
   const desc = [
-    `${title} — Yüzyılların değişimini kesmesiz 3D izometrik diorama ile tek planda izle.`,
+    `${title} — ${taglineTr}`,
     '',
     poll,
     `Kaydet · Takip et @${handle}`,
@@ -93,17 +101,38 @@ async function main() {
     }
 
     if (!entry) {
-      entry = queue.episodes.find((e) => {
-        if (e.status !== 'pending') return false;
-        return fs.existsSync(path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`));
-      });
-    }
+      // Hybrid Alternating Strategy: alternate 2D Infographic <-> 3D Diorama v5!
+      const published = queue.episodes
+        .filter((e) => e.status === 'published' && e.publishedAt)
+        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      const lastFmt = published[0]?.format || '3d-diorama';
+      const targetFmt = lastFmt === '2d-infographic' ? '3d-diorama' : '2d-infographic';
 
-    if (!entry) {
-      console.log('[AutoPublish] Kuyrukta hazır pending bölüm kalmadı -> Otomatik yeni senaryo üretiliyor...');
-      const created = await generateNextEpisode();
-      queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf-8'));
-      entry = queue.episodes.find((e) => e.slug === created.slug);
+      const getEpFormat = (e) => {
+        if (e.format) return e.format;
+        const p = path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`);
+        if (fs.existsSync(p)) {
+          try {
+            const j = JSON.parse(fs.readFileSync(p, 'utf-8'));
+            return j.format || '3d-diorama';
+          } catch {}
+        }
+        return '3d-diorama';
+      };
+
+      const readyPending = queue.episodes.filter(
+        (e) => e.status === 'pending' && fs.existsSync(path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`))
+      );
+      entry = readyPending.find((e) => getEpFormat(e) === targetFmt) || null;
+
+      if (!entry) {
+        console.log(`[AutoPublish] Karma takvim sıradaki format: '${targetFmt}' (kuyrukta hazır yok -> otomatik üretiliyor)...`);
+        const created = targetFmt === '2d-infographic' ? await generateNext2DEpisode() : await generateNextEpisode();
+        queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf-8'));
+        entry = queue.episodes.find((e) => e.slug === created.slug);
+      } else {
+        console.log(`[AutoPublish] Karma takvim seçimi: ${entry.slug} (format=${targetFmt}, önceki=${lastFmt})`);
+      }
     }
   }
 
@@ -130,18 +159,26 @@ async function main() {
   if (entry.status === 'partial' && fs.existsSync(videoPath)) {
     console.log(`[AutoPublish] Mevcut render dosyası bulundu, yeniden render atlanıyor: ${videoPath}`);
   } else {
+    const is2D = episode.format === '2d-infographic';
     const useVoice = !opts.noVoice && Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
     const workers = process.platform === 'linux' ? 2 : 1;
-    const renderArgs = [
-      path.join(PROJECT_ROOT, 'render', 'render-video.mjs'),
-      `--episode=${entry.slug}`,
-      `--lang=${lang}`,
-      `--fps=${opts.fps}`,
-      `--workers=${workers}`,
-      useVoice ? '--voice' : '--no-voice',
-    ];
+    const renderArgs = is2D
+      ? [
+          path.join(PROJECT_ROOT, 'render-2d', 'render-2d-video.mjs'),
+          `--episode=${entry.slug}`,
+          `--lang=${lang}`,
+          `--fps=${opts.fps}`,
+        ]
+      : [
+          path.join(PROJECT_ROOT, 'render', 'render-video.mjs'),
+          `--episode=${entry.slug}`,
+          `--lang=${lang}`,
+          `--fps=${opts.fps}`,
+          `--workers=${workers}`,
+          useVoice ? '--voice' : '--no-voice',
+        ];
 
-    console.log(`[AutoPublish] Rendering ${entry.slug} (${lang.toUpperCase()}) | single-call-TTS=${useVoice}`);
+    console.log(`[AutoPublish] Rendering ${entry.slug} (${lang.toUpperCase()}) | format=${is2D ? '2D-Infographic' : '3D-Diorama'} | single-call-TTS=${useVoice}`);
     const renderRes = spawnSync(process.execPath, renderArgs, { stdio: 'inherit' });
     if (renderRes.status !== 0) {
       throw new Error(`Render failed with exit code ${renderRes.status}`);

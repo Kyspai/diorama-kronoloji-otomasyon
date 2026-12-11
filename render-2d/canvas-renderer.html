@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Katman Tarih — 2D Vektör & İnfografik Belgesel Motoru v2 (Bespoke Data-Driven)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #14110e; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <script>
+    const W = 1080;
+    const H = 1920;
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    // Subtle paper grain
+    const grainCanvas = document.createElement('canvas');
+    grainCanvas.width = 270;
+    grainCanvas.height = 480;
+    const gctx = grainCanvas.getContext('2d');
+    const gImg = gctx.createImageData(270, 480);
+    let seed = 14530529;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    for (let i = 0; i < gImg.data.length; i += 4) {
+      const v = 110 + Math.floor(rand() * 55);
+      gImg.data[i] = v;
+      gImg.data[i + 1] = v - 8;
+      gImg.data[i + 2] = v - 22;
+      gImg.data[i + 3] = 16;
+    }
+    gctx.putImageData(gImg, 0, 0);
+
+    function spring(t, delay = 0, duration = 0.55) {
+      const x = (t - delay) / duration;
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      return 1 - Math.exp(-6.2 * x) * Math.cos(10.5 * x);
+    }
+    function easeOutCubic(t) {
+      const c = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - c, 3);
+    }
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Per-episode customizable color themes (so every episode feels visually distinct!)
+    const THEMES = {
+      seljuk_parchment: {
+        bgTop: '#F4EBD7', bgMid: '#EADBC0', bgBot: '#DEC9A4',
+        ink: '#1F1A14', inkSoft: '#4A3F32', gold: '#C6922E', goldBright: '#F4C553',
+        primary: '#0F6A6B', secondary: '#7E2440', accent: '#B8332A', navy: '#172334',
+        water: '#86AAB8', waterDeep: '#5C8294',
+      },
+      ottoman_crimson: {
+        bgTop: '#F6ECE0', bgMid: '#ECE0CE', bgBot: '#DECAB2',
+        ink: '#1E1614', inkSoft: '#503D36', gold: '#C89128', goldBright: '#F6C851',
+        primary: '#A62626', secondary: '#243B55', accent: '#C89128', navy: '#1A1F2E',
+        water: '#6E99B0', waterDeep: '#446D85',
+      },
+      maritime_blueprint: {
+        bgTop: '#EFECE2', bgMid: '#E3DFD0', bgBot: '#D3CEBA',
+        ink: '#16202A', inkSoft: '#3E4E5E', gold: '#B8892D', goldBright: '#F2C14E',
+        primary: '#1B4965', secondary: '#9B2226', accent: '#CA6702', navy: '#0F2537',
+        water: '#5FA8D3', waterDeep: '#1B4965',
+      },
+      ancient_terracotta: {
+        bgTop: '#F5E7D3', bgMid: '#EAD4B6', bgBot: '#D8B994',
+        ink: '#241811', inkSoft: '#5A4131', gold: '#B87A24', goldBright: '#F5BC42',
+        primary: '#9E3B24', secondary: '#2E5A4C', accent: '#B87A24', navy: '#241C19',
+        water: '#7DA2A9', waterDeep: '#4B727A',
+      },
+      modern_archive: {
+        bgTop: '#ECEAE4', bgMid: '#DFDCD2', bgBot: '#CEC9BC',
+        ink: '#191C20', inkSoft: '#484E56', gold: '#B8862B', goldBright: '#EAB949',
+        primary: '#2B4C7E', secondary: '#8C2D2D', accent: '#C44536', navy: '#141B24',
+        water: '#7A99B0', waterDeep: '#4A6B82',
+      },
+    };
+
+    let P = THEMES.seljuk_parchment;
+    let EPISODE = null;
+    let TIMELINE = [];
+    const SVG_CACHE = new Map();
+
+    // =========================================================================
+    // 10 LOCKED CHARACTER ARCHETYPES (Per-video character identity lock)
+    // =========================================================================
+    function drawCharacterArchetype(archetype, cx, cy, scale = 1, variantAlt = false) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const grad = ctx.createRadialGradient(0, -10, 20, 0, -10, 210);
+      grad.addColorStop(0, 'rgba(244, 197, 83, 0.34)');
+      grad.addColorStop(1, 'rgba(244, 197, 83, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(0, -10, 210, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = P.navy;
+      ctx.beginPath(); ctx.arc(0, 0, 172, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 7; ctx.strokeStyle = P.gold; ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, 165, 0, Math.PI * 2); ctx.clip();
+
+      // Rays
+      ctx.strokeStyle = 'rgba(244,197,83,0.12)';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(Math.cos(a) * 200, Math.sin(a) * 200); ctx.stroke();
+      }
+
+      const robeColor = {
+        ottoman_young: variantAlt ? P.primary : '#F7F3EA',
+        ottoman_elder: '#7B1E26',
+        roman_general: '#9E2A2B',
+        mongol_khan: '#5B3A29',
+        medieval_king: '#2B3A67',
+        knight_commander: '#5E6572',
+        renaissance_genius: '#3D2B3D',
+        modern_officer: '#4F5D48',
+        modern_scientist: '#E8ECEF',
+        plague_doctor: '#1E1E24',
+      }[archetype] || P.primary;
+
+      // Shoulders
+      ctx.fillStyle = robeColor;
+      ctx.beginPath();
+      ctx.moveTo(-130, 175);
+      ctx.quadraticCurveTo(-115, 55, -48, 42);
+      ctx.lineTo(48, 42);
+      ctx.quadraticCurveTo(115, 55, 130, 175);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 3.5; ctx.strokeStyle = P.ink; ctx.stroke();
+
+      // Collar / sash detail
+      ctx.fillStyle = P.gold;
+      ctx.beginPath();
+      ctx.moveTo(-36, 46); ctx.lineTo(0, 108); ctx.lineTo(36, 46);
+      ctx.lineTo(18, 42); ctx.lineTo(0, 78); ctx.lineTo(-18, 42);
+      ctx.closePath(); ctx.fill();
+
+      // Neck & Face
+      ctx.fillStyle = '#E0B28B';
+      roundRect(-20, 16, 40, 38, 10); ctx.fill();
+
+      if (archetype === 'plague_doctor') {
+        // Beak mask
+        ctx.fillStyle = '#EAE2D0';
+        ctx.beginPath(); ctx.ellipse(0, -24, 44, 52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-12, -16); ctx.lineTo(68, 8); ctx.lineTo(-8, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#141418';
+        ctx.beginPath(); ctx.arc(-16, -28, 11, 0, Math.PI * 2); ctx.arc(14, -28, 11, 0, Math.PI * 2); ctx.fill();
+        // Wide brim hat
+        ctx.fillStyle = '#1E1E24';
+        ctx.beginPath(); ctx.ellipse(0, -68, 84, 16, 0, 0, Math.PI * 2); ctx.fill();
+        roundRect(-42, -118, 84, 52, 12); ctx.fill();
+      } else {
+        ctx.fillStyle = '#E7BC96';
+        ctx.beginPath(); ctx.ellipse(0, -24, 46, 54, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = P.ink; ctx.stroke();
+
+        // Eyes & brows
+        ctx.strokeStyle = '#231914'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-26, -34); ctx.lineTo(-8, -30);
+        ctx.moveTo(26, -34); ctx.lineTo(8, -30);
+        ctx.stroke();
+        ctx.fillStyle = '#1E1510';
+        ctx.beginPath(); ctx.arc(-17, -23, 4.2, 0, Math.PI * 2); ctx.arc(17, -23, 4.2, 0, Math.PI * 2); ctx.fill();
+
+        // Glasses for scientist
+        if (archetype === 'modern_scientist') {
+          ctx.strokeStyle = P.ink; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(-17, -23, 13, 0, Math.PI * 2); ctx.arc(17, -23, 13, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Beard / mustache by archetype
+        const beardColor = (archetype === 'ottoman_elder' || archetype === 'renaissance_genius' || archetype === 'modern_scientist') ? '#D6D2CA' : '#241913';
+        if (['ottoman_young', 'ottoman_elder', 'mongol_khan', 'medieval_king', 'renaissance_genius'].includes(archetype)) {
+          ctx.fillStyle = beardColor;
+          ctx.beginPath();
+          ctx.moveTo(-42, -8);
+          ctx.quadraticCurveTo(-40, archetype === 'ottoman_elder' ? 54 : 38, 0, archetype === 'ottoman_elder' ? 62 : 44);
+          ctx.quadraticCurveTo(40, archetype === 'ottoman_elder' ? 54 : 38, 42, -8);
+          ctx.quadraticCurveTo(26, 18, 0, 18);
+          ctx.quadraticCurveTo(-26, 18, -42, -8);
+          ctx.closePath(); ctx.fill();
+        } else if (archetype === 'modern_officer') {
+          // Sharp officer mustache
+          ctx.fillStyle = '#241913';
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-18, -2, -26, 8); ctx.lineTo(26, 8); ctx.quadraticCurveTo(18, -2, 0, 0); ctx.fill();
+        }
+
+        // Headgear by archetype
+        if (archetype === 'ottoman_young' || archetype === 'ottoman_elder') {
+          ctx.fillStyle = '#F6EFE1';
+          ctx.beginPath(); ctx.ellipse(0, -68, archetype === 'ottoman_elder' ? 72 : 62, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = archetype === 'ottoman_elder' ? '#A62626' : P.gold;
+          ctx.beginPath(); ctx.moveTo(-28, -90); ctx.quadraticCurveTo(0, -142, 28, -90); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = P.primary;
+          ctx.beginPath(); ctx.ellipse(0, -72, 10, 14, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (archetype === 'roman_general') {
+          ctx.fillStyle = '#C6922E';
+          ctx.beginPath(); ctx.arc(0, -56, 52, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#B8332A';
+          ctx.beginPath(); ctx.ellipse(0, -112, 46, 22, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (archetype === 'mongol_khan') {
+          ctx.fillStyle = '#6B4423';
+          ctx.beginPath(); ctx.arc(0, -60, 56, Math.PI, 0); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#C9A87C';
+          roundRect(-62, -74, 124, 22, 10); ctx.fill(); ctx.stroke();
+        } else if (archetype === 'medieval_king') {
+          ctx.fillStyle = P.goldBright;
+          ctx.beginPath();
+          ctx.moveTo(-46, -62); ctx.lineTo(-42, -108); ctx.lineTo(-18, -82); ctx.lineTo(0, -118);
+          ctx.lineTo(18, -82); ctx.lineTo(42, -108); ctx.lineTo(46, -62); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else if (archetype === 'knight_commander') {
+          ctx.fillStyle = '#8D99AE';
+          ctx.beginPath(); ctx.arc(0, -56, 54, Math.PI, 0); ctx.lineTo(54, -22); ctx.lineTo(-54, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (archetype === 'modern_officer') {
+          // Kalpak (Turkish War of Independence / Çanakkale officer cap)
+          ctx.fillStyle = '#2B2420';
+          roundRect(-52, -118, 104, 62, 14); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = P.goldBright;
+          ctx.beginPath(); ctx.arc(0, -88, 9, 0, Math.PI * 2); ctx.fill();
+        } else if (archetype === 'renaissance_genius') {
+          ctx.fillStyle = '#5E2B3E';
+          ctx.beginPath(); ctx.ellipse(0, -76, 62, 26, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          // Modern scientist hair
+          ctx.fillStyle = '#D6D2CA';
+          ctx.beginPath(); ctx.arc(0, -64, 52, Math.PI, 0); ctx.fill();
+        }
+      }
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawParchmentBackground() {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, P.bgTop);
+      grad.addColorStop(0.55, P.bgMid);
+      grad.addColorStop(1, P.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(grainCanvas, 0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(90, 72, 48, 0.08)';
+      ctx.lineWidth = 1.5;
+      for (let x = 90; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 90; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      ctx.strokeStyle = 'rgba(130, 96, 42, 0.36)';
+      ctx.lineWidth = 3;
+      roundRect(36, 36, W - 72, H - 72, 22);
+      ctx.stroke();
+
+      const corners = [[54, 54, 1, 1], [W - 54, 54, -1, 1], [54, H - 54, 1, -1], [W - 54, H - 54, -1, -1]];
+      ctx.strokeStyle = P.gold;
+      ctx.lineWidth = 4;
+      for (const [cx, cy, dx, dy] of corners) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * 36); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * 36, cy);
+        ctx.stroke();
+      }
+
+      const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.38, W / 2, H / 2, H * 0.65);
+      vig.addColorStop(0, 'rgba(30,22,12,0)');
+      vig.addColorStop(1, 'rgba(30,22,12,0.26)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawTopHeader(node, localT, sceneIdx, totalScenes) {
+      const sBadge = spring(localT, 0.02, 0.45);
+      const sTitle = spring(localT, 0.10, 0.52);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(23, 35, 52, 0.88)';
+      roundRect(76, 78, 260, 44, 22); ctx.fill();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 21px Georgia, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('KATMAN TARİH', 206, 100);
+
+      const segW = 46, gap = 8;
+      const startX = W - 76 - totalScenes * (segW + gap) + gap;
+      for (let i = 0; i < totalScenes; i++) {
+        ctx.fillStyle = i < sceneIdx ? P.gold : (i === sceneIdx ? P.accent : 'rgba(74,63,50,0.22)');
+        roundRect(startX + i * (segW + gap), 94, segW, 11, 6); ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(W / 2, 200);
+      ctx.scale(sBadge, sBadge);
+      ctx.fillStyle = P.navy;
+      roundRect(-250, -28, 500, 56, 28); ctx.fill();
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 25px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(node.badge || '', 0, 1);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(W / 2, 310);
+      ctx.scale(sTitle, sTitle);
+      ctx.fillStyle = 'rgba(255, 251, 242, 0.93)';
+      roundRect(-450, -56, 900, 112, 20); ctx.fill();
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 3.5; ctx.stroke();
+
+      ctx.fillStyle = P.ink;
+      const hl = node.headline || '';
+      ctx.font = hl.length > 26 ? '900 40px Georgia, serif' : '900 48px Georgia, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(hl, 0, -10);
+
+      ctx.fillStyle = P.inkSoft;
+      ctx.font = '600 24px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(node.sublabel || '', 0, 32);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // DATA-DRIVEN BESPOKE SCENE RENDERERS (100% UNIQUE PER EPISODE!)
+    // =========================================================================
+
+    function drawMiniIcon(iconType, x, y, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      if (iconType === 'ship') {
+        ctx.beginPath(); ctx.moveTo(-18, 6); ctx.lineTo(18, 6); ctx.lineTo(12, 16); ctx.lineTo(-12, 16); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#F7F1E3';
+        ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(14, 2); ctx.lineTo(0, 2); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.stroke();
+      } else if (iconType === 'cannon') {
+        ctx.beginPath(); ctx.arc(-4, 8, 9, 0, Math.PI * 2); ctx.fill();
+        roundRect(-14, -8, 28, 12, 4); ctx.fill();
+      } else if (iconType === 'mine') {
+        ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = color; ctx.lineWidth = 3;
+        for (let a = 0; a < 6; a++) {
+          const ang = (a / 6) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(Math.cos(ang)*10, Math.sin(ang)*10); ctx.lineTo(Math.cos(ang)*16, Math.sin(ang)*16); ctx.stroke();
+        }
+      } else {
+        // Default soldier/rider silhouette
+        ctx.beginPath(); ctx.arc(0, -12, 8, 0, Math.PI * 2); ctx.fill();
+        roundRect(-10, -2, 20, 24, 6); ctx.fill();
+        ctx.fillStyle = P.goldBright;
+        roundRect(6, -4, 8, 18, 3); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawScenePiktogram(node, t) {
+      const d = node.data || {};
+      const cy = 890;
+      const leftPop = spring(t, 0.12, 0.55);
+      const rightPop = spring(t, 0.26, 0.55);
+      const fillRatio = easeOutCubic(t / 1.35);
+
+      const leftVal = Number(d.leftValue) || 200000;
+      const rightVal = Number(d.rightValue) || 50000;
+      const leftIcons = Math.min(40, Math.max(4, Number(d.leftIcons) || 35));
+      const rightIcons = Math.min(25, Math.max(2, Number(d.rightIcons) || 10));
+
+      // Left card
+      ctx.save();
+      ctx.translate(295, cy);
+      ctx.scale(leftPop, leftPop);
+      ctx.fillStyle = 'rgba(126, 36, 64, 0.09)';
+      roundRect(-215, -360, 430, 720, 26); ctx.fill();
+      ctx.strokeStyle = P.secondary; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.fillStyle = P.secondary;
+      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.leftLabel || 'RAKİP GÜÇ', 0, -305);
+      ctx.font = '900 62px Georgia, serif';
+      ctx.fillText(Math.round(leftVal * fillRatio).toLocaleString('tr-TR'), 0, -235);
+
+      const nL = Math.floor(leftIcons * fillRatio);
+      for (let i = 0; i < nL; i++) {
+        drawMiniIcon(d.leftIcon || 'soldier', -136 + (i % 5) * 68, -155 + Math.floor(i / 5) * 58, P.secondary);
+      }
+      ctx.restore();
+
+      // Center ratio badge
+      const vsPop = spring(t, 0.2, 0.5);
+      ctx.save();
+      ctx.translate(W / 2, cy - 30);
+      ctx.scale(vsPop, vsPop);
+      ctx.fillStyle = P.navy;
+      ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = '900 34px Georgia, serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(d.ratioText || 'VS', 0, 2);
+      ctx.restore();
+
+      // Right card
+      ctx.save();
+      ctx.translate(785, cy);
+      ctx.scale(rightPop, rightPop);
+      ctx.fillStyle = 'rgba(15, 106, 107, 0.10)';
+      roundRect(-215, -360, 430, 720, 26); ctx.fill();
+      ctx.strokeStyle = P.primary; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.fillStyle = P.primary;
+      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.rightLabel || 'KARŞI GÜÇ', 0, -305);
+      ctx.font = '900 62px Georgia, serif';
+      ctx.fillText(Math.round(rightVal * fillRatio).toLocaleString('tr-TR'), 0, -235);
+
+      const nR = Math.floor(rightIcons * fillRatio);
+      for (let i = 0; i < nR; i++) {
+        drawMiniIcon(d.rightIcon || 'soldier', -136 + (i % 5) * 68, -155 + Math.floor(i / 5) * 62, P.primary);
+      }
+
+      ctx.fillStyle = P.navy;
+      roundRect(-180, 105, 360, 165, 18); ctx.fill();
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = '900 38px Georgia, serif';
+      ctx.fillText(d.calloutTop || 'KRİTİK FARK', 0, 168);
+      ctx.fillStyle = '#F3EAD8';
+      ctx.font = '600 22px "Segoe UI", sans-serif';
+      ctx.fillText(d.calloutBottom || 'SAYI DEĞİL STRATEJİ', 0, 220);
+      ctx.restore();
+    }
+
+    function drawSceneHarita(node, t) {
+      const d = node.data || {};
+      const preset = d.mapPreset || 'eastern_anatolia';
+      const boxX = 84, boxY = 440, boxW = 912, boxH = 890;
+      const pop = spring(t, 0.08, 0.55);
+      const marchP = easeOutCubic(t / 1.55);
+
+      ctx.save();
+      ctx.translate(W / 2, boxY + boxH / 2);
+      ctx.scale(0.92 + 0.08 * pop, 0.92 + 0.08 * pop);
+      ctx.translate(-W / 2, -(boxY + boxH / 2));
+
+      ctx.fillStyle = '#EFE2C6';
+      roundRect(boxX, boxY, boxW, boxH, 26); ctx.fill();
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.save();
+      roundRect(boxX + 4, boxY + 4, boxW - 8, boxH - 8, 22);
+      ctx.clip();
+
+      // Elevation contour rings (izohips)
+      ctx.strokeStyle = 'rgba(138, 106, 62, 0.22)';
+      ctx.lineWidth = 2;
+      const hills = preset === 'bosphorus_istanbul'
+        ? [[250, 620, 190, 130], [780, 640, 220, 160], [280, 1060, 210, 150]]
+        : preset === 'gallipoli_strait'
+        ? [[260, 740, 200, 220], [780, 960, 220, 240]]
+        : [[280, 620, 210, 140], [740, 600, 240, 170], [660, 1160, 260, 140]];
+      for (const [hx, hy, rx, ry] of hills) {
+        for (let k = 1; k <= 5; k++) {
+          ctx.beginPath(); ctx.ellipse(hx, hy, rx * (k / 5), ry * (k / 5), 0.2, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+
+      // Realistic geography water body per preset!
+      ctx.fillStyle = P.water;
+      ctx.strokeStyle = P.waterDeep;
+      ctx.lineWidth = 4;
+      if (preset === 'bosphorus_istanbul') {
+        // Bosphorus + Golden Horn (Haliç) + Marmara Sea!
+        ctx.beginPath();
+        ctx.moveTo(570, 430);
+        ctx.bezierCurveTo(610, 600, 560, 760, 530, 920);
+        ctx.bezierCurveTo(510, 1050, 320, 1150, 84, 1210);
+        ctx.lineTo(84, 1340); ctx.lineTo(1000, 1340); ctx.lineTo(1000, 1120);
+        ctx.bezierCurveTo(820, 1100, 660, 1020, 660, 880);
+        ctx.bezierCurveTo(670, 720, 720, 560, 700, 430);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Golden Horn (Haliç) branching NW
+        ctx.beginPath();
+        ctx.moveTo(535, 920);
+        ctx.bezierCurveTo(420, 880, 310, 820, 230, 740);
+        ctx.bezierCurveTo(260, 710, 380, 780, 550, 855);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Giant Iron Chain across Golden Horn!
+        ctx.strokeStyle = P.secondary; ctx.lineWidth = 8; ctx.setLineDash([10, 6]);
+        ctx.beginPath(); ctx.moveTo(490, 895); ctx.lineTo(548, 850); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 25px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText('BOĞAZİÇİ', 630, 660);
+        ctx.fillText('HALİÇ', 355, 815);
+      } else if (preset === 'gallipoli_strait') {
+        // Dardanelles Strait diagonal S-curve
+        ctx.beginPath();
+        ctx.moveTo(84, 1220);
+        ctx.bezierCurveTo(320, 1060, 480, 920, 540, 760);
+        ctx.bezierCurveTo(620, 620, 760, 520, 1000, 460);
+        ctx.lineTo(1000, 640);
+        ctx.bezierCurveTo(790, 700, 690, 790, 630, 920);
+        ctx.bezierCurveTo(540, 1090, 360, 1220, 180, 1340);
+        ctx.lineTo(84, 1340); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText('ÇANAKKALE BOĞAZI', 570, 860);
+      } else if (preset === 'aegean_mediterranean') {
+        // West/South Anatolian coast
+        ctx.beginPath();
+        ctx.moveTo(84, 430); ctx.lineTo(440, 430);
+        ctx.bezierCurveTo(410, 640, 470, 820, 390, 1020);
+        ctx.bezierCurveTo(340, 1140, 520, 1220, 1000, 1200);
+        ctx.lineTo(1000, 1340); ctx.lineTo(84, 1340); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.waterName || 'EGE & AKDENİZ', 250, 960);
+      } else {
+        // Eastern Anatolia + Lake Van
+        ctx.beginPath();
+        ctx.moveTo(470, 965);
+        ctx.bezierCurveTo(540, 910, 670, 900, 745, 860);
+        ctx.bezierCurveTo(800, 880, 825, 955, 785, 1020);
+        ctx.bezierCurveTo(750, 1095, 650, 1135, 550, 1110);
+        ctx.bezierCurveTo(475, 1095, 430, 1025, 470, 965);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.waterName || 'VAN GÖLÜ', 635, 1015);
+      }
+
+      // Mountains
+      for (const m of (d.mountains || [])) {
+        ctx.fillStyle = '#8A6F4C';
+        ctx.beginPath(); ctx.moveTo(m.x - 32, m.y + 22); ctx.lineTo(m.x, m.y - 26); ctx.lineTo(m.x + 32, m.y + 22); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#F7F3EA';
+        ctx.beginPath(); ctx.moveTo(m.x - 10, m.y - 10); ctx.lineTo(m.x, m.y - 26); ctx.lineTo(m.x + 10, m.y - 10); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = P.inkSoft; ctx.font = 'bold 17px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(m.label || '', m.x, m.y + 42);
+      }
+
+      // Animated custom routes (land march / ship drag / fleet!)
+      for (const rt of (d.routes || [])) {
+        ctx.strokeStyle = rt.color === 'secondary' ? P.secondary : P.primary;
+        ctx.lineWidth = 10;
+        if (rt.dashed) ctx.setLineDash([16, 10]);
+        ctx.beginPath();
+        ctx.moveTo(rt.x1, rt.y1);
+        const ex = rt.x1 + (rt.x2 - rt.x1) * marchP;
+        const ey = rt.y1 + (rt.y2 - rt.y1) * marchP;
+        ctx.quadraticCurveTo(rt.cx ?? (rt.x1 + rt.x2) / 2, rt.cy ?? (rt.y1 + rt.y2) / 2 - 40, ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Target marker
+      const tx = d.targetX || 535, ty = d.targetY || 740;
+      const pulse = 1 + 0.14 * Math.sin(t * 6);
+      ctx.strokeStyle = P.accent; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(tx, ty, 40 * pulse, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = P.accent;
+      ctx.beginPath(); ctx.arc(tx, ty, 13, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = P.navy;
+      roundRect(tx - 140, ty - 92, 280, 48, 14); ctx.fill();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 24px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText('★ ' + (d.targetName || 'HEDEF'), tx, ty - 60);
+
+      // Compass Rose
+      ctx.save();
+      ctx.translate(180, 1210);
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.fillStyle = i === 0 ? P.accent : P.ink;
+        ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(9, 0); ctx.lineTo(-9, 0); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = P.ink; ctx.font = 'bold 19px Georgia, serif'; ctx.fillText('K', 0, -56);
+      ctx.restore();
+
+      // Legend
+      if (d.legend1 || d.legend2) {
+        ctx.fillStyle = 'rgba(255,250,240,0.92)';
+        roundRect(545, 1170, 415, 118, 16); ctx.fill();
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = P.secondary; ctx.fillRect(570, 1198, 28, 10);
+        ctx.fillStyle = P.ink; ctx.font = 'bold 21px "Segoe UI", sans-serif';
+        ctx.fillText(d.legend1 || '', 610, 1210);
+        ctx.fillStyle = P.primary; ctx.fillRect(570, 1244, 28, 10);
+        ctx.fillStyle = P.ink;
+        ctx.fillText(d.legend2 || '', 610, 1256);
+      }
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawSceneKarakter(node, t) {
+      const d = node.data || {};
+      const arch = EPISODE?.characterArchetype || 'ottoman_young';
+      const pop = spring(t, 0.08, 0.6);
+      const cardPop = spring(t, 0.24, 0.55);
+
+      drawCharacterArchetype(arch, W / 2, 705, 1.32 * pop, false);
+
+      ctx.save();
+      ctx.translate(W / 2, 1130);
+      ctx.scale(cardPop, cardPop);
+      ctx.fillStyle = 'rgba(255, 250, 240, 0.94)';
+      roundRect(-425, -145, 850, 290, 24); ctx.fill();
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.fillStyle = P.primary;
+      ctx.font = 'bold 25px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.characterTitle || '', 0, -90);
+
+      ctx.fillStyle = P.ink;
+      ctx.font = 'italic bold 34px Georgia, serif';
+      ctx.fillText(d.quoteLine1 || '', 0, -24);
+      ctx.fillText(d.quoteLine2 || '', 0, 26);
+
+      ctx.fillStyle = P.navy;
+      roundRect(-365, 68, 340, 52, 14); ctx.fill();
+      roundRect(25, 68, 340, 52, 14); ctx.fill();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 21px "Segoe UI", sans-serif';
+      ctx.fillText('✦ ' + (d.badge1 || ''), -195, 101);
+      ctx.fillText('✦ ' + (d.badge2 || ''), 195, 101);
+      ctx.restore();
+    }
+
+    // ALL 4 DECISION VARIATIONS: chess | scale | crossroads | hourglass
+    function drawSceneKarar(node, t) {
+      const d = node.data || {};
+      const variant = d.decisionType || 'chess';
+      const pop = spring(t, 0.08, 0.55);
+      const opt1 = spring(t, 0.22, 0.5);
+      const opt2 = spring(t, 0.34, 0.5);
+
+      ctx.save();
+      ctx.translate(W / 2, 760);
+      ctx.scale(pop, pop);
+
+      if (variant === 'scale') {
+        // Golden balance scale tipping toward the winning option
+        const tilt = easeOutCubic((t - 0.35) / 1.1) * 0.22;
+        ctx.fillStyle = P.gold;
+        roundRect(-12, -160, 24, 340, 8); ctx.fill();
+        roundRect(-120, 165, 240, 28, 12); ctx.fill();
+        ctx.save();
+        ctx.translate(0, -140);
+        ctx.rotate(tilt);
+        roundRect(-240, -10, 480, 20, 10); ctx.fill();
+        // Left pan (loses / rises)
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-210, 10); ctx.lineTo(-245, 140); ctx.moveTo(-210, 10); ctx.lineTo(-175, 140); ctx.stroke();
+        ctx.fillStyle = P.secondary;
+        ctx.beginPath(); ctx.arc(-210, 140, 62, 0, Math.PI); ctx.fill();
+        // Right pan (wins / heavier)
+        ctx.beginPath(); ctx.moveTo(210, 10); ctx.lineTo(175, 140); ctx.moveTo(210, 10); ctx.lineTo(245, 140); ctx.stroke();
+        ctx.fillStyle = P.primary;
+        ctx.beginPath(); ctx.arc(210, 140, 62, 0, Math.PI); ctx.fill();
+        ctx.restore();
+      } else if (variant === 'hourglass') {
+        // Golden hourglass with falling sand
+        const sandP = clamp01(t / 2.2);
+        ctx.fillStyle = P.navy;
+        roundRect(-140, -230, 280, 32, 12); ctx.fill();
+        roundRect(-140, 198, 280, 32, 12); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(-110, -198); ctx.quadraticCurveTo(-110, -25, -14, 0); ctx.quadraticCurveTo(-110, 25, -110, 198);
+        ctx.moveTo(110, -198); ctx.quadraticCurveTo(110, -25, 14, 0); ctx.quadraticCurveTo(110, 25, 110, 198);
+        ctx.stroke();
+        // Top sand shrinking
+        ctx.fillStyle = P.goldBright;
+        const topH = 140 * (1 - sandP);
+        ctx.beginPath(); ctx.moveTo(-topH * 0.62, -topH - 12); ctx.lineTo(topH * 0.62, -topH - 12); ctx.lineTo(0, -8); ctx.closePath(); ctx.fill();
+        // Bottom sand piling up
+        const botH = 150 * sandP;
+        ctx.beginPath(); ctx.moveTo(-botH * 0.68, 194); ctx.lineTo(botH * 0.68, 194); ctx.lineTo(0, 194 - botH); ctx.closePath(); ctx.fill();
+        // Falling stream
+        ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(0, 190 - botH); ctx.stroke();
+      } else if (variant === 'crossroads') {
+        // Two-way wooden/gold signpost
+        ctx.fillStyle = '#5A4028';
+        roundRect(-18, -220, 36, 430, 10); ctx.fill();
+        // Left sign (rejected)
+        ctx.fillStyle = P.secondary;
+        ctx.beginPath(); ctx.moveTo(-290, -120); ctx.lineTo(-240, -165); ctx.lineTo(40, -165); ctx.lineTo(40, -75); ctx.lineTo(-240, -75); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#FFF'; ctx.font = 'bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.optionATitle || 'RİSKLİ YOL', -115, -112);
+        // Right sign (chosen)
+        ctx.fillStyle = P.primary;
+        ctx.beginPath(); ctx.moveTo(290, -10); ctx.lineTo(240, -55); ctx.lineTo(-40, -55); ctx.lineTo(-40, 35); ctx.lineTo(240, 35); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = P.goldBright; ctx.font = 'bold 26px Georgia, serif';
+        ctx.fillText(d.optionBTitle || 'DAHİYANE PLAN', 115, -2);
+      } else {
+        // CHESSBOARD
+        const cols = 6, rows = 6, cell = 90;
+        const sx = -(cols * cell) / 2, sy = -(rows * cell) / 2;
+        ctx.fillStyle = P.ink;
+        roundRect(sx - 18, sy - 18, cols * cell + 36, rows * cell + 36, 18); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#F2E5C9' : '#524030';
+          ctx.fillRect(sx + c * cell, sy + r * cell, cell, cell);
+        }
+        const jumpP = easeOutCubic((t - 0.45) / 1.1);
+        ctx.strokeStyle = P.goldBright; ctx.lineWidth = 8; ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.moveTo(sx + 4.5 * cell, sy + 4.5 * cell); ctx.lineTo(sx + 4.5 * cell, sy + 2.5 * cell); ctx.lineTo(sx + 3.5 * cell, sy + 2.5 * cell); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = P.secondary; ctx.beginPath(); ctx.arc(sx + 1.5 * cell, sy + 1.5 * cell, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFF'; ctx.font = 'bold 42px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♜', sx + 1.5 * cell, sy + 1.5 * cell + 2);
+        const kx = sx + (4.5 - 1.0 * jumpP) * cell, ky = sy + (4.5 - 2.0 * jumpP) * cell - Math.sin(jumpP * Math.PI) * 35;
+        ctx.fillStyle = P.primary; ctx.beginPath(); ctx.arc(kx, ky, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
+        ctx.fillStyle = P.goldBright; ctx.fillText('♞', kx, ky + 2);
+      }
+      ctx.restore();
+
+      // Two decision cards below
+      ctx.save(); ctx.translate(290, 1200); ctx.scale(opt1, opt1);
+      ctx.fillStyle = 'rgba(126,36,64,0.12)'; roundRect(-200, -85, 400, 170, 20); ctx.fill();
+      ctx.strokeStyle = P.secondary; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = P.secondary; ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText('✕ ' + (d.optionATitle || 'SEÇENEK A'), 0, -20);
+      ctx.fillStyle = P.inkSoft; ctx.font = '600 22px "Segoe UI", sans-serif';
+      ctx.fillText(d.optionASub || '', 0, 32);
+      ctx.restore();
+
+      ctx.save(); ctx.translate(790, 1200); ctx.scale(opt2, opt2);
+      ctx.fillStyle = P.primary; roundRect(-200, -85, 400, 170, 20); ctx.fill();
+      ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = P.goldBright; ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText('✓ ' + (d.optionBTitle || 'SEÇENEK B'), 0, -20);
+      ctx.fillStyle = '#F7F3EA'; ctx.font = '600 22px "Segoe UI", sans-serif';
+      ctx.fillText(d.optionBSub || '', 0, 32);
+      ctx.restore();
+    }
+
+    function drawSceneTaktik(node, t) {
+      const d = node.data || {};
+      const tactic = d.tacticType || 'false_retreat';
+      const p = easeOutCubic(t / 2.0);
+
+      ctx.fillStyle = '#EDE0C4';
+      roundRect(84, 440, 912, 880, 26); ctx.fill();
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.stroke();
+
+      if (tactic === 'land_ships') {
+        // Ships hauled over greased wooden logs across Pera ridge into Golden Horn!
+        ctx.fillStyle = P.water;
+        ctx.fillRect(88, 444, 190, 872); // Bosphorus
+        ctx.fillRect(802, 444, 190, 872); // Golden Horn
+        ctx.fillStyle = '#1E3C4C'; ctx.font = 'bold 24px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText('BOĞAZ', 180, 520); ctx.fillText('HALİÇ', 895, 520);
+
+        // Wooden log road across hill
+        ctx.fillStyle = '#6E4C2A';
+        for (let x = 290; x <= 780; x += 26) {
+          roundRect(x, 790, 14, 110, 4); ctx.fill();
+        }
+        // 3 Ottoman galleys gliding across the greased logs!
+        for (let i = 0; i < 3; i++) {
+          const sx = 240 + ((p * 520 + i * 145) % 580);
+          const sy = 835 - Math.sin(((sx - 240) / 580) * Math.PI) * 55;
+          drawMiniIcon('ship', sx, sy, P.primary);
+          ctx.save(); ctx.translate(sx, sy); ctx.scale(1.8, 1.8); drawMiniIcon('ship', 0, 0, P.primary); ctx.restore();
+        }
+      } else if (tactic === 'naval_mines') {
+        // 26 parallel mines blocking battleships in strait
+        ctx.fillStyle = P.water;
+        roundRect(88, 444, 904, 872, 22); ctx.fill();
+        for (let i = 0; i < 10; i++) {
+          const mx = 190 + i * 76;
+          const my = 790 + Math.sin(i * 0.6) * 18;
+          ctx.save(); ctx.translate(mx, my); ctx.scale(1.4, 1.4); drawMiniIcon('mine', 0, 0, P.accent); ctx.restore();
+        }
+        // Advancing enemy fleet hitting the mine line
+        for (let j = 0; j < 3; j++) {
+          const sy = 1090 - p * 210;
+          ctx.save(); ctx.translate(310 + j * 230, sy); ctx.scale(2.4, 2.4); drawMiniIcon('ship', 0, 0, P.secondary); ctx.restore();
+        }
+      } else if (tactic === 'pincer_crescent') {
+        // 360-degree Turan crescent encirclement
+        ctx.fillStyle = P.secondary;
+        roundRect(410, 770, 260, 160, 22); ctx.fill();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4; ctx.stroke();
+        ctx.fillStyle = '#FFF'; ctx.font = '900 26px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.centerLabel || 'DÜŞMAN ORDUSU', 540, 842);
+        ctx.font = 'bold 21px "Segoe UI", sans-serif'; ctx.fillStyle = '#FFD4DF';
+        ctx.fillText(d.centerSub || 'ÇEMBERDE SIKIŞTI', 540, 880);
+
+        ctx.strokeStyle = P.primary; ctx.lineWidth = 22; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(540, 850, 250, Math.PI * 0.6, Math.PI * (0.6 + 0.85 * p)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(540, 850, 250, Math.PI * 0.4, Math.PI * (0.4 - 0.85 * p), true); ctx.stroke();
+        if (p > 0.7) {
+          ctx.strokeStyle = P.goldBright; ctx.lineWidth = 6; ctx.setLineDash([16, 12]);
+          ctx.beginPath(); ctx.arc(540, 850, 212, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        }
+      } else {
+        // False retreat (default)
+        const selY = 740 + p * 250;
+        ctx.fillStyle = P.primary;
+        roundRect(445, selY, 190, 62, 14); ctx.fill();
+        ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
+        ctx.fillStyle = '#FFF'; ctx.font = 'bold 21px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(d.retreatLabel || 'MERKEZ BİRLİK', 540, selY + 38);
+
+        const blocks = [
+          { x: 440, y: 530 + p * 205, w: 200, h: 66, label: d.enemyCenter || 'RAKİP MERKEZ' },
+          { x: 255 + p * 35, y: 545 + p * 150, w: 165, h: 56, label: 'SOL KANAT' },
+          { x: 660 - p * 35, y: 545 + p * 150, w: 165, h: 56, label: 'SAĞ KANAT' },
+        ];
+        for (const b of blocks) {
+          ctx.fillStyle = P.secondary; roundRect(b.x, b.y, b.w, b.h, 12); ctx.fill();
+          ctx.fillStyle = '#FFF'; ctx.font = 'bold 18px "Segoe UI", sans-serif';
+          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 6);
+        }
+        for (const wx of [145, 815]) {
+          ctx.fillStyle = 'rgba(15, 106, 107, 0.85)'; roundRect(wx, 770, 120, 160, 16); ctx.fill();
+          ctx.strokeStyle = P.goldBright; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = P.goldBright; ctx.font = 'bold 20px "Segoe UI", sans-serif'; ctx.fillText('PUSU', wx + 60, 855);
+        }
+      }
+
+      ctx.fillStyle = P.navy;
+      roundRect(140, 1185, 800, 92, 18); ctx.fill();
+      ctx.strokeStyle = P.goldBright; ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 28px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(d.bannerText || 'STRATEJİK HAMLE', 540, 1241);
+    }
+
+    function drawTechnicalDiagram(type, t) {
+      if (type === 'composite_bow') {
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 14; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-40, -255); ctx.bezierCurveTo(60, -205, 50, -135, 20, -90); ctx.bezierCurveTo(50, -45, 60, 25, -40, 75); ctx.stroke();
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-40, -255); ctx.lineTo(-95, -90); ctx.lineTo(-40, 75); ctx.stroke();
+        const sh = Math.sin(t * 7) * 8;
+        ctx.strokeStyle = P.primary; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(-95 + sh, -90); ctx.lineTo(125 + sh, -90); ctx.stroke();
+        ctx.fillStyle = P.accent;
+        ctx.beginPath(); ctx.moveTo(140 + sh, -90); ctx.lineTo(116 + sh, -102); ctx.lineTo(116 + sh, -78); ctx.closePath(); ctx.fill();
+      } else if (type === 'great_cannon') {
+        // Shahi bronze cannon cross-section
+        ctx.fillStyle = '#8C6239'; ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        roundRect(-130, -145, 240, 74, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#3B3D42';
+        ctx.beginPath(); ctx.arc(-60, -50, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(55, -50, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Stone cannonball flying out
+        const bx = 135 + Math.sin(t * 5) * 14;
+        ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(bx, -108, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (type === 'iron_chain') {
+        // Massive Golden Horn iron chain links
+        ctx.strokeStyle = '#4A4E57'; ctx.lineWidth = 14;
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath(); ctx.ellipse(i * 46, -110 + (i % 2) * 10, 32, 18, 0.2, 0, Math.PI * 2); ctx.stroke();
+        }
+      } else if (type === 'wooden_ship') {
+        // Ottoman galley on rollers
+        ctx.fillStyle = '#6E4C2A'; ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-125, -80); ctx.lineTo(125, -80); ctx.lineTo(85, -20); ctx.lineTo(-85, -20); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#F7F1E3';
+        ctx.beginPath(); ctx.moveTo(0, -230); ctx.lineTo(95, -95); ctx.lineTo(-15, -95); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = P.gold;
+        for (let r = -75; r <= 75; r += 50) { ctx.beginPath(); ctx.arc(r, 4, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+      } else if (type === 'stone_wall') {
+        // Triple Theodosian Walls cross-section
+        ctx.fillStyle = '#8F7E6A'; ctx.strokeStyle = P.ink; ctx.lineWidth = 3.5;
+        roundRect(-120, -210, 70, 230, 6); ctx.fill(); ctx.stroke();
+        roundRect(-30, -155, 65, 175, 6); ctx.fill(); ctx.stroke();
+        roundRect(55, -100, 55, 120, 6); ctx.fill(); ctx.stroke();
+      } else {
+        // Heavy armor default
+        ctx.fillStyle = '#585B64'; ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, -195, 46, Math.PI, 0); ctx.lineTo(46, -150); ctx.lineTo(-46, -150); ctx.closePath(); ctx.fill(); ctx.stroke();
+        roundRect(-76, -142, 152, 190, 22); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+        for (let y = -115; y <= 25; y += 26) { ctx.beginPath(); ctx.moveTo(-66, y); ctx.lineTo(66, y); ctx.stroke(); }
+      }
+    }
+
+    function drawSceneKesit(node, t) {
+      const d = node.data || {};
+      const leftPop = spring(t, 0.1, 0.55);
+      const rightPop = spring(t, 0.24, 0.55);
+
+      const cards = [
+        { x: 295, pop: leftPop, color: P.secondary, title: d.leftTitle || 'SOL SİSTEM', visual: d.leftVisual || 'heavy_armor', metric: d.leftMetric || '30 KG', sub: d.leftSub || '', pct: Number(d.leftBarPct) || 35, barLabel: d.leftBarLabel || 'HIZ: %35' },
+        { x: 785, pop: rightPop, color: P.primary, title: d.rightTitle || 'SAĞ SİSTEM', visual: d.rightVisual || 'composite_bow', metric: d.rightMetric || '250 M', sub: d.rightSub || '', pct: Number(d.rightBarPct) || 95, barLabel: d.rightBarLabel || 'HIZ: %95' },
+      ];
+      for (const c of cards) {
+        ctx.save();
+        ctx.translate(c.x, 880);
+        ctx.scale(c.pop, c.pop);
+        ctx.fillStyle = '#F5EBDA';
+        roundRect(-215, -390, 430, 780, 24); ctx.fill();
+        ctx.strokeStyle = c.color; ctx.lineWidth = 4; ctx.stroke();
+
+        ctx.fillStyle = c.color;
+        ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText(c.title, 0, -330);
+
+        drawTechnicalDiagram(c.visual, t);
+
+        ctx.fillStyle = c.color;
+        ctx.font = '900 58px Georgia, serif';
+        ctx.fillText(c.metric, 0, 155);
+        ctx.fillStyle = P.inkSoft;
+        ctx.font = 'bold 23px "Segoe UI", sans-serif';
+        ctx.fillText(c.sub, 0, 208);
+
+        ctx.fillStyle = 'rgba(0,0,0,0.12)'; roundRect(-150, 260, 300, 28, 14); ctx.fill();
+        ctx.fillStyle = c.color; roundRect(-150, 260, 300 * (c.pct / 100), 28, 14); ctx.fill();
+        ctx.fillStyle = P.ink; ctx.font = 'bold 20px "Segoe UI", sans-serif';
+        ctx.fillText(c.barLabel, 0, 322);
+        ctx.restore();
+      }
+    }
+
+    function drawSceneMetafor(node, t) {
+      const d = node.data || {};
+      const mType = d.metaphorType || 'cracked_shield_key';
+      const pop = spring(t, 0.1, 0.55);
+      const split = easeOutCubic((t - 0.35) / 1.2) * 58;
+
+      ctx.save();
+      ctx.translate(W / 2, 780);
+      ctx.scale(pop, pop);
+
+      const grad = ctx.createRadialGradient(0, 0, 20, 0, 0, 340);
+      grad.addColorStop(0, 'rgba(244, 197, 83, 0.55)');
+      grad.addColorStop(1, 'rgba(244, 197, 83, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(0, 0, 340, 0, Math.PI * 2); ctx.fill();
+
+      if (mType === 'broken_chain') {
+        // Snapping iron chain + rising golden crescent/flag!
+        ctx.strokeStyle = '#3C4048'; ctx.lineWidth = 18;
+        ctx.save(); ctx.translate(-split, 0);
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(-200 + i * 55, 0, 36, 20, 0, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.restore();
+        ctx.save(); ctx.translate(split, 0);
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(90 + i * 55, 0, 36, 20, 0, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.restore();
+        // Golden burst star in the break
+        ctx.fillStyle = P.goldBright;
+        ctx.beginPath(); ctx.arc(0, 0, 44 * spring(t, 0.4, 0.5), 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Cracked shield + Golden Key
+        ctx.save(); ctx.translate(-split, split * 0.25); ctx.rotate(-split * 0.004);
+        ctx.fillStyle = P.secondary;
+        ctx.beginPath(); ctx.moveTo(0, -180); ctx.lineTo(-165, -130); ctx.quadraticCurveTo(-165, 90, 0, 195); ctx.lineTo(-18, 45); ctx.lineTo(14, -35); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 6; ctx.stroke();
+        ctx.restore();
+
+        ctx.save(); ctx.translate(split, split * 0.25); ctx.rotate(split * 0.004);
+        ctx.fillStyle = P.secondary;
+        ctx.beginPath(); ctx.moveTo(0, -180); ctx.lineTo(165, -130); ctx.quadraticCurveTo(165, 90, 0, 195); ctx.lineTo(-18, 45); ctx.lineTo(14, -35); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 6; ctx.stroke();
+        ctx.restore();
+
+        const keyPop = spring(t, 0.45, 0.6);
+        ctx.save(); ctx.scale(keyPop, keyPop);
+        ctx.fillStyle = P.goldBright; ctx.strokeStyle = P.ink; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, -90, 58, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = P.navy; ctx.beginPath(); ctx.arc(0, -90, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = P.goldBright;
+        roundRect(-14, -34, 28, 210, 10); ctx.fill(); ctx.stroke();
+        roundRect(14, 90, 48, 22, 6); ctx.fill(); ctx.stroke();
+        roundRect(14, 132, 34, 22, 6); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      const stampPop = spring(t, 0.5, 0.5);
+      ctx.save();
+      ctx.translate(W / 2, 1185);
+      ctx.scale(stampPop, stampPop);
+      ctx.fillStyle = P.navy;
+      roundRect(-400, -64, 800, 128, 20); ctx.fill();
+      ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = '900 38px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(d.stampTitle || 'TARİH DEĞİŞTİ', 0, -6);
+      ctx.fillStyle = '#EFE6D2';
+      ctx.font = '600 23px "Segoe UI", sans-serif';
+      ctx.fillText(d.stampSub || '', 0, 38);
+      ctx.restore();
+    }
+
+    function drawSceneKapanis(node, t) {
+      const d = node.data || {};
+      const arch = EPISODE?.characterArchetype || 'ottoman_young';
+      const pop = spring(t, 0.08, 0.55);
+      const ctaPop = spring(t, 0.28, 0.55);
+
+      drawCharacterArchetype(arch, W / 2, 675, 1.15 * pop, true);
+
+      ctx.save();
+      ctx.translate(W / 2, 1020);
+      ctx.scale(pop, pop);
+      ctx.fillStyle = P.navy;
+      roundRect(-410, -72, 820, 144, 22); ctx.fill();
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = '900 52px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(d.yearSpan || 'GEÇMİŞ ━━━▶ BUGÜN', 0, -6);
+      ctx.fillStyle = '#F2E8D5';
+      ctx.font = '600 25px "Segoe UI", sans-serif';
+      ctx.fillText(d.legacySub || '', 0, 44);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(W / 2, 1215);
+      ctx.scale(ctaPop, ctaPop);
+      ctx.fillStyle = P.primary;
+      roundRect(-410, -72, 820, 144, 22); ctx.fill();
+      ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = P.goldBright;
+      ctx.font = 'bold 25px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('YORUMLARDA BULUŞALIM 👇', 0, -22);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 28px Georgia, serif';
+      ctx.fillText(d.pollQuestion || '', 0, 30);
+      ctx.restore();
+    }
+
+    function drawSceneCustomSvg(node, t) {
+      const pop = spring(t, 0.08, 0.55);
+      const img = SVG_CACHE.get(node.customSvg);
+      ctx.save();
+      ctx.translate(W / 2, 880);
+      ctx.scale(pop, pop);
+      ctx.fillStyle = '#F5EBDA';
+      roundRect(-440, -420, 880, 840, 26); ctx.fill();
+      ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
+      if (img && img.complete) {
+        ctx.drawImage(img, -400, -380, 800, 760);
+      }
+      ctx.restore();
+    }
+
+    function drawKaraokeSubtitles(text, localT, durationSec) {
+      if (!text) return;
+      const words = text.trim().split(/\s+/);
+      if (!words.length) return;
+
+      const weights = words.map(w => Math.max(2, w.replace(/[.,!?;:'"’”]/g, '').length));
+      const totalW = weights.reduce((a, b) => a + b, 0);
+      const progress = clamp01((localT - 0.08) / Math.max(0.5, durationSec - 0.24));
+
+      let acc = 0, activeIdx = words.length - 1;
+      for (let i = 0; i < words.length; i++) {
+        const nextAcc = acc + weights[i] / totalW;
+        if (progress <= nextAcc) { activeIdx = i; break; }
+        acc = nextAcc;
+      }
+
+      ctx.font = 'bold 40px Georgia, "Times New Roman", serif';
+      const maxLineW = 850;
+      const lines = [[]];
+      let curW = 0;
+      const spaceW = ctx.measureText(' ').width + 4;
+      for (let i = 0; i < words.length; i++) {
+        const ww = ctx.measureText(words[i]).width + spaceW;
+        if (curW + ww > maxLineW && lines[lines.length - 1].length > 0) {
+          lines.push([]); curW = 0;
+        }
+        lines[lines.length - 1].push({ word: words[i], idx: i, w: ww });
+        curW += ww;
+      }
+
+      const lineH = 54;
+      const boxH = lines.length * lineH + 56;
+      const boxY = 1420;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(20, 26, 36, 0.92)';
+      roundRect(74, boxY, W - 148, boxH, 24); ctx.fill();
+      ctx.strokeStyle = 'rgba(244, 197, 83, 0.65)'; ctx.lineWidth = 3; ctx.stroke();
+
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      for (let li = 0; li < lines.length; li++) {
+        const line = lines[li];
+        const lineTotalW = line.reduce((s, item) => s + item.w, 0) - spaceW;
+        let x = (W - lineTotalW) / 2;
+        const y = boxY + 28 + lineH / 2 + li * lineH;
+        for (const item of line) {
+          const isActive = item.idx === activeIdx;
+          const isSpoken = item.idx < activeIdx;
+          ctx.save();
+          ctx.font = 'bold 40px Georgia, "Times New Roman", serif';
+          if (isActive) {
+            ctx.shadowColor = 'rgba(244, 197, 83, 0.95)'; ctx.shadowBlur = 20;
+            ctx.fillStyle = P.goldBright;
+            ctx.fillText(item.word, x, y - 2);
+          } else {
+            ctx.fillStyle = isSpoken ? '#FFFFFF' : 'rgba(240, 232, 215, 0.56)';
+            ctx.fillText(item.word, x, y);
+          }
+          ctx.restore();
+          x += item.w;
+        }
+      }
+      ctx.restore();
+    }
+
+    window.loadEpisode2D = async function(episode) {
+      EPISODE = episode;
+      P = THEMES[episode.theme] || THEMES.seljuk_parchment;
+      TIMELINE = [];
+      let cursor = 0;
+      const loads = [];
+      for (let i = 0; i < episode.nodes.length; i++) {
+        const n = episode.nodes[i];
+        const d = Number(n.durationSec) || 4.2;
+        TIMELINE.push({ index: i, start: cursor, end: cursor + d, duration: d, node: n });
+        cursor += d;
+        if (n.customSvg && !SVG_CACHE.has(n.customSvg)) {
+          loads.push(new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => { SVG_CACHE.set(n.customSvg, img); resolve(); };
+            img.onerror = () => resolve();
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(n.customSvg);
+          }));
+        }
+      }
+      await Promise.all(loads);
+      return { totalDuration: cursor };
+    };
+
+    window.renderFrame2D = function(timeSec) {
+      if (!EPISODE || !TIMELINE.length) return;
+      let seg = TIMELINE[TIMELINE.length - 1];
+      for (const s of TIMELINE) { if (timeSec < s.end) { seg = s; break; } }
+      const localT = Math.max(0, timeSec - seg.start);
+      const node = seg.node;
+
+      drawParchmentBackground();
+      drawTopHeader(node, localT, seg.index, TIMELINE.length);
+
+      if (node.customSvg) {
+        drawSceneCustomSvg(node, localT);
+      } else {
+        switch (node.sceneType) {
+          case 'piktogram': drawScenePiktogram(node, localT); break;
+          case 'harita': drawSceneHarita(node, localT); break;
+          case 'karakter': drawSceneKarakter(node, localT); break;
+          case 'karar':
+          case 'karar_chess': drawSceneKarar(node, localT); break;
+          case 'taktik':
+          case 'taktik_1':
+          case 'taktik_2': drawSceneTaktik(node, localT); break;
+          case 'kesit': drawSceneKesit(node, localT); break;
+          case 'metafor': drawSceneMetafor(node, localT); break;
+          case 'kapanis': drawSceneKapanis(node, localT); break;
+          default: drawSceneKapanis(node, localT); break;
+        }
+      }
+
+      const narration = typeof node.narration === 'string' ? node.narration : (node.narration?.tr || '');
+      drawKaraokeSubtitles(narration, localT, seg.duration);
+    };
+  </script>
+</body>
+</html>
