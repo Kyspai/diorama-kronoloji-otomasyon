@@ -16,7 +16,7 @@
     "tr": "Van Kalesi'ni mi yoksa su altındaki kayıp Urartu kalesini mi görmek isterdin? 👇",
     "en": "Would you rather explore Van Castle or the sunken Urartu fortress? 👇"
   },
-  "nextEpisodeTeaser": { "tr": "Sıradaki: Malazgirt 1071 →", "en": "Next: Manzikert 1071 →" },
+  "nextEpisodeTeaser": { "tr": "Sıradaki Bölüm →", "en": "Next Episode →" },
   "rewindHookSec": 1.8,
   "finaleNarration": {
     "tr": "Üç bin yıllık taşlar bugün hâlâ Van Gölü'nün serin sularında uyuyor.",
@@ -54,9 +54,9 @@
       "era": { "tr": "Urartu Krallığı", "en": "Urartu Kingdom" },
       "flagColor": "#B58D3D",
       "year": { "tr": "MÖ 850", "en": "850 BCE" },
-      "title": { "tr": "KAYAYA OYULAN TUŞPA", "en": "CARVED IN ROCK" },
-      "subtitle": { "tr": "Urartu başkenti Van Gölü kıyısında yükseliyor", "en": "Urartu capital rises by Lake Van" },
-      "narration": { "tr": "Urartular üç bin yıl önce Van Gölü kıyısında dev bir kaya kalesi kurar.", "en": "Three millennia ago, the Urartians carve a mighty fortress by Lake Van." },
+      "title": { "tr": "SU ALTINA GİDECEK KALE", "en": "THE FUTURE SUNKEN FORT" },
+      "subtitle": { "tr": "Bugün gölün dibinde yatan Urartu kalesi MÖ 850'de kuruldu", "en": "Built in 850 BCE on the shore now submerged beneath Lake Van" },
+      "narration": { "tr": "Bugün suyun altında kalan bu dev Urartu kalesi üç bin yıl önce göl kıyısına kuruldu.", "en": "The giant Urartian fortress lying underwater today was built on Lake Van's shore three millennia ago." },
       "population": 18000,
       "scaleMeters": 200,
       "waterLevel": 0.0,

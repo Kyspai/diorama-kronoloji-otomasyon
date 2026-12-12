@@ -9,12 +9,12 @@
     "en": "Istanbul 1453: How 72 Warships Crossed Dry Land in One Night"
   },
   "commentPoll": {
-    "tr": "Fatih'in 72 gemiyi karadan yürütmesi mi yoksa Şahi topları mı fethi getirdi? 👇",
-    "en": "What won 1453: hauling 72 ships over land or the Great Shahi Cannons? 👇"
+    "tr": "Bizans yerinde olsan Haliç'e inen 72 gemiyi sabah görünce teslim olur muydun? 👇",
+    "en": "If you were guarding the Golden Horn and saw 72 ships at dawn, would you surrender? 👇"
   },
   "rewindHookSec": 0,
   "splitWipeDurationSec": 0,
-  "outroDurationSec": 0,
+  "outroDurationSec": 1.2,
   "nodes": [
     {
       "sceneType": "piktogram",
@@ -25,7 +25,7 @@
       "data": {
         "leftLabel": "BİZANS ZİNCİR HATTI", "leftValue": 26, "leftIcons": 15, "leftIcon": "ship",
         "rightLabel": "KARADAN İNEN GEMİ", "rightValue": 72, "rightIcons": 20, "rightIcon": "ship",
-        "ratioText": "1 GECE", "calloutTop": "SIFIR DENİZ", "calloutBottom": "YEDİ KİLOMETRE KARA YOLU"
+        "ratioText": "1 GECE", "calloutTop": "SIFIR DENİZ", "calloutBottom": "TEPEDEN HALİÇ'E"
       },
       "durationSec": 4.2, "sfx": "ancient"
     },
@@ -80,7 +80,7 @@
       "badge": "MÜHENDİSLİK KARŞILAŞTIRMASI",
       "headline": "DEMİR ZİNCİR vs YAĞLI KIZAK",
       "sublabel": "Bizans kilidi · Osmanlı meşe kızak mühendisliği",
-      "narration": { "tr": "Binlerce işçi bir gecede meşe kütüklerini domuz yağı ve zeytinyağıyla kaplayıp kızak yolu döşedi." },
+      "narration": { "tr": "Binlerce işçi bir gecede meşe kütüklerini iç yağı ve zeytinyağıyla kaplayıp kızak yolu döşedi." },
       "data": {
         "leftTitle": "HALİÇ ZİNCİRİ", "leftVisual": "iron_chain", "leftMetric": "300 M", "leftSub": "Boğazı kilitleyen dev zincir", "leftBarPct": 40, "leftBarLabel": "ETKİ: AŞILDI",
         "rightTitle": "YAĞLI KIZAK", "rightVisual": "wooden_ship", "rightMetric": "72 GEMİ", "rightSub": "Öküzler ve halatlarla çekildi", "rightBarPct": 98, "rightBarLabel": "HIZ: 1 GECE"
@@ -128,12 +128,12 @@
       "sceneType": "kapanis",
       "badge": "1453 → BUGÜN",
       "headline": "İMKÂNSIZI AŞAN BİR GECE",
-      "sublabel": "Fethi getiren asıl hamle hangisiydi?",
-      "narration": { "tr": "Bir gecede karadan yürüyen o gemiler hâlâ tarihin en cesur stratejik hamlesi olarak anılıyor." },
+      "sublabel": "Sabah Haliç'te 72 gemi görsen ne yapardın?",
+      "narration": { "tr": "Bir gecede karadan yürüyen o gemiler tarihin en cesur stratejik hamlesi oldu." },
       "data": {
         "yearSpan": "1453  ━━━━━▶  2026",
         "legacySub": "Bir gecede değişen dünya dengesi",
-        "pollQuestion": "Karadan yürüyen gemiler mi, Şahi topları mı?"
+        "pollQuestion": "Bizans yerinde olsan teslim olur muydun?"
       },
       "durationSec": 4.3, "sfx": "modern"
     }

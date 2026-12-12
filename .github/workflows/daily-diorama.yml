@@ -48,10 +48,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install FFmpeg & Chromium
+      - name: Install FFmpeg, Chromium & Fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg chromium-browser || sudo apt-get install -y ffmpeg chromium
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core fonts-noto-color-emoji chromium-browser || sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core fonts-noto-color-emoji chromium
 
       - name: Install npm dependencies
         run: npm install --ignore-scripts
@@ -64,21 +64,25 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INPUT_EPISODE: ${{ github.event.inputs.episode }}
+          INPUT_LANG: ${{ github.event.inputs.lang }}
+          INPUT_NO_VOICE: ${{ github.event.inputs.no_voice }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          ARGS=""
-          if [ -n "${{ github.event.inputs.episode }}" ]; then
-            ARGS="$ARGS --episode=${{ github.event.inputs.episode }}"
+          ARGS=()
+          if [ -n "$INPUT_EPISODE" ]; then
+            ARGS+=("--episode=$INPUT_EPISODE")
           fi
-          if [ -n "${{ github.event.inputs.lang }}" ]; then
-            ARGS="$ARGS --lang=${{ github.event.inputs.lang }}"
+          if [ -n "$INPUT_LANG" ]; then
+            ARGS+=("--lang=$INPUT_LANG")
           fi
-          if [ "${{ github.event.inputs.no_voice }}" = "true" ]; then
-            ARGS="$ARGS --no-voice"
+          if [ "$INPUT_NO_VOICE" = "true" ]; then
+            ARGS+=("--no-voice")
           fi
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
           fi
-          node publish/auto-publish.mjs $ARGS
+          node publish/auto-publish.mjs "${ARGS[@]}"
 
       - name: Upload Rendered MP4 Artifact
         uses: actions/upload-artifact@v4
@@ -96,5 +100,6 @@ jobs:
           if ! git diff --quiet episodes/ || [ -n "$(git ls-files --others --exclude-standard episodes/)" ]; then
             git add episodes/
             git commit -m "chore(episodes): auto-generated scenario & updated publish queue [skip ci]"
+            git pull --rebase || true
             git push
           fi

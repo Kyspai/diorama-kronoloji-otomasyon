@@ -51,28 +51,28 @@ function buildMetadata(episode, brand, lang, tags = []) {
       ? 'Watch history decoded through bespoke 2D vector maps, tactical diagrams & infographics.'
       : 'Watch centuries of history unfold in a single continuous 3D isometric diorama.';
     const desc = [
-      `${title} — ${tagline}`,
+      `${title} | ${tagline}`,
       '',
       poll,
       `Save & Follow @${handle}`,
       '',
       hashLine,
     ].join('\n');
-    return { title: `${title} #shorts`, description: desc, caption: `${title}\n\n${desc}`, poll };
+    return { title, description: desc, caption: desc, poll };
   }
 
   const taglineTr = is2D
     ? 'Tarihin dönüm noktalarını özel haritalar, savaş diyagramları ve infografik belgeselle izle.'
     : 'Yüzyılların değişimini kesmesiz 3D izometrik diorama ile tek planda izle.';
   const desc = [
-    `${title} — ${taglineTr}`,
+    `${title} | ${taglineTr}`,
     '',
     poll,
     `Kaydet · Takip et @${handle}`,
     '',
     hashLine,
   ].join('\n');
-  return { title: `${title} #shorts`, description: desc, caption: `${title}\n\n${desc}`, poll };
+  return { title, description: desc, caption: desc, poll };
 }
 
 async function main() {
@@ -102,13 +102,8 @@ async function main() {
 
     if (!entry) {
       // Hybrid Alternating Strategy: alternate 2D Infographic <-> 3D Diorama v5!
-      const published = queue.episodes
-        .filter((e) => e.status === 'published' && e.publishedAt)
-        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-      const lastFmt = published[0]?.format || '3d-diorama';
-      const targetFmt = lastFmt === '2d-infographic' ? '3d-diorama' : '2d-infographic';
-
       const getEpFormat = (e) => {
+        if (!e) return '3d-diorama';
         if (e.format) return e.format;
         const p = path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`);
         if (fs.existsSync(p)) {
@@ -119,6 +114,12 @@ async function main() {
         }
         return '3d-diorama';
       };
+
+      const published = queue.episodes
+        .filter((e) => e.status === 'published' && e.publishedAt)
+        .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      const lastFmt = getEpFormat(published[0]);
+      const targetFmt = lastFmt === '2d-infographic' ? '3d-diorama' : '2d-infographic';
 
       const readyPending = queue.episodes.filter(
         (e) => e.status === 'pending' && fs.existsSync(path.join(PROJECT_ROOT, 'episodes', `${e.slug}.json`))

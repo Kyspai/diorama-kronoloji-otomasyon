@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer';
 import { findChromeExecutable } from '../render/render-video.mjs';
 import { generateSoundscape } from '../audio/generate-soundscape.mjs';
@@ -49,7 +49,21 @@ async function main() {
     }
   }
 
-  const totalSec = Number(timing.totalDurationSec) || syncedEpisode.nodes.reduce((s, n) => s + (n.durationSec || 4.2), 0);
+  const totalNodesSec = syncedEpisode.nodes.reduce((s, n) => s + (n.durationSec || 4.2), 0);
+  const lastCue = (timing.cues || [])[timing.cues.length - 1];
+  const lastCueEnd = lastCue ? Number(lastCue.endSec || 0) : 0;
+  const baseTotalSec = Number(timing.totalDurationSec) || totalNodesSec;
+  const totalSec = +Math.max(baseTotalSec, lastCueEnd > 0 ? lastCueEnd + 1.2 : 0).toFixed(2);
+
+  if (totalSec > Number(timing.totalDurationSec || 0)) {
+    const extraTail = +(totalSec - Number(timing.totalDurationSec || totalNodesSec)).toFixed(2);
+    timing.totalDurationSec = totalSec;
+    timing.outroDurationSec = +(Number(timing.outroDurationSec || 0) + extraTail).toFixed(2);
+    if (prepared.timingPath && fs.existsSync(prepared.timingPath)) {
+      fs.writeFileSync(prepared.timingPath, JSON.stringify(timing, null, 2), 'utf-8');
+      console.log(`[2D Render] Extended end-tail padding to ${totalSec.toFixed(2)}s (+${extraTail.toFixed(2)}s after last cue ${lastCueEnd.toFixed(2)}s) -> ${prepared.timingPath}`);
+    }
+  }
 
   // Mix Forest Mist Whispers documentary soundtrack underneath Sadaltager
   const soundscapePath = path.join(outDir, `${opts.episode}-${opts.lang}-bg.wav`);
@@ -70,13 +84,14 @@ async function main() {
   const browser = await puppeteer.launch({
     headless: true,
     executablePath,
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1080,1920'],
+    protocolTimeout: 120000,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--window-size=1080,1920'],
   });
 
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
-    const htmlUrl = 'file:///' + path.join(__dirname, 'canvas-renderer.html').replace(/\\/g, '/');
+    const htmlUrl = pathToFileURL(path.join(__dirname, 'canvas-renderer.html')).href;
     await page.goto(htmlUrl, { waitUntil: 'load' });
     await page.evaluate((ep) => window.loadEpisode2D(ep), syncedEpisode);
 

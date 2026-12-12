@@ -11,6 +11,10 @@ permissions:
   actions: write
   issues: write
 
+concurrency:
+  group: katman-tarih-publish
+  cancel-in-progress: false
+
 jobs:
   healthcheck-and-auto-heal:
     runs-on: ubuntu-latest
@@ -45,5 +49,6 @@ jobs:
           if ! git diff --quiet episodes/ || [ -n "$(git ls-files --others --exclude-standard episodes/)" ]; then
             git add episodes/
             git commit -m "chore(healthcheck): reconciled publish queue & auto-healed state [skip ci]"
+            git pull --rebase || true
             git push
           fi

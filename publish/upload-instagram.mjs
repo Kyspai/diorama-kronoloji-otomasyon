@@ -6,6 +6,12 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
+function redactSecrets(text) {
+  return String(text || '')
+    .replace(/access_token=[^&\s"']+/gi, 'access_token=[REDACTED]')
+    .replace(/(Bearer|OAuth)\s+[A-Za-z0-9._-]+/gi, '$1 [REDACTED]');
+}
+
 async function fetchRetry(url, opts = {}, retries = 3) {
   let lastErr;
   for (let i = 1; i <= retries; i++) {
@@ -99,7 +105,7 @@ async function tryDirectResumableUpload({ igUserId, igToken, igVideoPath, captio
     });
     const createData = await createRes.json();
     if (!createData.id || !createData.uri) {
-      return { ok: false, reason: `Instagram resumable container hatası: ${JSON.stringify(createData)}` };
+      return { ok: false, reason: redactSecrets(`Instagram resumable container hatası: ${JSON.stringify(createData)}`) };
     }
 
     const videoBytes = fs.readFileSync(igVideoPath);
@@ -123,7 +129,7 @@ async function tryDirectResumableUpload({ igUserId, igToken, igVideoPath, captio
 
     return { ok: true, creationId: createData.id };
   } catch (err) {
-    return { ok: false, reason: `Direct resumable ağ hatası: ${err.cause?.code || err.message}` };
+    return { ok: false, reason: redactSecrets(`Direct resumable ağ hatası: ${err.cause?.code || err.message}`) };
   }
 }
 
@@ -297,12 +303,12 @@ async function tryHostedVideoUrlUpload({ igUserId, igToken, igVideoPath, caption
     });
     const createData = await createRes.json();
     if (!createData.id) {
-      return { ok: false, reason: `Instagram video_url container hatası (${hostRes.url}): ${JSON.stringify(createData)}` };
+      return { ok: false, reason: redactSecrets(`Instagram video_url container hatası (${hostRes.url}): ${JSON.stringify(createData)}`) };
     }
 
     return { ok: true, creationId: createData.id, mediaUrl: hostRes.url, cleanup: hostRes.cleanup };
   } catch (err) {
-    return { ok: false, reason: `Instagram video_url ağ hatası: ${err.cause?.code || err.message}` };
+    return { ok: false, reason: redactSecrets(`Instagram video_url ağ hatası: ${err.cause?.code || err.message}`) };
   }
 }
 
@@ -320,7 +326,7 @@ async function waitForContainerReady({ creationId, igToken, maxWaitSec = 360 }) 
       return { ok: true };
     }
     if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') {
-      return { ok: false, reason: `Meta işleme hatası: ${JSON.stringify(st)}` };
+      return { ok: false, reason: redactSecrets(`Meta işleme hatası: ${JSON.stringify(st)}`) };
     }
     if (i % 6 === 0) {
       console.log(`[Instagram] Meta işleme bekleniyor (${i * 5}s/${maxWaitSec}s) -> ${lastStatus}`);
@@ -424,7 +430,7 @@ export async function uploadToInstagramReels({ videoPath, caption, firstComment 
       });
       const pubData = await pubRes.json();
       if (!pubData.id) {
-        return { ok: false, reason: `Instagram yayınlama hatası: ${JSON.stringify(pubData)}` };
+        return { ok: false, reason: redactSecrets(`Instagram yayınlama hatası: ${JSON.stringify(pubData)}`) };
       }
 
       // Automatically post engaging binary-choice first comment to kickstart comments

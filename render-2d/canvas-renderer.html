@@ -15,6 +15,8 @@
   <script>
     const W = 1080;
     const H = 1920;
+    const FONT_SERIF = 'Georgia, "Liberation Serif", "DejaVu Serif", serif';
+    const FONT_SANS = '"Segoe UI", "Liberation Sans", "DejaVu Sans", sans-serif';
     const canvas = document.getElementById('stage');
     const ctx = canvas.getContext('2d');
 
@@ -37,6 +39,18 @@
       gImg.data[i + 3] = 16;
     }
     gctx.putImageData(gImg, 0, 0);
+
+    // Deterministic floating parchment dust motes for continuous living motion
+    const AMBIENT_MOTES = Array.from({ length: 28 }, () => ({
+      x: rand() * W,
+      y: rand() * H,
+      r: 1.6 + rand() * 3.4,
+      speedY: 12 + rand() * 20,
+      driftAmp: 10 + rand() * 18,
+      driftFreq: 0.4 + rand() * 0.7,
+      phase: rand() * Math.PI * 2,
+      alpha: 0.14 + rand() * 0.22,
+    }));
 
     function spring(t, delay = 0, duration = 0.55) {
       const x = (t - delay) / duration;
@@ -101,16 +115,17 @@
     // =========================================================================
     // 10 LOCKED CHARACTER ARCHETYPES (Per-video character identity lock)
     // =========================================================================
-    function drawCharacterArchetype(archetype, cx, cy, scale = 1, variantAlt = false) {
+    function drawCharacterArchetype(archetype, cx, cy, scale = 1, variantAlt = false, timeSec = 0) {
       ctx.save();
-      ctx.translate(cx, cy);
+      ctx.translate(cx, cy + Math.sin(timeSec * 1.6) * 3.5);
       ctx.scale(scale, scale);
 
-      const grad = ctx.createRadialGradient(0, -10, 20, 0, -10, 210);
-      grad.addColorStop(0, 'rgba(244, 197, 83, 0.34)');
+      const auraPulse = 1 + 0.04 * Math.sin(timeSec * 2.2);
+      const grad = ctx.createRadialGradient(0, -10, 20, 0, -10, 210 * auraPulse);
+      grad.addColorStop(0, 'rgba(244, 197, 83, 0.36)');
       grad.addColorStop(1, 'rgba(244, 197, 83, 0)');
       ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(0, -10, 210, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -10, 210 * auraPulse, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = P.navy;
       ctx.beginPath(); ctx.arc(0, 0, 172, 0, Math.PI * 2); ctx.fill();
@@ -119,11 +134,12 @@
       ctx.save();
       ctx.beginPath(); ctx.arc(0, 0, 165, 0, Math.PI * 2); ctx.clip();
 
-      // Rays
-      ctx.strokeStyle = 'rgba(244,197,83,0.12)';
+      // Slowly rotating golden rays for subtle living depth
+      ctx.strokeStyle = 'rgba(244,197,83,0.13)';
       ctx.lineWidth = 3;
+      const rayRot = timeSec * 0.14;
       for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
+        const a = (i / 16) * Math.PI * 2 + rayRot;
         ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(Math.cos(a) * 200, Math.sin(a) * 200); ctx.stroke();
       }
 
@@ -193,9 +209,20 @@
           ctx.beginPath(); ctx.arc(-17, -23, 13, 0, Math.PI * 2); ctx.arc(17, -23, 13, 0, Math.PI * 2); ctx.stroke();
         }
 
+        // Subtle nose bridge & dignified mouth line
+        ctx.strokeStyle = 'rgba(92, 60, 40, 0.45)';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.lineTo(-2, -9);
+        ctx.quadraticCurveTo(0, -6, 3, -9);
+        ctx.stroke();
+
         // Beard / mustache by archetype
         const beardColor = (archetype === 'ottoman_elder' || archetype === 'renaissance_genius' || archetype === 'modern_scientist') ? '#D6D2CA' : '#241913';
-        if (['ottoman_young', 'ottoman_elder', 'mongol_khan', 'medieval_king', 'renaissance_genius'].includes(archetype)) {
+        const hasFullBeard = ['ottoman_young', 'ottoman_elder', 'mongol_khan', 'medieval_king', 'renaissance_genius'].includes(archetype);
+        if (hasFullBeard) {
           ctx.fillStyle = beardColor;
           ctx.beginPath();
           ctx.moveTo(-42, -8);
@@ -204,10 +231,31 @@
           ctx.quadraticCurveTo(26, 18, 0, 18);
           ctx.quadraticCurveTo(-26, 18, -42, -8);
           ctx.closePath(); ctx.fill();
+          // Dignified mouth line visible above the lower beard
+          ctx.strokeStyle = '#6E4632';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-11, 5);
+          ctx.quadraticCurveTo(0, 8, 11, 5);
+          ctx.stroke();
         } else if (archetype === 'modern_officer') {
-          // Sharp officer mustache
+          // Sharp officer mustache + dignified mouth line below
           ctx.fillStyle = '#241913';
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-18, -2, -26, 8); ctx.lineTo(26, 8); ctx.quadraticCurveTo(18, -2, 0, 0); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, -1); ctx.quadraticCurveTo(-18, -3, -26, 7); ctx.lineTo(26, 7); ctx.quadraticCurveTo(18, -3, 0, -1); ctx.fill();
+          ctx.strokeStyle = '#6E4632';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-11, 13);
+          ctx.quadraticCurveTo(0, 15, 11, 13);
+          ctx.stroke();
+        } else {
+          // Clean dignified mouth line for clean-shaven archetypes
+          ctx.strokeStyle = '#7A4E38';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-13, 8);
+          ctx.quadraticCurveTo(0, 12, 13, 8);
+          ctx.stroke();
         }
 
         // Headgear by archetype
@@ -256,7 +304,7 @@
       ctx.restore();
     }
 
-    function drawParchmentBackground() {
+    function drawParchmentBackground(timeSec = 0) {
       const grad = ctx.createLinearGradient(0, 0, 0, H);
       grad.addColorStop(0, P.bgTop);
       grad.addColorStop(0.55, P.bgMid);
@@ -269,6 +317,19 @@
       ctx.lineWidth = 1.5;
       for (let x = 90; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 90; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Gentle ambient parchment dust motes (continuous living atmosphere)
+      ctx.save();
+      for (const m of AMBIENT_MOTES) {
+        const my = ((m.y - timeSec * m.speedY) % H + H) % H;
+        const mx = m.x + Math.sin(timeSec * m.driftFreq + m.phase) * m.driftAmp;
+        const tw = 0.65 + 0.35 * Math.sin(timeSec * 1.8 + m.phase);
+        ctx.fillStyle = `rgba(210, 165, 76, ${(m.alpha * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
 
       ctx.strokeStyle = 'rgba(130, 96, 42, 0.36)';
       ctx.lineWidth = 3;
@@ -299,9 +360,9 @@
       ctx.fillStyle = 'rgba(23, 35, 52, 0.88)';
       roundRect(76, 78, 260, 44, 22); ctx.fill();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 21px Georgia, serif';
+      ctx.font = `bold 21px ${FONT_SERIF}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('KATMAN TARİH', 206, 100);
+      ctx.fillText('KATMAN TARİH', 206, 100, 236);
 
       const segW = 46, gap = 8;
       const startX = W - 76 - totalScenes * (segW + gap) + gap;
@@ -318,9 +379,9 @@
       roundRect(-250, -28, 500, 56, 28); ctx.fill();
       ctx.strokeStyle = P.gold; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 25px "Segoe UI", Arial, sans-serif';
+      ctx.font = `bold 25px ${FONT_SANS}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(node.badge || '', 0, 1);
+      ctx.fillText(node.badge || '', 0, 1, 460);
       ctx.restore();
 
       ctx.save();
@@ -332,13 +393,13 @@
 
       ctx.fillStyle = P.ink;
       const hl = node.headline || '';
-      ctx.font = hl.length > 26 ? '900 40px Georgia, serif' : '900 48px Georgia, serif';
+      ctx.font = hl.length > 26 ? `900 40px ${FONT_SERIF}` : `900 48px ${FONT_SERIF}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(hl, 0, -10);
+      ctx.fillText(hl, 0, -10, 840);
 
       ctx.fillStyle = P.inkSoft;
-      ctx.font = '600 24px "Segoe UI", Arial, sans-serif';
-      ctx.fillText(node.sublabel || '', 0, 32);
+      ctx.font = `600 24px ${FONT_SANS}`;
+      ctx.fillText(node.sublabel || '', 0, 32, 840);
       ctx.restore();
     }
 
@@ -396,11 +457,11 @@
       ctx.strokeStyle = P.secondary; ctx.lineWidth = 4; ctx.stroke();
 
       ctx.fillStyle = P.secondary;
-      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      ctx.font = `bold 28px ${FONT_SANS}`;
       ctx.textAlign = 'center';
-      ctx.fillText(d.leftLabel || 'RAKİP GÜÇ', 0, -305);
-      ctx.font = '900 62px Georgia, serif';
-      ctx.fillText(Math.round(leftVal * fillRatio).toLocaleString('tr-TR'), 0, -235);
+      ctx.fillText(d.leftLabel || 'RAKİP GÜÇ', 0, -305, 390);
+      ctx.font = `900 62px ${FONT_SERIF}`;
+      ctx.fillText(Math.round(leftVal * fillRatio).toLocaleString('tr-TR'), 0, -235, 390);
 
       const nL = Math.floor(leftIcons * fillRatio);
       for (let i = 0; i < nL; i++) {
@@ -408,8 +469,8 @@
       }
       ctx.restore();
 
-      // Center ratio badge
-      const vsPop = spring(t, 0.2, 0.5);
+      // Center ratio badge (gentle continuous pulse)
+      const vsPop = spring(t, 0.2, 0.5) * (1 + 0.03 * Math.sin(t * 3.6));
       ctx.save();
       ctx.translate(W / 2, cy - 30);
       ctx.scale(vsPop, vsPop);
@@ -417,9 +478,9 @@
       ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = '900 34px Georgia, serif';
+      ctx.font = `900 34px ${FONT_SERIF}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(d.ratioText || 'VS', 0, 2);
+      ctx.fillText(d.ratioText || 'VS', 0, 2, 96);
       ctx.restore();
 
       // Right card
@@ -431,11 +492,11 @@
       ctx.strokeStyle = P.primary; ctx.lineWidth = 4; ctx.stroke();
 
       ctx.fillStyle = P.primary;
-      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      ctx.font = `bold 28px ${FONT_SANS}`;
       ctx.textAlign = 'center';
-      ctx.fillText(d.rightLabel || 'KARŞI GÜÇ', 0, -305);
-      ctx.font = '900 62px Georgia, serif';
-      ctx.fillText(Math.round(rightVal * fillRatio).toLocaleString('tr-TR'), 0, -235);
+      ctx.fillText(d.rightLabel || 'KARŞI GÜÇ', 0, -305, 390);
+      ctx.font = `900 62px ${FONT_SERIF}`;
+      ctx.fillText(Math.round(rightVal * fillRatio).toLocaleString('tr-TR'), 0, -235, 390);
 
       const nR = Math.floor(rightIcons * fillRatio);
       for (let i = 0; i < nR; i++) {
@@ -446,11 +507,11 @@
       roundRect(-180, 105, 360, 165, 18); ctx.fill();
       ctx.strokeStyle = P.gold; ctx.lineWidth = 3; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = '900 38px Georgia, serif';
-      ctx.fillText(d.calloutTop || 'KRİTİK FARK', 0, 168);
+      ctx.font = `900 38px ${FONT_SERIF}`;
+      ctx.fillText(d.calloutTop || 'KRİTİK FARK', 0, 168, 330);
       ctx.fillStyle = '#F3EAD8';
-      ctx.font = '600 22px "Segoe UI", sans-serif';
-      ctx.fillText(d.calloutBottom || 'SAYI DEĞİL STRATEJİ', 0, 220);
+      ctx.font = `600 22px ${FONT_SANS}`;
+      ctx.fillText(d.calloutBottom || 'SAYI DEĞİL STRATEJİ', 0, 220, 330);
       ctx.restore();
     }
 
@@ -474,6 +535,15 @@
       roundRect(boxX + 4, boxY + 4, boxW - 8, boxH - 8, 22);
       ctx.clip();
 
+      // Subtle continuous Ken Burns micro-zoom & drift inside the clipped map frame
+      const kbScale = 1 + 0.024 * clamp01(t / 5.2);
+      const kbX = Math.sin(t * 0.45) * 7;
+      const kbY = Math.cos(t * 0.35) * 5;
+      ctx.save();
+      ctx.translate(boxX + boxW / 2 + kbX, boxY + boxH / 2 + kbY);
+      ctx.scale(kbScale, kbScale);
+      ctx.translate(-(boxX + boxW / 2), -(boxY + boxH / 2));
+
       // Elevation contour rings (izohips)
       ctx.strokeStyle = 'rgba(138, 106, 62, 0.22)';
       ctx.lineWidth = 2;
@@ -488,10 +558,26 @@
         }
       }
 
-      // Realistic geography water body per preset!
+      // Realistic geography water body per preset + subtle animated water ripples
       ctx.fillStyle = P.water;
       ctx.strokeStyle = P.waterDeep;
       ctx.lineWidth = 4;
+      const drawWaterRipples = (cx, cy, count, spanX, spanY) => {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < count; i++) {
+          const rx = cx + Math.sin(i * 2.1) * spanX + Math.sin(t * 1.4 + i) * 6;
+          const ry = cy + ((i / count) - 0.5) * spanY;
+          ctx.beginPath();
+          ctx.moveTo(rx - 22, ry);
+          ctx.quadraticCurveTo(rx, ry - 4 * Math.sin(t * 2.2 + i), rx + 22, ry);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
       if (preset === 'bosphorus_istanbul') {
         // Bosphorus + Golden Horn (Haliç) + Marmara Sea!
         ctx.beginPath();
@@ -508,10 +594,11 @@
         ctx.bezierCurveTo(420, 880, 310, 820, 230, 740);
         ctx.bezierCurveTo(260, 710, 380, 780, 550, 855);
         ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawWaterRipples(620, 760, 6, 32, 320);
         // Giant Iron Chain across Golden Horn!
         ctx.strokeStyle = P.secondary; ctx.lineWidth = 8; ctx.setLineDash([10, 6]);
         ctx.beginPath(); ctx.moveTo(490, 895); ctx.lineTo(548, 850); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 25px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#1E3C4C'; ctx.font = `italic bold 25px ${FONT_SERIF}`; ctx.textAlign = 'center';
         ctx.fillText('BOĞAZİÇİ', 630, 660);
         ctx.fillText('HALİÇ', 355, 815);
       } else if (preset === 'gallipoli_strait') {
@@ -524,7 +611,8 @@
         ctx.bezierCurveTo(790, 700, 690, 790, 630, 920);
         ctx.bezierCurveTo(540, 1090, 360, 1220, 180, 1340);
         ctx.lineTo(84, 1340); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        drawWaterRipples(540, 880, 6, 85, 220);
+        ctx.fillStyle = '#1E3C4C'; ctx.font = `italic bold 26px ${FONT_SERIF}`; ctx.textAlign = 'center';
         ctx.fillText('ÇANAKKALE BOĞAZI', 570, 860);
       } else if (preset === 'aegean_mediterranean') {
         // West/South Anatolian coast
@@ -533,7 +621,8 @@
         ctx.bezierCurveTo(410, 640, 470, 820, 390, 1020);
         ctx.bezierCurveTo(340, 1140, 520, 1220, 1000, 1200);
         ctx.lineTo(1000, 1340); ctx.lineTo(84, 1340); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        drawWaterRipples(250, 840, 6, 70, 360);
+        ctx.fillStyle = '#1E3C4C'; ctx.font = `italic bold 26px ${FONT_SERIF}`; ctx.textAlign = 'center';
         ctx.fillText(d.waterName || 'EGE & AKDENİZ', 250, 960);
       } else {
         // Eastern Anatolia + Lake Van
@@ -544,7 +633,8 @@
         ctx.bezierCurveTo(750, 1095, 650, 1135, 550, 1110);
         ctx.bezierCurveTo(475, 1095, 430, 1025, 470, 965);
         ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1E3C4C'; ctx.font = 'italic bold 26px Georgia, serif'; ctx.textAlign = 'center';
+        drawWaterRipples(635, 1000, 5, 85, 120);
+        ctx.fillStyle = '#1E3C4C'; ctx.font = `italic bold 26px ${FONT_SERIF}`; ctx.textAlign = 'center';
         ctx.fillText(d.waterName || 'VAN GÖLÜ', 635, 1015);
       }
 
@@ -554,22 +644,55 @@
         ctx.beginPath(); ctx.moveTo(m.x - 32, m.y + 22); ctx.lineTo(m.x, m.y - 26); ctx.lineTo(m.x + 32, m.y + 22); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#F7F3EA';
         ctx.beginPath(); ctx.moveTo(m.x - 10, m.y - 10); ctx.lineTo(m.x, m.y - 26); ctx.lineTo(m.x + 10, m.y - 10); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = P.inkSoft; ctx.font = 'bold 17px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = P.inkSoft; ctx.font = `bold 17px ${FONT_SANS}`; ctx.textAlign = 'center';
         ctx.fillText(m.label || '', m.x, m.y + 42);
       }
 
-      // Animated custom routes (land march / ship drag / fleet!)
+      // Animated custom routes with exact Bezier progression & pulsing arrowheads
+      const u = clamp01(marchP);
       for (const rt of (d.routes || [])) {
-        ctx.strokeStyle = rt.color === 'secondary' ? P.secondary : P.primary;
+        const col = rt.color === 'secondary' ? P.secondary : P.primary;
+        const cpx = rt.cx ?? (rt.x1 + rt.x2) / 2;
+        const cpy = rt.cy ?? (rt.y1 + rt.y2) / 2 - 40;
+        // De Casteljau split of quadratic Bezier at u
+        const qx = rt.x1 + (cpx - rt.x1) * u;
+        const qy = rt.y1 + (cpy - rt.y1) * u;
+        const rx = cpx + (rt.x2 - cpx) * u;
+        const ry = cpy + (rt.y2 - cpy) * u;
+        const ex = qx + (rx - qx) * u;
+        const ey = qy + (ry - qy) * u;
+
+        ctx.strokeStyle = col;
         ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
         if (rt.dashed) ctx.setLineDash([16, 10]);
         ctx.beginPath();
         ctx.moveTo(rt.x1, rt.y1);
-        const ex = rt.x1 + (rt.x2 - rt.x1) * marchP;
-        const ey = rt.y1 + (rt.y2 - rt.y1) * marchP;
-        ctx.quadraticCurveTo(rt.cx ?? (rt.x1 + rt.x2) / 2, rt.cy ?? (rt.y1 + rt.y2) / 2 - 40, ex, ey);
+        ctx.quadraticCurveTo(qx, qy, ex, ey);
         ctx.stroke();
         ctx.setLineDash([]);
+
+        // Pulsing arrowhead at the tip of the route
+        if (u > 0.08) {
+          const ang = Math.atan2(ey - qy, ex - qx);
+          const arrowPulse = 1 + 0.10 * Math.sin(t * 5.5);
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(ang);
+          ctx.scale(arrowPulse, arrowPulse);
+          ctx.fillStyle = col;
+          ctx.strokeStyle = '#FFF8EB';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(14, 0);
+          ctx.lineTo(-14, -12);
+          ctx.lineTo(-8, 0);
+          ctx.lineTo(-14, 12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
       // Target marker
@@ -583,10 +706,12 @@
       ctx.fillStyle = P.navy;
       roundRect(tx - 140, ty - 92, 280, 48, 14); ctx.fill();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 24px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('★ ' + (d.targetName || 'HEDEF'), tx, ty - 60);
+      ctx.font = `bold 24px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText('★ ' + (d.targetName || 'HEDEF'), tx, ty - 60, 260);
 
-      // Compass Rose
+      ctx.restore(); // end Ken Burns transform
+
+      // Compass Rose (anchored cleanly inside map frame)
       ctx.save();
       ctx.translate(180, 1210);
       ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
@@ -596,7 +721,7 @@
         ctx.fillStyle = i === 0 ? P.accent : P.ink;
         ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(9, 0); ctx.lineTo(-9, 0); ctx.closePath(); ctx.fill();
       }
-      ctx.fillStyle = P.ink; ctx.font = 'bold 19px Georgia, serif'; ctx.fillText('K', 0, -56);
+      ctx.fillStyle = P.ink; ctx.font = `bold 19px ${FONT_SERIF}`; ctx.fillText('K', 0, -56);
       ctx.restore();
 
       // Legend
@@ -606,11 +731,11 @@
         ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.textAlign = 'left';
         ctx.fillStyle = P.secondary; ctx.fillRect(570, 1198, 28, 10);
-        ctx.fillStyle = P.ink; ctx.font = 'bold 21px "Segoe UI", sans-serif';
-        ctx.fillText(d.legend1 || '', 610, 1210);
+        ctx.fillStyle = P.ink; ctx.font = `bold 21px ${FONT_SANS}`;
+        ctx.fillText(d.legend1 || '', 610, 1210, 335);
         ctx.fillStyle = P.primary; ctx.fillRect(570, 1244, 28, 10);
         ctx.fillStyle = P.ink;
-        ctx.fillText(d.legend2 || '', 610, 1256);
+        ctx.fillText(d.legend2 || '', 610, 1256, 335);
       }
 
       ctx.restore();
@@ -623,7 +748,7 @@
       const pop = spring(t, 0.08, 0.6);
       const cardPop = spring(t, 0.24, 0.55);
 
-      drawCharacterArchetype(arch, W / 2, 705, 1.32 * pop, false);
+      drawCharacterArchetype(arch, W / 2, 705, 1.32 * pop, false, t);
 
       ctx.save();
       ctx.translate(W / 2, 1130);
@@ -633,22 +758,22 @@
       ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
 
       ctx.fillStyle = P.primary;
-      ctx.font = 'bold 25px "Segoe UI", sans-serif';
+      ctx.font = `bold 25px ${FONT_SANS}`;
       ctx.textAlign = 'center';
-      ctx.fillText(d.characterTitle || '', 0, -90);
+      ctx.fillText(d.characterTitle || '', 0, -90, 790);
 
       ctx.fillStyle = P.ink;
-      ctx.font = 'italic bold 34px Georgia, serif';
-      ctx.fillText(d.quoteLine1 || '', 0, -24);
-      ctx.fillText(d.quoteLine2 || '', 0, 26);
+      ctx.font = `italic bold 34px ${FONT_SERIF}`;
+      ctx.fillText(d.quoteLine1 || '', 0, -24, 790);
+      ctx.fillText(d.quoteLine2 || '', 0, 26, 790);
 
       ctx.fillStyle = P.navy;
       roundRect(-365, 68, 340, 52, 14); ctx.fill();
       roundRect(25, 68, 340, 52, 14); ctx.fill();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 21px "Segoe UI", sans-serif';
-      ctx.fillText('✦ ' + (d.badge1 || ''), -195, 101);
-      ctx.fillText('✦ ' + (d.badge2 || ''), 195, 101);
+      ctx.font = `bold 21px ${FONT_SANS}`;
+      ctx.fillText('✦ ' + (d.badge1 || ''), -195, 101, 315);
+      ctx.fillText('✦ ' + (d.badge2 || ''), 195, 101, 315);
       ctx.restore();
     }
 
@@ -712,14 +837,14 @@
         // Left sign (rejected)
         ctx.fillStyle = P.secondary;
         ctx.beginPath(); ctx.moveTo(-290, -120); ctx.lineTo(-240, -165); ctx.lineTo(40, -165); ctx.lineTo(40, -75); ctx.lineTo(-240, -75); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#FFF'; ctx.font = 'bold 26px Georgia, serif'; ctx.textAlign = 'center';
-        ctx.fillText(d.optionATitle || 'RİSKLİ YOL', -115, -112);
+        ctx.fillStyle = '#FFF'; ctx.font = `bold 26px ${FONT_SERIF}`; ctx.textAlign = 'center';
+        ctx.fillText(d.optionATitle || 'RİSKLİ YOL', -115, -112, 260);
         // Right sign (chosen)
         ctx.fillStyle = P.primary;
         ctx.beginPath(); ctx.moveTo(290, -10); ctx.lineTo(240, -55); ctx.lineTo(-40, -55); ctx.lineTo(-40, 35); ctx.lineTo(240, 35); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
-        ctx.fillStyle = P.goldBright; ctx.font = 'bold 26px Georgia, serif';
-        ctx.fillText(d.optionBTitle || 'DAHİYANE PLAN', 115, -2);
+        ctx.fillStyle = P.goldBright; ctx.font = `bold 26px ${FONT_SERIF}`;
+        ctx.fillText(d.optionBTitle || 'DAHİYANE PLAN', 115, -2, 260);
       } else {
         // CHESSBOARD
         const cols = 6, rows = 6, cell = 90;
@@ -733,11 +858,13 @@
         }
         const jumpP = easeOutCubic((t - 0.45) / 1.1);
         ctx.strokeStyle = P.goldBright; ctx.lineWidth = 8; ctx.setLineDash([12, 8]);
+        ctx.lineDashOffset = -t * 28;
         ctx.beginPath(); ctx.moveTo(sx + 4.5 * cell, sy + 4.5 * cell); ctx.lineTo(sx + 4.5 * cell, sy + 2.5 * cell); ctx.lineTo(sx + 3.5 * cell, sy + 2.5 * cell); ctx.stroke(); ctx.setLineDash([]);
+        ctx.lineDashOffset = 0;
         ctx.fillStyle = P.secondary; ctx.beginPath(); ctx.arc(sx + 1.5 * cell, sy + 1.5 * cell, 34, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFF'; ctx.font = 'bold 42px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♜', sx + 1.5 * cell, sy + 1.5 * cell + 2);
+        ctx.fillStyle = '#FFF'; ctx.font = `bold 42px ${FONT_SERIF}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♜', sx + 1.5 * cell, sy + 1.5 * cell + 2);
         const kx = sx + (4.5 - 1.0 * jumpP) * cell, ky = sy + (4.5 - 2.0 * jumpP) * cell - Math.sin(jumpP * Math.PI) * 35;
-        ctx.fillStyle = P.primary; ctx.beginPath(); ctx.arc(kx, ky, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = P.primary; ctx.beginPath(); ctx.arc(kx, ky, 36 + 2 * Math.sin(t * 4.2), 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
         ctx.fillStyle = P.goldBright; ctx.fillText('♞', kx, ky + 2);
       }
@@ -747,19 +874,19 @@
       ctx.save(); ctx.translate(290, 1200); ctx.scale(opt1, opt1);
       ctx.fillStyle = 'rgba(126,36,64,0.12)'; roundRect(-200, -85, 400, 170, 20); ctx.fill();
       ctx.strokeStyle = P.secondary; ctx.lineWidth = 4; ctx.stroke();
-      ctx.fillStyle = P.secondary; ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('✕ ' + (d.optionATitle || 'SEÇENEK A'), 0, -20);
-      ctx.fillStyle = P.inkSoft; ctx.font = '600 22px "Segoe UI", sans-serif';
-      ctx.fillText(d.optionASub || '', 0, 32);
+      ctx.fillStyle = P.secondary; ctx.font = `900 30px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText('✕ ' + (d.optionATitle || 'SEÇENEK A'), 0, -20, 365);
+      ctx.fillStyle = P.inkSoft; ctx.font = `600 22px ${FONT_SANS}`;
+      ctx.fillText(d.optionASub || '', 0, 32, 365);
       ctx.restore();
 
-      ctx.save(); ctx.translate(790, 1200); ctx.scale(opt2, opt2);
+      ctx.save(); ctx.translate(790, 1200); ctx.scale(opt2 * (1 + 0.015 * Math.sin(t * 3.4)), opt2 * (1 + 0.015 * Math.sin(t * 3.4)));
       ctx.fillStyle = P.primary; roundRect(-200, -85, 400, 170, 20); ctx.fill();
       ctx.strokeStyle = P.goldBright; ctx.lineWidth = 5; ctx.stroke();
-      ctx.fillStyle = P.goldBright; ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('✓ ' + (d.optionBTitle || 'SEÇENEK B'), 0, -20);
-      ctx.fillStyle = '#F7F3EA'; ctx.font = '600 22px "Segoe UI", sans-serif';
-      ctx.fillText(d.optionBSub || '', 0, 32);
+      ctx.fillStyle = P.goldBright; ctx.font = `900 30px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText('✓ ' + (d.optionBTitle || 'SEÇENEK B'), 0, -20, 365);
+      ctx.fillStyle = '#F7F3EA'; ctx.font = `600 22px ${FONT_SANS}`;
+      ctx.fillText(d.optionBSub || '', 0, 32, 365);
       ctx.restore();
     }
 
@@ -767,17 +894,39 @@
       const d = node.data || {};
       const tactic = d.tacticType || 'false_retreat';
       const p = easeOutCubic(t / 2.0);
+      const boxX = 84, boxY = 440, boxW = 912, boxH = 880;
 
       ctx.fillStyle = '#EDE0C4';
-      roundRect(84, 440, 912, 880, 26); ctx.fill();
+      roundRect(boxX, boxY, boxW, boxH, 26); ctx.fill();
       ctx.strokeStyle = P.ink; ctx.lineWidth = 4; ctx.stroke();
+
+      ctx.save();
+      roundRect(boxX + 4, boxY + 4, boxW - 8, boxH - 8, 22);
+      ctx.clip();
+
+      // Subtle continuous Ken Burns micro-zoom & drift inside tactical diagram
+      const kbScale = 1 + 0.020 * clamp01(t / 5.0);
+      const kbX = Math.sin(t * 0.42) * 5;
+      const kbY = Math.cos(t * 0.34) * 4;
+      ctx.save();
+      ctx.translate(boxX + boxW / 2 + kbX, boxY + boxH / 2 + kbY);
+      ctx.scale(kbScale, kbScale);
+      ctx.translate(-(boxX + boxW / 2), -(boxY + boxH / 2));
 
       if (tactic === 'land_ships') {
         // Ships hauled over greased wooden logs across Pera ridge into Golden Horn!
         ctx.fillStyle = P.water;
         ctx.fillRect(88, 444, 190, 872); // Bosphorus
         ctx.fillRect(802, 444, 190, 872); // Golden Horn
-        ctx.fillStyle = '#1E3C4C'; ctx.font = 'bold 24px Georgia, serif'; ctx.textAlign = 'center';
+        // Subtle animated water ripples on both water banks
+        ctx.strokeStyle = 'rgba(255,255,255,0.24)'; ctx.lineWidth = 2.5;
+        for (let r = 0; r < 6; r++) {
+          const wy = 560 + r * 105;
+          const ox = Math.sin(t * 1.8 + r) * 8;
+          ctx.beginPath(); ctx.moveTo(125 + ox, wy); ctx.lineTo(225 + ox, wy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(840 - ox, wy + 25); ctx.lineTo(940 - ox, wy + 25); ctx.stroke();
+        }
+        ctx.fillStyle = '#1E3C4C'; ctx.font = `bold 24px ${FONT_SERIF}`; ctx.textAlign = 'center';
         ctx.fillText('BOĞAZ', 180, 520); ctx.fillText('HALİÇ', 895, 520);
 
         // Wooden log road across hill
@@ -785,25 +934,31 @@
         for (let x = 290; x <= 780; x += 26) {
           roundRect(x, 790, 14, 110, 4); ctx.fill();
         }
-        // 3 Ottoman galleys gliding across the greased logs!
+        // 3 Ottoman galleys gliding across the greased logs (single clean draw, no ghosting)
         for (let i = 0; i < 3; i++) {
-          const sx = 240 + ((p * 520 + i * 145) % 580);
-          const sy = 835 - Math.sin(((sx - 240) / 580) * Math.PI) * 55;
-          drawMiniIcon('ship', sx, sy, P.primary);
+          const sx = 240 + ((p * 420 + t * 24 + i * 165) % 560);
+          const sy = 835 - Math.sin(((sx - 240) / 560) * Math.PI) * 55;
           ctx.save(); ctx.translate(sx, sy); ctx.scale(1.8, 1.8); drawMiniIcon('ship', 0, 0, P.primary); ctx.restore();
         }
       } else if (tactic === 'naval_mines') {
         // 26 parallel mines blocking battleships in strait
         ctx.fillStyle = P.water;
         roundRect(88, 444, 904, 872, 22); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2.5;
+        for (let r = 0; r < 8; r++) {
+          const wy = 510 + r * 85;
+          const ox = Math.sin(t * 1.5 + r) * 14;
+          ctx.beginPath(); ctx.moveTo(180 + ox, wy); ctx.lineTo(360 + ox, wy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(640 - ox, wy + 20); ctx.lineTo(840 - ox, wy + 20); ctx.stroke();
+        }
         for (let i = 0; i < 10; i++) {
           const mx = 190 + i * 76;
-          const my = 790 + Math.sin(i * 0.6) * 18;
+          const my = 790 + Math.sin(i * 0.6 + t * 2.2) * 18;
           ctx.save(); ctx.translate(mx, my); ctx.scale(1.4, 1.4); drawMiniIcon('mine', 0, 0, P.accent); ctx.restore();
         }
         // Advancing enemy fleet hitting the mine line
         for (let j = 0; j < 3; j++) {
-          const sy = 1090 - p * 210;
+          const sy = 1090 - p * 210 + Math.sin(t * 2.6 + j) * 5;
           ctx.save(); ctx.translate(310 + j * 230, sy); ctx.scale(2.4, 2.4); drawMiniIcon('ship', 0, 0, P.secondary); ctx.restore();
         }
       } else if (tactic === 'pincer_crescent') {
@@ -811,26 +966,28 @@
         ctx.fillStyle = P.secondary;
         roundRect(410, 770, 260, 160, 22); ctx.fill();
         ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4; ctx.stroke();
-        ctx.fillStyle = '#FFF'; ctx.font = '900 26px Georgia, serif'; ctx.textAlign = 'center';
-        ctx.fillText(d.centerLabel || 'DÜŞMAN ORDUSU', 540, 842);
-        ctx.font = 'bold 21px "Segoe UI", sans-serif'; ctx.fillStyle = '#FFD4DF';
-        ctx.fillText(d.centerSub || 'ÇEMBERDE SIKIŞTI', 540, 880);
+        ctx.fillStyle = '#FFF'; ctx.font = `900 26px ${FONT_SERIF}`; ctx.textAlign = 'center';
+        ctx.fillText(d.centerLabel || 'DÜŞMAN ORDUSU', 540, 842, 236);
+        ctx.font = `bold 21px ${FONT_SANS}`; ctx.fillStyle = '#FFD4DF';
+        ctx.fillText(d.centerSub || 'ÇEMBERDE SIKIŞTI', 540, 880, 236);
 
         ctx.strokeStyle = P.primary; ctx.lineWidth = 22; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(540, 850, 250, Math.PI * 0.6, Math.PI * (0.6 + 0.85 * p)); ctx.stroke();
         ctx.beginPath(); ctx.arc(540, 850, 250, Math.PI * 0.4, Math.PI * (0.4 - 0.85 * p), true); ctx.stroke();
         if (p > 0.7) {
           ctx.strokeStyle = P.goldBright; ctx.lineWidth = 6; ctx.setLineDash([16, 12]);
+          ctx.lineDashOffset = -t * 36;
           ctx.beginPath(); ctx.arc(540, 850, 212, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          ctx.lineDashOffset = 0;
         }
       } else {
         // False retreat (default)
-        const selY = 740 + p * 250;
+        const selY = 740 + p * 250 + Math.sin(t * 2.5) * 4;
         ctx.fillStyle = P.primary;
         roundRect(445, selY, 190, 62, 14); ctx.fill();
         ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
-        ctx.fillStyle = '#FFF'; ctx.font = 'bold 21px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(d.retreatLabel || 'MERKEZ BİRLİK', 540, selY + 38);
+        ctx.fillStyle = '#FFF'; ctx.font = `bold 21px ${FONT_SANS}`; ctx.textAlign = 'center';
+        ctx.fillText(d.retreatLabel || 'MERKEZ BİRLİK', 540, selY + 38, 175);
 
         const blocks = [
           { x: 440, y: 530 + p * 205, w: 200, h: 66, label: d.enemyCenter || 'RAKİP MERKEZ' },
@@ -839,22 +996,26 @@
         ];
         for (const b of blocks) {
           ctx.fillStyle = P.secondary; roundRect(b.x, b.y, b.w, b.h, 12); ctx.fill();
-          ctx.fillStyle = '#FFF'; ctx.font = 'bold 18px "Segoe UI", sans-serif';
-          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 6);
+          ctx.fillStyle = '#FFF'; ctx.font = `bold 18px ${FONT_SANS}`;
+          ctx.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + 6, b.w - 14);
         }
         for (const wx of [145, 815]) {
-          ctx.fillStyle = 'rgba(15, 106, 107, 0.85)'; roundRect(wx, 770, 120, 160, 16); ctx.fill();
+          const pAlpha = 0.78 + 0.14 * Math.sin(t * 4.0);
+          ctx.fillStyle = `rgba(15, 106, 107, ${pAlpha.toFixed(2)})`; roundRect(wx, 770, 120, 160, 16); ctx.fill();
           ctx.strokeStyle = P.goldBright; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.stroke(); ctx.setLineDash([]);
-          ctx.fillStyle = P.goldBright; ctx.font = 'bold 20px "Segoe UI", sans-serif'; ctx.fillText('PUSU', wx + 60, 855);
+          ctx.fillStyle = P.goldBright; ctx.font = `bold 20px ${FONT_SANS}`; ctx.fillText('PUSU', wx + 60, 855);
         }
       }
+
+      ctx.restore(); // end Ken Burns
+      ctx.restore(); // end clip
 
       ctx.fillStyle = P.navy;
       roundRect(140, 1185, 800, 92, 18); ctx.fill();
       ctx.strokeStyle = P.goldBright; ctx.lineWidth = 3.5; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 28px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText(d.bannerText || 'STRATEJİK HAMLE', 540, 1241);
+      ctx.font = `bold 28px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText(d.bannerText || 'STRATEJİK HAMLE', 540, 1241, 760);
     }
 
     function drawTechnicalDiagram(type, t) {
@@ -899,12 +1060,91 @@
         roundRect(-30, -155, 65, 175, 6); ctx.fill(); ctx.stroke();
         roundRect(55, -100, 55, 120, 6); ctx.fill(); ctx.stroke();
       } else {
-        // Heavy armor default
-        ctx.fillStyle = '#585B64'; ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(0, -195, 46, Math.PI, 0); ctx.lineTo(46, -150); ctx.lineTo(-46, -150); ctx.closePath(); ctx.fill(); ctx.stroke();
-        roundRect(-76, -142, 152, 190, 22); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
-        for (let y = -115; y <= 25; y += 26) { ctx.beginPath(); ctx.moveTo(-66, y); ctx.lineTo(66, y); ctx.stroke(); }
+        // Upgraded Byzantine Cataphract Heavy Armor: domed spangenhelm + lamellar chest cuirass + round shield
+        const breathe = Math.sin(t * 2.2) * 3;
+        ctx.save();
+        ctx.translate(-18, breathe);
+
+        // Layered shoulder pauldrons
+        ctx.fillStyle = '#4C525E'; ctx.strokeStyle = P.ink; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.ellipse(-74, -108, 34, 42, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(74, -108, 34, 42, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(-74, -108, 22, -Math.PI * 0.7, Math.PI * 0.5); ctx.stroke();
+        ctx.beginPath(); ctx.arc(74, -108, 22, Math.PI * 0.5, Math.PI * 1.7); ctx.stroke();
+
+        // Lamellar chest cuirass (tapered torso silhouette)
+        const cuirassGrad = ctx.createLinearGradient(-72, -135, 72, 48);
+        cuirassGrad.addColorStop(0, '#6F7685');
+        cuirassGrad.addColorStop(0.5, '#4A505D');
+        cuirassGrad.addColorStop(1, '#323741');
+        ctx.fillStyle = cuirassGrad;
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-66, -132);
+        ctx.lineTo(66, -132);
+        ctx.lineTo(54, 46);
+        ctx.quadraticCurveTo(0, 62, -54, 46);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Overlapping lamellar steel scale rows + gold belt/trim
+        ctx.strokeStyle = 'rgba(244, 197, 83, 0.48)'; ctx.lineWidth = 2;
+        for (let row = 0; row < 6; row++) {
+          const ry = -112 + row * 25;
+          const halfW = 60 - row * 2;
+          ctx.beginPath(); ctx.moveTo(-halfW, ry); ctx.lineTo(halfW, ry); ctx.stroke();
+          for (let lx = -halfW + 14; lx < halfW; lx += 22) {
+            ctx.beginPath(); ctx.moveTo(lx, ry); ctx.lineTo(lx, ry + 24); ctx.stroke();
+          }
+        }
+        // Gold waist cinch & crimson tunic hem
+        ctx.fillStyle = P.gold; ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
+        roundRect(-58, -12, 116, 16, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = P.secondary;
+        roundRect(-54, 48, 108, 16, 4); ctx.fill(); ctx.stroke();
+
+        // Chainmail neck aventail
+        ctx.fillStyle = '#3B404A'; ctx.strokeStyle = P.ink; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-40, -162); ctx.lineTo(40, -162); ctx.lineTo(48, -128); ctx.lineTo(-48, -128);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Pointed domed Byzantine spangenhelm + gold brow band & nasal guard
+        const helmGrad = ctx.createLinearGradient(-44, -248, 44, -162);
+        helmGrad.addColorStop(0, '#8A92A3');
+        helmGrad.addColorStop(0.55, '#59606E');
+        helmGrad.addColorStop(1, '#393E48');
+        ctx.fillStyle = helmGrad; ctx.strokeStyle = P.ink; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-46, -162);
+        ctx.quadraticCurveTo(-48, -228, 0, -252);
+        ctx.quadraticCurveTo(48, -228, 46, -162);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Gold crest ridge & brow rim
+        ctx.fillStyle = P.gold; ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
+        roundRect(-48, -172, 96, 13, 4); ctx.fill(); ctx.stroke();
+        roundRect(-5, -248, 10, 108, 4); ctx.fill(); ctx.stroke(); // crest + nasal guard
+
+        // Subtle animated metallic sheen sweep across cuirass
+        const sheenX = -45 + ((t * 48) % 110);
+        ctx.strokeStyle = 'rgba(255, 250, 235, 0.25)'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(sheenX, -125); ctx.lineTo(sheenX - 18, 40); ctx.stroke();
+
+        // Round Byzantine shield at right flank
+        ctx.save();
+        ctx.translate(82, -16);
+        ctx.fillStyle = P.secondary; ctx.strokeStyle = P.gold; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = P.ink; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+        // Shield boss (umbo)
+        ctx.fillStyle = P.goldBright; ctx.strokeStyle = P.ink; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
       }
     }
 
@@ -912,6 +1152,7 @@
       const d = node.data || {};
       const leftPop = spring(t, 0.1, 0.55);
       const rightPop = spring(t, 0.24, 0.55);
+      const barEase = easeOutCubic(t / 1.15);
 
       const cards = [
         { x: 295, pop: leftPop, color: P.secondary, title: d.leftTitle || 'SOL SİSTEM', visual: d.leftVisual || 'heavy_armor', metric: d.leftMetric || '30 KG', sub: d.leftSub || '', pct: Number(d.leftBarPct) || 35, barLabel: d.leftBarLabel || 'HIZ: %35' },
@@ -926,22 +1167,22 @@
         ctx.strokeStyle = c.color; ctx.lineWidth = 4; ctx.stroke();
 
         ctx.fillStyle = c.color;
-        ctx.font = '900 30px Georgia, serif'; ctx.textAlign = 'center';
-        ctx.fillText(c.title, 0, -330);
+        ctx.font = `900 30px ${FONT_SERIF}`; ctx.textAlign = 'center';
+        ctx.fillText(c.title, 0, -330, 390);
 
         drawTechnicalDiagram(c.visual, t);
 
         ctx.fillStyle = c.color;
-        ctx.font = '900 58px Georgia, serif';
-        ctx.fillText(c.metric, 0, 155);
+        ctx.font = `900 58px ${FONT_SERIF}`;
+        ctx.fillText(c.metric, 0, 155, 390);
         ctx.fillStyle = P.inkSoft;
-        ctx.font = 'bold 23px "Segoe UI", sans-serif';
-        ctx.fillText(c.sub, 0, 208);
+        ctx.font = `bold 23px ${FONT_SANS}`;
+        ctx.fillText(c.sub, 0, 208, 390);
 
         ctx.fillStyle = 'rgba(0,0,0,0.12)'; roundRect(-150, 260, 300, 28, 14); ctx.fill();
-        ctx.fillStyle = c.color; roundRect(-150, 260, 300 * (c.pct / 100), 28, 14); ctx.fill();
-        ctx.fillStyle = P.ink; ctx.font = 'bold 20px "Segoe UI", sans-serif';
-        ctx.fillText(c.barLabel, 0, 322);
+        ctx.fillStyle = c.color; roundRect(-150, 260, 300 * (c.pct / 100) * barEase, 28, 14); ctx.fill();
+        ctx.fillStyle = P.ink; ctx.font = `bold 20px ${FONT_SANS}`;
+        ctx.fillText(c.barLabel, 0, 322, 380);
         ctx.restore();
       }
     }
@@ -956,11 +1197,12 @@
       ctx.translate(W / 2, 780);
       ctx.scale(pop, pop);
 
-      const grad = ctx.createRadialGradient(0, 0, 20, 0, 0, 340);
-      grad.addColorStop(0, 'rgba(244, 197, 83, 0.55)');
+      const auraR = 340 * (1 + 0.05 * Math.sin(t * 2.8));
+      const grad = ctx.createRadialGradient(0, 0, 20, 0, 0, auraR);
+      grad.addColorStop(0, 'rgba(244, 197, 83, 0.58)');
       grad.addColorStop(1, 'rgba(244, 197, 83, 0)');
       ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(0, 0, 340, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, auraR, 0, Math.PI * 2); ctx.fill();
 
       if (mType === 'broken_chain') {
         // Snapping iron chain + rising golden crescent/flag!
@@ -1009,11 +1251,11 @@
       roundRect(-400, -64, 800, 128, 20); ctx.fill();
       ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = '900 38px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText(d.stampTitle || 'TARİH DEĞİŞTİ', 0, -6);
+      ctx.font = `900 38px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText(d.stampTitle || 'TARİH DEĞİŞTİ', 0, -6, 750);
       ctx.fillStyle = '#EFE6D2';
-      ctx.font = '600 23px "Segoe UI", sans-serif';
-      ctx.fillText(d.stampSub || '', 0, 38);
+      ctx.font = `600 23px ${FONT_SANS}`;
+      ctx.fillText(d.stampSub || '', 0, 38, 750);
       ctx.restore();
     }
 
@@ -1023,7 +1265,7 @@
       const pop = spring(t, 0.08, 0.55);
       const ctaPop = spring(t, 0.28, 0.55);
 
-      drawCharacterArchetype(arch, W / 2, 675, 1.15 * pop, true);
+      drawCharacterArchetype(arch, W / 2, 675, 1.15 * pop, true, t);
 
       ctx.save();
       ctx.translate(W / 2, 1020);
@@ -1032,11 +1274,11 @@
       roundRect(-410, -72, 820, 144, 22); ctx.fill();
       ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = '900 52px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText(d.yearSpan || 'GEÇMİŞ ━━━▶ BUGÜN', 0, -6);
+      ctx.font = `900 52px ${FONT_SERIF}`; ctx.textAlign = 'center';
+      ctx.fillText(d.yearSpan || 'GEÇMİŞ ━━━▶ BUGÜN', 0, -6, 770);
       ctx.fillStyle = '#F2E8D5';
-      ctx.font = '600 25px "Segoe UI", sans-serif';
-      ctx.fillText(d.legacySub || '', 0, 44);
+      ctx.font = `600 25px ${FONT_SANS}`;
+      ctx.fillText(d.legacySub || '', 0, 44, 770);
       ctx.restore();
 
       ctx.save();
@@ -1046,11 +1288,11 @@
       roundRect(-410, -72, 820, 144, 22); ctx.fill();
       ctx.strokeStyle = P.goldBright; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = P.goldBright;
-      ctx.font = 'bold 25px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('YORUMLARDA BULUŞALIM 👇', 0, -22);
+      ctx.font = `bold 25px ${FONT_SANS}`; ctx.textAlign = 'center';
+      ctx.fillText('YORUMLARDA BULUŞALIM ▼', 0, -22, 760);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 28px Georgia, serif';
-      ctx.fillText(d.pollQuestion || '', 0, 30);
+      ctx.font = `bold 28px ${FONT_SERIF}`;
+      ctx.fillText(d.pollQuestion || '', 0, 30, 760);
       ctx.restore();
     }
 
@@ -1063,8 +1305,64 @@
       ctx.fillStyle = '#F5EBDA';
       roundRect(-440, -420, 880, 840, 26); ctx.fill();
       ctx.strokeStyle = P.gold; ctx.lineWidth = 4; ctx.stroke();
-      if (img && img.complete) {
-        ctx.drawImage(img, -400, -380, 800, 760);
+
+      if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        // Preserve aspect ratio + gentle Ken Burns micro-zoom inside clipped frame
+        ctx.save();
+        roundRect(-434, -414, 868, 828, 22);
+        ctx.clip();
+        const kb = 1 + 0.02 * clamp01(t / 5.0);
+        const fit = Math.min(780 / img.naturalWidth, 740 / img.naturalHeight) * kb;
+        const dw = img.naturalWidth * fit;
+        const dh = img.naturalHeight * fit;
+        ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      } else {
+        // Safe dignified fallback: golden documentary seal/emblem instead of an empty beige box
+        const aura = ctx.createRadialGradient(0, -20, 24, 0, -20, 260);
+        aura.addColorStop(0, 'rgba(244, 197, 83, 0.34)');
+        aura.addColorStop(1, 'rgba(244, 197, 83, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.arc(0, -20, 260, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.translate(0, -30);
+        ctx.fillStyle = P.navy;
+        ctx.beginPath(); ctx.arc(0, 0, 175, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 7; ctx.stroke();
+        ctx.strokeStyle = 'rgba(244,197,83,0.45)'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 152, 0, Math.PI * 2); ctx.stroke();
+
+        // Slowly rotating 8-point historical star emblem
+        ctx.save();
+        ctx.rotate(t * 0.12);
+        ctx.fillStyle = P.goldBright;
+        ctx.strokeStyle = P.gold;
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 2; i++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeRect(-68, -68, 136, 136);
+        }
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = P.navy;
+        ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = P.goldBright;
+        ctx.font = `900 32px ${FONT_SERIF}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('KT', 0, 2);
+        ctx.restore();
+
+        ctx.fillStyle = P.navy;
+        roundRect(-340, 195, 680, 110, 18); ctx.fill();
+        ctx.strokeStyle = P.gold; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = P.goldBright;
+        ctx.font = `900 30px ${FONT_SERIF}`; ctx.textAlign = 'center';
+        ctx.fillText(node.headline || 'TARİH ARŞİVİ', 0, 238, 630);
+        ctx.fillStyle = '#EFE6D2';
+        ctx.font = `600 22px ${FONT_SANS}`;
+        ctx.fillText(node.sublabel || node.badge || '', 0, 280, 630);
       }
       ctx.restore();
     }
@@ -1085,7 +1383,7 @@
         acc = nextAcc;
       }
 
-      ctx.font = 'bold 40px Georgia, "Times New Roman", serif';
+      ctx.font = `bold 40px ${FONT_SERIF}`;
       const maxLineW = 850;
       const lines = [[]];
       let curW = 0;
@@ -1118,7 +1416,7 @@
           const isActive = item.idx === activeIdx;
           const isSpoken = item.idx < activeIdx;
           ctx.save();
-          ctx.font = 'bold 40px Georgia, "Times New Roman", serif';
+          ctx.font = `bold 40px ${FONT_SERIF}`;
           if (isActive) {
             ctx.shadowColor = 'rgba(244, 197, 83, 0.95)'; ctx.shadowBlur = 20;
             ctx.fillStyle = P.goldBright;
@@ -1165,7 +1463,7 @@
       const localT = Math.max(0, timeSec - seg.start);
       const node = seg.node;
 
-      drawParchmentBackground();
+      drawParchmentBackground(timeSec);
       drawTopHeader(node, localT, seg.index, TIMELINE.length);
 
       if (node.customSvg) {

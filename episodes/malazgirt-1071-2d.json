@@ -14,27 +14,27 @@
   },
   "rewindHookSec": 0,
   "splitWipeDurationSec": 0,
-  "outroDurationSec": 0,
+  "outroDurationSec": 1.2,
   "nodes": [
     {
       "sceneType": "piktogram",
       "badge": "GÜÇ DENGESİ · 1071",
-      "headline": "200.000'E KARŞI 50.000",
-      "sublabel": "Bizans ordusu sayıca dört kat üstündü",
-      "narration": { "tr": "İki yüz bin Bizans askerine karşı sadece elli bin Selçuklu süvarisi duruyordu." },
+      "headline": "KATBEKAT ÜSTÜN ORDU",
+      "sublabel": "Bizans ordusu sayıca açık ara üstündü",
+      "narration": { "tr": "Dev Bizans ordusuna karşı sayıca çok daha küçük Selçuklu süvarisi duruyordu." },
       "data": {
-        "leftLabel": "BİZANS ORDUSU", "leftValue": 200000, "leftIcons": 40, "leftIcon": "soldier",
-        "rightLabel": "SELÇUKLU SÜVARİSİ", "rightValue": 50000, "rightIcons": 10, "rightIcon": "soldier",
-        "ratioText": "4 : 1", "calloutTop": "4 KAT KÜÇÜK", "calloutBottom": "AMA DAHA HIZLI ORDU"
+        "leftLabel": "BİZANS ORDUSU", "leftValue": 70000, "leftIcons": 28, "leftIcon": "soldier",
+        "rightLabel": "SELÇUKLU SÜVARİSİ", "rightValue": 30000, "rightIcons": 12, "rightIcon": "soldier",
+        "ratioText": "2+ : 1", "calloutTop": "SAYICA AZ", "calloutBottom": "AMA ÇOK DAHA HIZLI"
       },
-      "durationSec": 4.2, "sfx": "ancient"
+      "durationSec": 4.0, "sfx": "ancient"
     },
     {
       "sceneType": "harita",
       "badge": "DOĞU ANADOLU · HARİTA",
       "headline": "MALAZGİRT OVASI",
       "sublabel": "Van Gölü kuzeyi · 1.500 m rakım",
-      "narration": { "tr": "İmparator Romen Diyojen Anadolu'yu temizlemek için Van Gölü'nün kuzeyine yürüdü." },
+      "narration": { "tr": "İmparator Romen Diyojen Anadolu'yu geri almak için Malazgirt Ovası'na yürüdü." },
       "data": {
         "mapPreset": "eastern_anatolia", "waterName": "VAN GÖLÜ",
         "targetName": "MALAZGİRT", "targetX": 535, "targetY": 740,
@@ -47,100 +47,100 @@
           { "x1": 140, "y1": 680, "x2": 515, "y2": 735, "cx": 310, "cy": 650, "color": "secondary", "dashed": true },
           { "x1": 885, "y1": 810, "x2": 555, "y2": 745, "cx": 740, "cy": 770, "color": "primary", "dashed": false }
         ],
-        "legend1": "Bizans Yürüyüşü (200.000)", "legend2": "Selçuklu Harekâtı (50.000)"
+        "legend1": "Bizans Yürüyüşü (~70.000)", "legend2": "Selçuklu Harekâtı (~30.000)"
       },
-      "durationSec": 4.2, "sfx": "medieval"
+      "durationSec": 4.0, "sfx": "medieval"
     },
     {
       "sceneType": "karakter",
       "badge": "26 AĞUSTOS 1071",
       "headline": "BEYAZ KEFEN YEMİNİ",
       "sublabel": "Sultan Alparslan · atının kuyruğunu düğümledi",
-      "narration": { "tr": "Sultan Alparslan o sabah beyaz kefenini giyip atının kuyruğunu kendi elleriyle bağladı." },
+      "narration": { "tr": "Sultan Alparslan o sabah beyaz kefen giyip atının kuyruğunu bağladı." },
       "data": {
         "characterTitle": "SULTAN ALPARSLAN · 26 AĞUSTOS 1071",
         "quoteLine1": "“Bugün burada ne emreden bir sultan",
         "quoteLine2": "ne de emir alan bir asker vardır.”",
         "badge1": "BEYAZ KEFEN", "badge2": "DÜĞÜMLÜ AT KUYRUĞU"
       },
-      "durationSec": 4.5, "sfx": "medieval"
+      "durationSec": 4.0, "sfx": "medieval"
     },
     {
       "sceneType": "karar",
       "badge": "STRATEJİK KARAR",
       "headline": "GÜÇ MÜ, AKIL MI?",
       "sublabel": "Açık meydan savaşı kesin yenilgi demekti",
-      "narration": { "tr": "Ağır zırhlı Bizans hattına düz saldırmak yerine bin yıllık bozkır tuzağını seçti." },
+      "narration": { "tr": "Ağır zırhlı hatta düz saldırmak yerine bin yıllık bozkır tuzağını seçti." },
       "data": {
         "decisionType": "chess",
         "optionATitle": "AÇIK MEYDAN", "optionASub": "Ağır zırh ezici üstünlük",
         "optionBTitle": "TURAN TUZAĞI", "optionBSub": "Sahte ricat + hilal kıskacı"
       },
-      "durationSec": 4.2, "sfx": "medieval"
+      "durationSec": 4.0, "sfx": "medieval"
     },
     {
       "sceneType": "taktik",
       "badge": "1. HAMLE · SAHTE RİCAT",
       "headline": "MERKEZ GERİ ÇEKİLİYOR",
       "sublabel": "Bizans ordusu tuzağın tam içine çekildi",
-      "narration": { "tr": "Merkezdeki Türk birlikleri yeniliyormuş gibi geri çekilip Bizans ordusunu ovaya dağıttı." },
+      "narration": { "tr": "Merkez birlikler yeniliyormuş gibi çekilip Bizans ordusunu ovaya yaydı." },
       "data": {
         "tacticType": "false_retreat",
         "retreatLabel": "SELÇUKLU MERKEZ", "enemyCenter": "BİZANS MERKEZ",
         "bannerText": "SAHTE GERİ ÇEKİLİŞ → BİZANS HATTI BOZULDU"
       },
-      "durationSec": 4.4, "sfx": "siege"
+      "durationSec": 4.0, "sfx": "siege"
     },
     {
       "sceneType": "kesit",
       "badge": "TEKNİK KARŞILAŞTIRMA",
       "headline": "30 KG ZIRH vs 250 M YAY",
       "sublabel": "Ağır Bizans piyadesi · çevik Selçuklu atlı okçusu",
-      "narration": { "tr": "Otuz kiloluk demir zırhlar Ağustos sıcağında ağırlaşırken hafif atlı okçular yağmur gibi ok attı." },
+      "narration": { "tr": "Otuz kiloluk zırhlar sıcakta ağırlaşırken atlı okçular ok yağdırdı." },
       "data": {
         "leftTitle": "BİZANS KATAFRAKT", "leftVisual": "heavy_armor", "leftMetric": "30 KG", "leftSub": "Ağustos sıcağında tükendi", "leftBarPct": 30, "leftBarLabel": "HIZ: %30",
         "rightTitle": "SELÇUKLU OKÇUSU", "rightVisual": "composite_bow", "rightMetric": "250 M", "rightSub": "Dört nala hedef vuran yay", "rightBarPct": 95, "rightBarLabel": "HIZ: %95"
       },
-      "durationSec": 4.6, "sfx": "siege"
+      "durationSec": 4.0, "sfx": "siege"
     },
     {
       "sceneType": "taktik",
       "badge": "2. HAMLE · TURAN KISKACI",
       "headline": "HİLAL KAPANIYOR",
       "sublabel": "Sağ ve sol kanatlar 360° çemberi kilitledi",
-      "narration": { "tr": "Tepelerde gizlenen sağ ve sol kanatlar bir anda kapanıp dev imparatorluğu çembere aldı." },
+      "narration": { "tr": "Tepelerde gizlenen kanatlar bir anda kapanıp Bizans ordusunu çembere aldı." },
       "data": {
         "tacticType": "pincer_crescent",
         "centerLabel": "BİZANS ORDUSU", "centerSub": "ÇEMBERDE SIKIŞTI",
         "bannerText": "HİLAL TAKTİĞİ KİLİTLENDİ · KAÇIŞ YOK"
       },
-      "durationSec": 4.4, "sfx": "siege"
+      "durationSec": 4.0, "sfx": "siege"
     },
     {
       "sceneType": "metafor",
       "badge": "3. HAMLE · BÜYÜK KIRILMA",
       "headline": "ANADOLU'NUN KİLİDİ AÇILDI",
       "sublabel": "İmparator esir düştü · Bizans kalkanı kırıldı",
-      "narration": { "tr": "Akşam güneş batarken Bizans İmparatoru esir düşmüş ve Anadolu'nun kapıları ardına kadar açılmıştı." },
+      "narration": { "tr": "Güneş batarken İmparator esir düştü ve Anadolu'nun kapıları açıldı." },
       "data": {
         "metaphorType": "cracked_shield_key",
         "stampTitle": "ANADOLU KAPILARI AÇILDI",
         "stampSub": "Romen Diyojen esir alındı · 26 Ağustos 1071"
       },
-      "durationSec": 4.6, "sfx": "ancient"
+      "durationSec": 4.0, "sfx": "ancient"
     },
     {
       "sceneType": "kapanis",
       "badge": "1071 → BUGÜN",
       "headline": "TEK GÜN, BİN YILLIK TARİH",
       "sublabel": "Tarihin en zeki savaş taktiği sence hangisi?",
-      "narration": { "tr": "Sadece tek bir günde kurulan o hilal tuzağı bin yıllık vatanın kaderini çizdi." },
+      "narration": { "tr": "Tek günde kurulan bu hilal tuzağı bin yıllık tarihi değiştirdi." },
       "data": {
         "yearSpan": "1071  ━━━━━▶  2026",
         "legacySub": "Tek günde değişen bin yıllık coğrafya",
         "pollQuestion": "Malazgirt mi, İstanbul’un Fethi mi?"
       },
-      "durationSec": 4.2, "sfx": "modern"
+      "durationSec": 4.0, "sfx": "modern"
     }
   ]
 }

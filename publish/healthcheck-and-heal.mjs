@@ -9,6 +9,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const QUEUE_PATH = path.join(PROJECT_ROOT, 'episodes', 'queue.json');
 
+function redactSecrets(text) {
+  return String(text || '')
+    .replace(/access_token=[^&\s"']+/gi, 'access_token=[REDACTED]')
+    .replace(/(Bearer|OAuth)\s+[A-Za-z0-9._-]+/gi, '$1 [REDACTED]');
+}
+
 function loadEnv() {
   const map = {};
   const p = path.join(PROJECT_ROOT, '.env');
@@ -37,7 +43,7 @@ async function createAlertIssue(title, body) {
         Accept: 'application/vnd.github+json',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ title, body }),
+      body: JSON.stringify({ title: redactSecrets(title), body: redactSecrets(body) }),
     });
     console.log(`[Healthcheck] ⚠ GitHub Issue alert opened: ${title}`);
   } catch (err) {
@@ -93,8 +99,9 @@ async function main() {
       }
       console.log(`[Healthcheck] ✓ YouTube API healthy (${liveYtVideos.length} recent uploads verified)`);
     } catch (err) {
-      alerts.push(`YouTube API / OAuth Hatası: ${err.message}`);
-      console.error('[Healthcheck] ✗ YouTube API error:', err.message);
+      const safeMsg = redactSecrets(err.message);
+      alerts.push(`YouTube API / OAuth Hatası: ${safeMsg}`);
+      console.error('[Healthcheck] ✗ YouTube API error:', safeMsg);
     }
   }
 
@@ -119,8 +126,9 @@ async function main() {
       }
       console.log(`[Healthcheck] ✓ Instagram API healthy (${liveIgMedia.length} recent Reels verified)`);
     } catch (err) {
-      alerts.push(`Instagram Graph API / Token Hatası: ${err.message}`);
-      console.error('[Healthcheck] ✗ Instagram API error:', err.message);
+      const safeMsg = redactSecrets(err.message);
+      alerts.push(`Instagram Graph API / Token Hatası: ${safeMsg}`);
+      console.error('[Healthcheck] ✗ Instagram API error:', safeMsg);
     }
   }
 

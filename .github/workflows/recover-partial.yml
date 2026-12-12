@@ -64,7 +64,7 @@ jobs:
             ls -lhR output || true
           fi
 
-      - name: Install FFmpeg (and Chromium only if MP4 artifact was unavailable)
+      - name: Install FFmpeg (and Chromium + Fonts only if MP4 artifact was unavailable)
         if: steps.check.outputs.has_partial == 'true'
         run: |
           sudo apt-get update
@@ -72,8 +72,8 @@ jobs:
             echo "Rendered MP4 restored from artifact -> skipping Chromium install!"
             sudo apt-get install -y ffmpeg
           else
-            echo "Artifact MP4 not found -> installing FFmpeg + Chromium for fallback render..."
-            sudo apt-get install -y ffmpeg chromium-browser || sudo apt-get install -y ffmpeg chromium
+            echo "Artifact MP4 not found -> installing FFmpeg + Chromium + Fonts for fallback render..."
+            sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core fonts-noto-color-emoji chromium-browser || sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core fonts-noto-color-emoji chromium
           fi
 
       - name: Install npm dependencies
@@ -99,5 +99,6 @@ jobs:
           if ! git diff --quiet episodes/; then
             git add episodes/
             git commit -m "chore(episodes): immediate partial platform recovery [skip ci]"
+            git pull --rebase || true
             git push
           fi

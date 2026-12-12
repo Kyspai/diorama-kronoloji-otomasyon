@@ -48,11 +48,16 @@ export async function generateNext2DEpisode() {
 
   const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf-8'));
   const usedSlugs = new Set(queue.episodes.map((e) => e.slug));
+  const usedStems = new Set(queue.episodes.map((e) => e.slug.split('-')[0].toLowerCase()));
   const bank = fs.existsSync(BANK_2D_PATH)
     ? JSON.parse(fs.readFileSync(BANK_2D_PATH, 'utf-8'))
     : { topics: [] };
 
-  let pick = (bank.topics || []).find((t) => !usedSlugs.has(t.slug));
+  let pick = (bank.topics || []).find((t) => {
+    if (t.enabled === false) return false;
+    const stem = t.slug.split('-')[0].toLowerCase();
+    return !usedSlugs.has(t.slug) && !usedStems.has(stem);
+  });
   const topicPrompt = pick
     ? `Konu: "${pick.title}" (slug: "${pick.slug}", theme: "${pick.theme}", characterArchetype: "${pick.archetype}", decisionType: "${pick.decisionType}", mapPreset: "${pick.mapPreset}")`
     : `Yeni bir Türkiye / Anadolu / Osmanlı veya Türk tarihinden çok çarpıcı tek bir savaş taktiği veya mühendislik olayı seç (daha önce işlenenler hariç: ${[...usedSlugs].slice(-20).join(', ')}).`;
@@ -69,7 +74,7 @@ export async function generateNext2DEpisode() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: 'user', parts: [{ text: `${topicPrompt}\n\nLütfen format="2d-infographic", rewindHookSec=0, splitWipeDurationSec=0, outroDurationSec=0 ve tam 9 nodes içeren eksiksiz JSON üret.` }] }],
+          contents: [{ role: 'user', parts: [{ text: `${topicPrompt}\n\nLütfen format="2d-infographic", rewindHookSec=0, splitWipeDurationSec=0, outroDurationSec=1.2 ve tam 9 nodes içeren eksiksiz JSON üret.` }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.7 },
         }),
       });
@@ -83,7 +88,17 @@ export async function generateNext2DEpisode() {
       parsed.format = '2d-infographic';
       parsed.rewindHookSec = 0;
       parsed.splitWipeDurationSec = 0;
-      parsed.outroDurationSec = 0;
+      parsed.outroDurationSec = 1.2;
+      for (const node of parsed.nodes) {
+        if (typeof node.customSvg === 'string') {
+          const svg = node.customSvg.trim();
+          if (!svg.startsWith('<svg') || !/viewBox\s*=/i.test(svg)) {
+            delete node.customSvg;
+          } else {
+            node.customSvg = svg;
+          }
+        }
+      }
       episode = parsed;
       break;
     } catch (err) {

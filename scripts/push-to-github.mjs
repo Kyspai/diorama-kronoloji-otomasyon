@@ -115,10 +115,17 @@ async function main() {
       const localQueuePath = path.join(PROJECT_ROOT, 'episodes', 'queue.json');
       const localQueue = JSON.parse(fs.readFileSync(localQueuePath, 'utf-8'));
       let mergedCount = 0;
+      let addedCount = 0;
+      localQueue.episodes = localQueue.episodes || [];
       for (const rEp of remoteQueue.episodes || []) {
+        const lEp = localQueue.episodes.find((e) => e.slug === rEp.slug);
+        if (!lEp) {
+          localQueue.episodes.push(rEp);
+          addedCount++;
+          continue;
+        }
         if (rEp.status !== 'published' && rEp.status !== 'partial' && rEp.status !== 'yt-only') continue;
-        const lEp = (localQueue.episodes || []).find((e) => e.slug === rEp.slug);
-        if (lEp && lEp.status !== 'published' && lEp.status !== 'yt-only' && (rEp.status === 'published' || !lEp.youtubeUrl || !lEp.instagramId)) {
+        if (lEp.status !== 'published' && lEp.status !== 'yt-only' && (rEp.status === 'published' || !lEp.youtubeUrl || !lEp.instagramId)) {
           lEp.status = rEp.status;
           if (rEp.youtubeUrl) lEp.youtubeUrl = rEp.youtubeUrl;
           if (rEp.instagramId) lEp.instagramId = rEp.instagramId;
@@ -126,9 +133,9 @@ async function main() {
           mergedCount++;
         }
       }
-      if (mergedCount > 0) {
+      if (mergedCount > 0 || addedCount > 0) {
         fs.writeFileSync(localQueuePath, JSON.stringify(localQueue, null, 2) + '\n', 'utf-8');
-        console.log(`[GitHub] ✓ Safeguard: preserved ${mergedCount} cloud-published record(s) in episodes/queue.json`);
+        console.log(`[GitHub] ✓ Safeguard: preserved ${mergedCount} updated & ${addedCount} cloud-only record(s) in episodes/queue.json`);
       }
     }
   } catch {
@@ -168,7 +175,7 @@ async function main() {
 
   await ghApi(token, 'PATCH', `/repos/${owner}/${repoName}/git/refs/heads/${branch}`, {
     sha: commit.sha,
-    force: true,
+    force: false,
   });
 
   console.log(`\n[GitHub] ✓ Successfully published to ${repo.html_url}`);

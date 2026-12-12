@@ -99,8 +99,8 @@ function validateAndSanitizeEpisode(ep, topic) {
   }
   if (!ep.commentPoll) {
     ep.commentPoll = {
-      tr: 'Sıradaki şehir hangisi olsun: Edirne mi, Çanakkale mi? Yorumda seç 👇',
-      en: 'Which city should we build next? Comment below 👇',
+      tr: 'Sıradaki bölümde hangi şehrin veya tarihi olayın sırrını çözelim? Yorumda yaz 👇',
+      en: 'Which city or historical mystery should we cover next? Comment below 👇',
     };
   }
   const allowedPresets = new Set(['inland-plateau', 'mountain-escarpment', 'coastal-bay', 'river-valley', 'istanbul-bosphorus']);
